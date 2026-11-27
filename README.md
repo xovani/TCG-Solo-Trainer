@@ -27,7 +27,7 @@
 
 ## Como executar e compilar
 
-Este repositório distribui **código-fonte e recursos das cartas**, não os instaladores prontos. Comece pelo [guia de compilação](docs/COMPILAR.md). Você não precisa de token GitHub, Firebase ou conta do autor para executar o aplicativo.
+O repositório contém **código-fonte e recursos das cartas**; os instaladores e o portátil estão disponíveis no release indicado acima. Comece pelo [guia de compilação](docs/COMPILAR.md). Você não precisa de token GitHub, Firebase ou conta do autor para executar o aplicativo.
 
 1. Baixe em **Code → Download ZIP** e extraia a pasta, ou clone o repositório.
 2. Instale JDK 17. Para Android, prepare também Android SDK 35 e Build Tools 35.0.0.
