@@ -1,0 +1,80 @@
+{
+    "packageFormatVersion": 1,
+    "effectSchemaVersion": 1,
+    "requiredCapabilities": [
+        "ABILITY.DRAW",
+        "ATTACK.DRAW",
+        "ATTACK.RETURN_ENERGY_BONUS",
+        "ATTACK.SELF_DAMAGE",
+        "EffectProgram.v1",
+        "TRAINER.ATTACH_DISCARD",
+        "TRAINER.DRAW",
+        "TRAINER.DRAW_TO",
+        "TRAINER.GUST",
+        "TRAINER.HEAL",
+        "TRAINER.RECOVER",
+        "TRAINER.SEARCH",
+        "TRAINER.SWITCH",
+        "cost.HAND_DISCARD",
+        "limit.ONCE_PER_POKEMON_TURN",
+        "requirement.BEHIND_IN_PRIZES",
+        "requirement.RECENT_OWN_KNOCKOUT"
+    ],
+    "definitions": [
+        {
+            "reference": {
+                "card": {
+                    "setCode": "TEST",
+                    "number": "001",
+                    "provider": "TCGDEX",
+                    "providerId": "test-001",
+                    "variant": "default"
+                },
+                "effect": {
+                    "kind": "TRAINER",
+                    "key": "effect-0",
+                    "name": "Isolated fixture"
+                },
+                "language": "en",
+                "text": "Take two cards from the top of your deck and add them to your hand.",
+                "source": "https://example.test/cards/test-001",
+                "mechanicsDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "referenceDigest": "sha256-json-v1:1d87ea06ad41c7246d5d7c8d80e626c3ffb332de97dbc16a51ac272ea45c596b",
+            "definitionVersion": 1,
+            "program": {
+                "irVersion": 1,
+                "trigger": "PLAY_TRAINER",
+                "instructions": [
+                    {
+                        "opcode": "DRAW",
+                        "amount": 2,
+                        "selector": {
+                            "kind": "ANY",
+                            "type": null,
+                            "maxHp": null
+                        },
+                        "destination": "HAND",
+                        "optional": false,
+                        "targetType": null,
+                        "sameTarget": false
+                    }
+                ],
+                "cost": {
+                    "kind": "HAND_DISCARD",
+                    "amount": 0
+                },
+                "requirements": [],
+                "oncePerTurn": false,
+                "modifiers": []
+            },
+            "diagnostics": []
+        }
+    ],
+    "provenance": {
+        "origin": "isolated-unit-test",
+        "createdAt": "2026-10-17T12:00:00Z"
+    },
+    "requestId": null,
+    "batchId": null
+}

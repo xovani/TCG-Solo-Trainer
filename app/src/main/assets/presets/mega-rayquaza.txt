@@ -1,0 +1,30 @@
+Pokémon: 17
+2 Latias ex SSP 76
+1 Fezandipiti ex SFA 38
+4 Mega Kangaskhan ex MEG 104
+2 Talonflame ex DLR 88
+2 Ho-Oh ex do Ethan DRI 39
+3 Meowth ex POR 62
+2 Mega Rayquaza ex DLR 84
+1 Moltres PFL 14
+
+Treinador: 29
+1 Lanterna de Aventura DLR 90
+2 Cyrano SSP 170
+1 Carimbo da Injustiça TWM 165
+2 Juiz SVI 176
+2 Tubo de Lava Lendário DLR 95
+4 Substituição de Energia SVI 173
+2 Maca Noturna ASC 196
+2 Tubo de Lava Lendário DLR 94
+3 Plínio SCR 133
+1 Determinação da Lílian MEG 119
+4 Ultra Bola MEG 131
+2 Substituição SVI 194
+3 Ordem da Chefia MEG 114
+
+Energia: 14
+5 Energia de Raios MEE 4
+9 Energia de Fogo MEE 2
+
+Total Cards: 60

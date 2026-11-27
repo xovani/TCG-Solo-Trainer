@@ -1,0 +1,1348 @@
+{
+    "deckId": "preset-rocket-mewtwo-v1",
+    "deckName": "Batalha de Liga — Mewtwo da Equipe Rocket",
+    "totalCards": 60,
+    "distinctReferences": 24,
+    "counts": {
+        "SUPPORTED_NATIVE": 24,
+        "SUPPORTED_LOCAL": 0,
+        "SUPPORTED_IMPORTED": 0,
+        "PENDING": 0,
+        "MISSING_REFERENCE": 0,
+        "INCOMPATIBLE": 0
+    },
+    "cards": [
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "120",
+                "variant": "default",
+                "providerId": "sv10-120"
+            },
+            "names": [
+                "Team Rocket's Zubat"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Poison Spray"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "120",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-120",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Poison Spray"
+                        },
+                        "language": "en",
+                        "text": "Your opponent's Active Pokémon is now Poisoned.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-120",
+                        "mechanicsDigest": "sha256:f95720ccc3c10bdd78080a91e45bac4c5c9970c86d62f20758026904a967d156"
+                    },
+                    "referenceDigest": "sha256-json-v1:fc74cb402523303f82aa0ffd3eb94cabd7d5da8bc2f6374f831fc81fff461f5c",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "121",
+                "variant": "default",
+                "providerId": "sv10-121"
+            },
+            "names": [
+                "Team Rocket's Golbat"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Confuse Ray"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "121",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-121",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Confuse Ray"
+                        },
+                        "language": "en",
+                        "text": "Your opponent's Active Pokémon is now Confused.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-121",
+                        "mechanicsDigest": "sha256:ee6a2f7c78950eddc3aa2c7735b559fd8b5e17e6fe6d7f3ba45c0e1368ea2d79"
+                    },
+                    "referenceDigest": "sha256-json-v1:7a353c7bbeb432d8053f63b45ab54e7a520c98dc158f84ef16c5f2ee6690acb4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Sneaky Bite"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "121",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-121",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Sneaky Bite"
+                        },
+                        "language": "en",
+                        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may put 2 damage counters on 1 of your opponent's Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-121",
+                        "mechanicsDigest": "sha256:ee6a2f7c78950eddc3aa2c7735b559fd8b5e17e6fe6d7f3ba45c0e1368ea2d79"
+                    },
+                    "referenceDigest": "sha256-json-v1:e41c36796035a5e8de9d0a60e0f0f07b4ed4b9562bcbf283306548532706a33a",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "122",
+                "variant": "default",
+                "providerId": "sv10-122"
+            },
+            "names": [
+                "Team Rocket's Crobat ex"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Assassin's Return"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "122",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-122",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Assassin's Return"
+                        },
+                        "language": "en",
+                        "text": "You may put this Pokémon into your hand. (Discard all cards attached to this Pokémon.)",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-122",
+                        "mechanicsDigest": "sha256:bcef76a503ef1517fd5c841fd2af0e4248c67af4fc4d1087dcb9284c109baabd"
+                    },
+                    "referenceDigest": "sha256-json-v1:f8324e04178e66b4ad4eecedd876ff42716fe4d304a613bea3addd5e1587ae5f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Biting Spree"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "122",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-122",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Biting Spree"
+                        },
+                        "language": "en",
+                        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may choose 2 of your opponent's Pokémon and put 2 damage counters on each of them.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-122",
+                        "mechanicsDigest": "sha256:bcef76a503ef1517fd5c841fd2af0e4248c67af4fc4d1087dcb9284c109baabd"
+                    },
+                    "referenceDigest": "sha256-json-v1:91fcdee270dc23f1b353d3c8ab5ee32dc2311d12d3fc43eeb1b77152bf58ae22",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "170",
+                "variant": "default",
+                "providerId": "sv10-170"
+            },
+            "names": [
+                "Team Rocket's Archer"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Archer"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "170",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-170",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Archer"
+                        },
+                        "language": "en",
+                        "text": "You can use this card only if any of your Team Rocket's Pokémon were Knocked Out during your opponent's last turn.\n\nEach player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 3 cards.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-170",
+                        "mechanicsDigest": "sha256:4cc8682d3c3ca7196a79c1a80e8638d9cc9a92d8e4ff256171e24a35add90f19"
+                    },
+                    "referenceDigest": "sha256-json-v1:e07fe95272999d7d4ea87862ae657744fc51500dbc57efbb8f9ef38123762bf2",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "171",
+                "variant": "default",
+                "providerId": "sv10-171"
+            },
+            "names": [
+                "Team Rocket's Ariana"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Ariana"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "171",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-171",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Ariana"
+                        },
+                        "language": "en",
+                        "text": "Draw cards until you have 5 cards in your hand. If all of your Pokémon in play are Team Rocket's Pokémon, draw cards until you have 8 cards in your hand instead.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-171",
+                        "mechanicsDigest": "sha256:ada76966cd2b5d0a2270d744bbd0a03a0ed4c2fc7cb5131551202cfbcf2433b9"
+                    },
+                    "referenceDigest": "sha256-json-v1:1f65881a611c16a7ef6f9561f8299baf46f4139bcd007d8d471cce95f3f4d43c",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "173",
+                "variant": "default",
+                "providerId": "sv10-173"
+            },
+            "names": [
+                "Team Rocket's Factory"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Factory"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "173",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-173",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Factory"
+                        },
+                        "language": "en",
+                        "text": "Once during each player's turn, if they played a Supporter card that has \"Team Rocket\" in its name from their hand this turn, they may draw 2 cards.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-173",
+                        "mechanicsDigest": "sha256:f04ef3851242c8733e492eeb464c52bb377f7d6f23558c1ad2f83bb94105ccba"
+                    },
+                    "referenceDigest": "sha256-json-v1:a30ff356982135fd616e9c5a4f5cfd2d488555d851197362f1c8d33b11b44537",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "174",
+                "variant": "default",
+                "providerId": "sv10-174"
+            },
+            "names": [
+                "Team Rocket's Giovanni"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Giovanni"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "174",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-174",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Giovanni"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Team Rocket's Pokémon with 1 of your Benched Team Rocket's Pokémon. If you do, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-174",
+                        "mechanicsDigest": "sha256:d1897c7a0fe25c680ebb16c65d949a4abb12b3a1abf725cd8d133ab0409b2324"
+                    },
+                    "referenceDigest": "sha256-json-v1:0199451b533bbc51a13cebde1dba9a18e3515cc038fbd60b7b2cefe190cd4399",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "176",
+                "variant": "default",
+                "providerId": "sv10-176"
+            },
+            "names": [
+                "Team Rocket's Petrel"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Petrel"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "176",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-176",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Petrel"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-176",
+                        "mechanicsDigest": "sha256:5e8660ceb603d00b3b628424ee4db8e4606f527fc1680e42cda97ccb0a61a301"
+                    },
+                    "referenceDigest": "sha256-json-v1:b8dd2730413f73ef49886ec0c78b8034b24df7450491547105a5fd06b318e83f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "177",
+                "variant": "default",
+                "providerId": "sv10-177"
+            },
+            "names": [
+                "Team Rocket's Proton"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Proton"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "177",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-177",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Proton"
+                        },
+                        "language": "en",
+                        "text": "If you go first, you may use this card during your first turn.\n\nSearch your deck for up to 3 Basic Team Rocket's Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-177",
+                        "mechanicsDigest": "sha256:9af91d2096c5a68c9bdeb89de7eb6c83ff1a9fed1b3d94b0d8978aaa96af1ea9"
+                    },
+                    "referenceDigest": "sha256-json-v1:ac4645c3b333b5ef1749a790d504158594b57f86a3d7ee553b10147e3784fcbf",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "178",
+                "variant": "default",
+                "providerId": "sv10-178"
+            },
+            "names": [
+                "Team Rocket's Transceiver"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Team Rocket's Transceiver"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "178",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-178",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Team Rocket's Transceiver"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for a Supporter card that has \"Team Rocket\" in its name, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-178",
+                        "mechanicsDigest": "sha256:be051c74049ea18dbd3e9f1847e3fcc05128d04d703ff5247bfc84f616ac3c83"
+                    },
+                    "referenceDigest": "sha256-json-v1:d64e45cbfa9e295b52e60950c13c212f0d8c9e7786962e467fbdcbbbe178583f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "182",
+                "variant": "default",
+                "providerId": "sv10-182"
+            },
+            "names": [
+                "Team Rocket's Energy"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "19",
+                "variant": "default",
+                "providerId": "sv10-019"
+            },
+            "names": [
+                "Team Rocket's Tarountula"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Take Down"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "19",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-019",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Take Down"
+                        },
+                        "language": "en",
+                        "text": "This Pokémon also does 10 damage to itself.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-019",
+                        "mechanicsDigest": "sha256:3766d81ef2d588d9fe44a17fd2d80ed1e9488afe1962539554dc6bf55a6a5e18"
+                    },
+                    "referenceDigest": "sha256-json-v1:5259f43549f8ade58342ef110a4830118099decd172c02493c4746bac20d0245",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "20",
+                "variant": "default",
+                "providerId": "sv10-020"
+            },
+            "names": [
+                "Team Rocket's Spidops"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Rocket Rush"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "20",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-020",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Rocket Rush"
+                        },
+                        "language": "en",
+                        "text": "This attack does 30 damage for each of your Team Rocket's Pokémon in play.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-020",
+                        "mechanicsDigest": "sha256:1896c53882bb7552e50e77b359acaa05fb30650ddc9234558c7bd4789d8b9ef3"
+                    },
+                    "referenceDigest": "sha256-json-v1:e958fbc2f64e411a3dc93b991ad8665b7ced23f446830561251e72707bc2c133",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Charging Up"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "20",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-020",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Charging Up"
+                        },
+                        "language": "en",
+                        "text": "Once during your turn, you may attach a Basic Energy card from your discard pile to this Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-020",
+                        "mechanicsDigest": "sha256:1896c53882bb7552e50e77b359acaa05fb30650ddc9234558c7bd4789d8b9ef3"
+                    },
+                    "referenceDigest": "sha256-json-v1:b769af6a8ad7fdda1dc623968c7a4d83b808e4fc0e2d533f92dc68620edfbcb4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "51",
+                "variant": "default",
+                "providerId": "sv10-051"
+            },
+            "names": [
+                "Team Rocket's Articuno"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Dark Frost"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "51",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-051",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Dark Frost"
+                        },
+                        "language": "en",
+                        "text": "If this Pokémon has any Team Rocket's Energy attached, this attack does 60 more damage.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-051",
+                        "mechanicsDigest": "sha256:4254142493dc3232977c95ed103a84232bc42a8989afa049d475bdff64fa1ed0"
+                    },
+                    "referenceDigest": "sha256-json-v1:37bbe1a6d3f8669ed8044ec6936312c48d78444d683bc122c2f01ff07edd9758",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Repelling Veil"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "51",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-051",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Repelling Veil"
+                        },
+                        "language": "en",
+                        "text": "Prevent all effects of attacks used by your opponent's Pokémon done to your Basic Team Rocket's Pokémon. (Existing effects are not removed. Damage is not an effect.)",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-051",
+                        "mechanicsDigest": "sha256:4254142493dc3232977c95ed103a84232bc42a8989afa049d475bdff64fa1ed0"
+                    },
+                    "referenceDigest": "sha256-json-v1:6842d84a77c209544faf1d670f70459e2088482a99532037676d96d71cfafc3f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "81",
+                "variant": "default",
+                "providerId": "sv10-081"
+            },
+            "names": [
+                "Team Rocket's Mewtwo ex"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Erasure Ball"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "81",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-081",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Erasure Ball"
+                        },
+                        "language": "en",
+                        "text": "You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-081",
+                        "mechanicsDigest": "sha256:8e993c68b29a6937cc9435f487cc51e5273c18967eadb327c7a893fddd41c741"
+                    },
+                    "referenceDigest": "sha256-json-v1:6d979161367ba6f3ec1c79ca5b744356f105cbfab80fd9f11e1b3a06ce038449",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Power Saver"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "81",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-081",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Power Saver"
+                        },
+                        "language": "en",
+                        "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-081",
+                        "mechanicsDigest": "sha256:8e993c68b29a6937cc9435f487cc51e5273c18967eadb327c7a893fddd41c741"
+                    },
+                    "referenceDigest": "sha256-json-v1:376fe35a52c9527f64c1b0d082ae4505ad68d074988a9c377e9b4824398a2411",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "DRI",
+                "number": "87",
+                "variant": "default",
+                "providerId": "sv10-087"
+            },
+            "names": [
+                "Team Rocket's Mimikyu"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Gemstone Mimicry"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "DRI",
+                            "number": "87",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10-087",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Gemstone Mimicry"
+                        },
+                        "language": "en",
+                        "text": "Choose 1 of your opponent's Active Tera Pokémon's attacks and use it as this attack.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10-087",
+                        "mechanicsDigest": "sha256:ff0b5bc5c2420a09ac756e9afbc00db10c987c4e7c7adbe462086fec88b2d1a9"
+                    },
+                    "referenceDigest": "sha256-json-v1:74434769227ac1ce5f0d68ca6c3bbd9440a779b1178267de98d0777233e91668",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SFA",
+                "number": "61",
+                "variant": "default",
+                "providerId": "sv06.5-061"
+            },
+            "names": [
+                "Night Stretcher"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Night Stretcher"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SFA",
+                            "number": "61",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06.5-061",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Night Stretcher"
+                        },
+                        "language": "en",
+                        "text": "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06.5-061",
+                        "mechanicsDigest": "sha256:aaa07004601dd1d0ea73e202cce60f432d9c118ec6484e18d8ee563e3d39aa65"
+                    },
+                    "referenceDigest": "sha256-json-v1:374cd066043b5394d14d5f9a5a74d5a297c02e7d770792a4b463a733cef16fb1",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SSP",
+                "number": "186",
+                "variant": "default",
+                "providerId": "sv08-186"
+            },
+            "names": [
+                "Scramble Switch"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Scramble Switch"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SSP",
+                            "number": "186",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08-186",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Scramble Switch"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, you may move any amount of Energy from the Pokémon you moved to your Bench to the new Active Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08-186",
+                        "mechanicsDigest": "sha256:b194bc4dec9f58b2e4273b86ad3954c52717186d78b8e228f073391bc137b5e7"
+                    },
+                    "referenceDigest": "sha256-json-v1:6808a609e538b5e1511d5ea9ad06fecf34820efe572d1b6b095559d4e3fc01f2",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVE",
+                "number": "13",
+                "variant": "default",
+                "providerId": "sve-013"
+            },
+            "names": [
+                "Basic {P} Energy"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVE",
+                "number": "15",
+                "variant": "default",
+                "providerId": "sve-015"
+            },
+            "names": [
+                "Basic {D} Energy"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVE",
+                "number": "9",
+                "variant": "default",
+                "providerId": "sve-009"
+            },
+            "names": [
+                "Basic {G} Energy"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVI",
+                "number": "173",
+                "variant": "default",
+                "providerId": "sv01-173"
+            },
+            "names": [
+                "Energy Switch"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Energy Switch"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SVI",
+                            "number": "173",
+                            "provider": "TCGDEX",
+                            "providerId": "sv01-173",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Energy Switch"
+                        },
+                        "language": "en",
+                        "text": "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv01-173",
+                        "mechanicsDigest": "sha256:0de5c61a5652f487dc2e2d40b770af79df6726ec111e4d75e5b1febd4e63e7c2"
+                    },
+                    "referenceDigest": "sha256-json-v1:d8fdd13ce680aa75528a5009df4c7a8e3e557dd25eeb08a1b240caaf18720ad7",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVI",
+                "number": "194",
+                "variant": "default",
+                "providerId": "sv01-194"
+            },
+            "names": [
+                "Switch"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Switch"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SVI",
+                            "number": "194",
+                            "provider": "TCGDEX",
+                            "providerId": "sv01-194",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Switch"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv01-194",
+                        "mechanicsDigest": "sha256:47b33ca0541d2bc700e124cdff383a6c8739d51b3cecd3fb0432637f4ae4397e"
+                    },
+                    "referenceDigest": "sha256-json-v1:000a4730c73bb6f6d002c2b1f6426dd6ce7fd37adf60bf57b71e89ccad0fe6f4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVI",
+                "number": "196",
+                "variant": "default",
+                "providerId": "sv01-196"
+            },
+            "names": [
+                "Ultra Ball"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Ultra Ball"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SVI",
+                            "number": "196",
+                            "provider": "TCGDEX",
+                            "providerId": "sv01-196",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Ultra Ball"
+                        },
+                        "language": "en",
+                        "text": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv01-196",
+                        "mechanicsDigest": "sha256:4597d200a50d71e5455b8d0ca1114dce6c7be6e4b8c7280f651158611760c6a3"
+                    },
+                    "referenceDigest": "sha256-json-v1:cf9aaf1911e7d0fbc5413b897013928e3752e7e3d033dce7a2e400744c02d0f2",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        }
+    ],
+    "pendingComponents": [],
+    "diagnostics": [],
+    "coverageComplete": true,
+    "libraryDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capabilityCatalogDigest": "8657584468e601e5f2c4e8c37d1223c7e9a02049c91532be775733607dc6f8e0",
+    "compilerVersion": 2,
+    "coverageVersion": "2026-10-15.4",
+    "packageFormatVersion": 1,
+    "effectSchemaVersion": 1,
+    "reportVersion": 1
+}

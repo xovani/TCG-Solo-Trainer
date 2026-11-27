@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "references": "presets/deck-library-references.json",
+  "decks": [
+    {
+      "id": "preset-mega-lucario-v1",
+      "name": "Batalha de Liga — Mega Lucario",
+      "asset": "presets/mega-lucario.txt",
+      "marker": "preset:mega-lucario-v1"
+    },
+    {
+      "id": "preset-dragapult-v1",
+      "name": "Batalha de Liga — Dragapult",
+      "asset": "presets/dragapult.txt",
+      "marker": "preset:dragapult-v1"
+    },
+    {
+      "id": "preset-dialga-v1",
+      "name": "Legião de Ferro",
+      "asset": "presets/dialga.txt",
+      "marker": "preset:dialga-v1"
+    },
+    {
+      "id": "preset-rocket-mewtwo-v1",
+      "name": "Batalha de Liga — Mewtwo da Equipe Rocket",
+      "asset": "presets/rocket-mewtwo.txt",
+      "marker": "preset:rocket-mewtwo-v1"
+    },
+    {
+      "id": "preset-alakazam-dudunsparce-v1",
+      "name": "Alakazam Dudunsparce",
+      "asset": "presets/alakazam-dudunsparce.txt",
+      "marker": "preset:alakazam-dudunsparce-v1"
+    },
+    {
+      "id": "preset-zoroark-n-v1",
+      "name": "Zoroark ex do N",
+      "asset": "presets/zoroark-n.txt",
+      "marker": "preset:zoroark-n-v1"
+    },
+    {
+      "id": "preset-lucario-hariyama-v1",
+      "name": "Lucario Hariyama",
+      "asset": "presets/lucario-hariyama.txt",
+      "marker": "preset:lucario-hariyama-v1"
+    },
+    {
+      "id": "preset-dragapult-dudunsparce-v1",
+      "name": "Dragapult Dudunsparce",
+      "asset": "presets/dragapult-dudunsparce.txt",
+      "marker": "preset:dragapult-dudunsparce-0205-restore-v2"
+    },
+    {
+      "id": "preset-furia-terrestre-v1",
+      "name": "Fúria Terrestre",
+      "asset": "presets/furia-terrestre.txt",
+      "marker": "preset:furia-terrestre-v1"
+    },
+    {
+      "id": "preset-mega-lucario-competitivo-v1",
+      "name": "Mega Lucario Competitivo",
+      "asset": "presets/mega-lucario-competitivo.txt",
+      "marker": "preset:mega-lucario-competitivo-v1"
+    },
+    {
+      "id": "preset-mewtwo-rocket-limitless-v1",
+      "name": "Mewtwo da Equipe Rocket — Limitless",
+      "asset": "presets/mewtwo-rocket-limitless.txt",
+      "marker": "preset:mewtwo-rocket-limitless-v1"
+    },
+    {
+      "id": "preset-supremacia-draconica-v1",
+      "name": "Supremacia Dracônica",
+      "asset": "presets/supremacia-draconica.txt",
+      "marker": "preset:supremacia-draconica-v1"
+    },
+    {
+      "id": "preset-basic-box-v1",
+      "name": "Basic Box",
+      "asset": "presets/basic-box.txt",
+      "marker": "preset:basic-box-v1"
+    },
+    {
+      "id": "preset-mega-rayquaza-v1",
+      "name": "Mega Rayquaza",
+      "asset": "presets/mega-rayquaza.txt",
+      "marker": "preset:mega-rayquaza-v1"
+    },
+    {
+      "id": "preset-dhelmise-v1",
+      "name": "Dhelmise (Esconde-Some)",
+      "asset": "presets/dhelmise.txt",
+      "marker": "preset:dhelmise-v1"
+    },
+    {
+      "id": "preset-slowking-v1",
+      "name": "Slowking",
+      "asset": "presets/slowking.txt",
+      "marker": "preset:slowking-v1"
+    },
+    {
+      "id": "preset-mewtwo-rocket-gustavo-v1",
+      "name": "Mewtwo da Equipe Rocket — Gustavo",
+      "asset": "presets/mewtwo-rocket-gustavo.txt",
+      "marker": "preset:mewtwo-rocket-gustavo-v1"
+    }
+  ]
+}

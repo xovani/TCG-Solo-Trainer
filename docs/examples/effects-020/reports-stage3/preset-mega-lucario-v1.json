@@ -1,0 +1,1218 @@
+{
+    "deckId": "preset-mega-lucario-v1",
+    "deckName": "Batalha de Liga — Mega Lucario",
+    "totalCards": 60,
+    "distinctReferences": 21,
+    "counts": {
+        "SUPPORTED_NATIVE": 21,
+        "SUPPORTED_LOCAL": 0,
+        "SUPPORTED_IMPORTED": 0,
+        "PENDING": 0,
+        "MISSING_REFERENCE": 0,
+        "INCOMPATIBLE": 0
+    },
+    "cards": [
+        {
+            "identity": {
+                "setCode": "BLK",
+                "number": "79",
+                "variant": "default",
+                "providerId": "sv10.5b-079"
+            },
+            "names": [
+                "Air Balloon"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Air Balloon"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "BLK",
+                            "number": "79",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10.5b-079",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Air Balloon"
+                        },
+                        "language": "en",
+                        "text": "The Retreat Cost of the Pokémon this card is attached to is {C}{C} less.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10.5b-079",
+                        "mechanicsDigest": "sha256:08a4177e0bdb931991a04ba3b273c379eb4f82b9ed9a1e3f4c944bff098f1df5"
+                    },
+                    "referenceDigest": "sha256-json-v1:1b119ae187e68074154ae437dbd88c243b6aa589d58ab977b2c8961e064a20b7",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "JTG",
+                "number": "149",
+                "variant": "default",
+                "providerId": "sv09-149"
+            },
+            "names": [
+                "Iris's Fighting Spirit"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Iris's Fighting Spirit"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "JTG",
+                            "number": "149",
+                            "provider": "TCGDEX",
+                            "providerId": "sv09-149",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Iris's Fighting Spirit"
+                        },
+                        "language": "en",
+                        "text": "You can use this card only if you discard another card from your hand.\n\nDraw cards until you have 6 cards in your hand.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv09-149",
+                        "mechanicsDigest": "sha256:a8d61a864731761e64b7fd615e69dd59a9588925582f0f62857ea17c3d5faacb"
+                    },
+                    "referenceDigest": "sha256-json-v1:420a4d66681e3fb73a907febc17614996f89da35c3e235be5aa21a1e95941bf0",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "116",
+                "variant": "default",
+                "providerId": "me01-116"
+            },
+            "names": [
+                "Fighting Gong"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Fighting Gong"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "116",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-116",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Fighting Gong"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for a Basic {F} Energy card or a Basic {F} Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-116",
+                        "mechanicsDigest": "sha256:769fc0599a873db855db51c217bd39b6c780307abd2c5346ac37d471ad850635"
+                    },
+                    "referenceDigest": "sha256-json-v1:caf3ca75af0df07b5ac98b63bd2aa3fe8d920a38a2e128dd9a643026386a76b0",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "119",
+                "variant": "default",
+                "providerId": "me01-119"
+            },
+            "names": [
+                "Lillie's Determination"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Lillie's Determination"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "119",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-119",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Lillie's Determination"
+                        },
+                        "language": "en",
+                        "text": "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-119",
+                        "mechanicsDigest": "sha256:1f75824914d731665479263248ba3283d9b0cf28f217b1082d4e93c8ab10cbdb"
+                    },
+                    "referenceDigest": "sha256-json-v1:a49582670a79962a20cd89a7a05c101db316003fc6b7efc28093168a0b16f109",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "124",
+                "variant": "default",
+                "providerId": "me01-124"
+            },
+            "names": [
+                "Premium Power Pro"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Premium Power Pro"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "124",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-124",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Premium Power Pro"
+                        },
+                        "language": "en",
+                        "text": "During this turn, attacks used by your {F} Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-124",
+                        "mechanicsDigest": "sha256:dcfbd0702b5aeb3fbd9e722e079f20c4ff273e6fca10c00c5df5fa932094dca5"
+                    },
+                    "referenceDigest": "sha256-json-v1:466f7c1cde236f12ec5154c3667f5faf17c1f2104f5bb2dd9709a7ade5a239b9",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "130",
+                "variant": "default",
+                "providerId": "me01-130"
+            },
+            "names": [
+                "Switch"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Switch"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "130",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-130",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Switch"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-130",
+                        "mechanicsDigest": "sha256:13a392935468e5c291af9534b9a80ea79cf542e78b79b12e0a6c362fa093df44"
+                    },
+                    "referenceDigest": "sha256-json-v1:afdeabb77c43ce7880f0f2954781b8bfaca3eda1a93665671f9188eb1f64f27b",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "131",
+                "variant": "default",
+                "providerId": "me01-131"
+            },
+            "names": [
+                "Ultra Ball"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Ultra Ball"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "131",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-131",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Ultra Ball"
+                        },
+                        "language": "en",
+                        "text": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-131",
+                        "mechanicsDigest": "sha256:c8d182ade861026a3d8941fa303e545ce9a9a8b41512dea4004c3fd853e89935"
+                    },
+                    "referenceDigest": "sha256-json-v1:82c06209f9e4d43d0a76bb4b17fdd2f5d99d50f0aa43a1d915a9f96b85c43484",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "72",
+                "variant": "default",
+                "providerId": "me01-072"
+            },
+            "names": [
+                "Makuhita"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "73",
+                "variant": "default",
+                "providerId": "me01-073"
+            },
+            "names": [
+                "Hariyama"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Wild Press"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "73",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-073",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Wild Press"
+                        },
+                        "language": "en",
+                        "text": "This Pokémon also does 70 damage to itself.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-073",
+                        "mechanicsDigest": "sha256:823978682dbc42ff70f70955aeb27ad0c88e6f8814956d73a74fd267579c61e8"
+                    },
+                    "referenceDigest": "sha256-json-v1:be52c82a2c5f66e63b13cb82b623c9c1d7e90acbaa5a74499c5ce353d6e23c24",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Heave-Ho Catcher"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "73",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-073",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Heave-Ho Catcher"
+                        },
+                        "language": "en",
+                        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-073",
+                        "mechanicsDigest": "sha256:823978682dbc42ff70f70955aeb27ad0c88e6f8814956d73a74fd267579c61e8"
+                    },
+                    "referenceDigest": "sha256-json-v1:9e0a364773bc434794b72904cf327454676be97bdf5fe5bc88293d1930ded693",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "74",
+                "variant": "default",
+                "providerId": "me01-074"
+            },
+            "names": [
+                "Lunatone"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Lunar Cycle"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "74",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-074",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Lunar Cycle"
+                        },
+                        "language": "en",
+                        "text": "Once during your turn, if you have Solrock in play, you may discard a Basic {F} Energy card from your hand in order to use this Ability. Draw 3 cards. You can't use more than 1 Lunar Cycle Ability each turn.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-074",
+                        "mechanicsDigest": "sha256:883a848be874d64d07f2a605a29b337bb07b55d97805904e1742b0bfcb1ac633"
+                    },
+                    "referenceDigest": "sha256-json-v1:7c0ca683c4282a40c9b172fbae25a4b6be532a10c3f12a7f78ac67638b9197c1",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "75",
+                "variant": "default",
+                "providerId": "me01-075"
+            },
+            "names": [
+                "Solrock"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Cosmic Beam"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "75",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-075",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Cosmic Beam"
+                        },
+                        "language": "en",
+                        "text": "If you don't have Lunatone on your Bench, this attack does nothing. This attack's damage isn't affected by Weakness or Resistance.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-075",
+                        "mechanicsDigest": "sha256:95beec441a78e3f97246e4a23d2487d88aceaed5cf4d3c332f51a01a842543f9"
+                    },
+                    "referenceDigest": "sha256-json-v1:bd3add103d98f95127dda71998c97aabb25b2ffcdbde9840b1cd18db1b3f0d97",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "76",
+                "variant": "default",
+                "providerId": "me01-076"
+            },
+            "names": [
+                "Riolu"
+            ],
+            "copies": 4,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Accelerating Stab"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "76",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-076",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Accelerating Stab"
+                        },
+                        "language": "en",
+                        "text": "During your next turn, this Pokémon can't use Accelerating Stab.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-076",
+                        "mechanicsDigest": "sha256:cd34ac61fb0b51506212f114d1093730dc8347a5bd8faf4ffe2612e4fa16eb2c"
+                    },
+                    "referenceDigest": "sha256-json-v1:84261a3498d60f9c9f25d85dc7d3a667cb19cd122574cdbb2e42bfcfa7188847",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "77",
+                "variant": "default",
+                "providerId": "me01-077"
+            },
+            "names": [
+                "Mega Lucario ex"
+            ],
+            "copies": 3,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Aura Jab"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "77",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-077",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Aura Jab"
+                        },
+                        "language": "en",
+                        "text": "Attach up to 3 Basic {F} Energy cards from your discard pile to your Benched Pokémon in any way you like.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-077",
+                        "mechanicsDigest": "sha256:b094c8bd44fd612e1c20da92a85dee91230b293472be41882fe9b363f5e16d13"
+                    },
+                    "referenceDigest": "sha256-json-v1:4b44ff407dfccca43d519668d7dc39c317cd613cc015f56374e838f7c19be0a2",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:1",
+                        "name": "Mega Brave"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "77",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-077",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:1",
+                            "name": "Mega Brave"
+                        },
+                        "language": "en",
+                        "text": "During your next turn, this Pokémon can't use Mega Brave.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-077",
+                        "mechanicsDigest": "sha256:b094c8bd44fd612e1c20da92a85dee91230b293472be41882fe9b363f5e16d13"
+                    },
+                    "referenceDigest": "sha256-json-v1:0adb718cbb25eeda8857e422a3e37fc452731eea9ee3cddc493ffabebdffd13c",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PAL",
+                "number": "172",
+                "variant": "default",
+                "providerId": "sv02-172"
+            },
+            "names": [
+                "Boss's Orders"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Boss's Orders"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PAL",
+                            "number": "172",
+                            "provider": "TCGDEX",
+                            "providerId": "sv02-172",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Boss's Orders"
+                        },
+                        "language": "en",
+                        "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv02-172",
+                        "mechanicsDigest": "sha256:337fcbb85614ce2a80b814738ef3e6a1fc5e5f98a7ff11af4f4d273514e7fa34"
+                    },
+                    "referenceDigest": "sha256-json-v1:ff85456ae4a85302b9ee35c556ca62900b0e14350bad1d91d40554cee6e951da",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SFA",
+                "number": "38",
+                "variant": "default",
+                "providerId": "sv06.5-038"
+            },
+            "names": [
+                "Fezandipiti ex"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Cruel Arrow"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SFA",
+                            "number": "38",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06.5-038",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Cruel Arrow"
+                        },
+                        "language": "en",
+                        "text": "This attack does 100 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06.5-038",
+                        "mechanicsDigest": "sha256:6a9e355ab6d700277274f7594f948a4f38840c222ab6a0d7245599411868d7a1"
+                    },
+                    "referenceDigest": "sha256-json-v1:acaf100d76f2540c6fd5059ae0cfc0d7d5967e3c8f95c38bcb15a466d10f5356",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Flip the Script"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SFA",
+                            "number": "38",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06.5-038",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Flip the Script"
+                        },
+                        "language": "en",
+                        "text": "Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06.5-038",
+                        "mechanicsDigest": "sha256:6a9e355ab6d700277274f7594f948a4f38840c222ab6a0d7245599411868d7a1"
+                    },
+                    "referenceDigest": "sha256-json-v1:70d5104ebe3fc0126c567c4ed2f64f97a9a42bad923c26c7854fdd79d63ec4dc",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SFA",
+                "number": "61",
+                "variant": "default",
+                "providerId": "sv06.5-061"
+            },
+            "names": [
+                "Night Stretcher"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Night Stretcher"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SFA",
+                            "number": "61",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06.5-061",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Night Stretcher"
+                        },
+                        "language": "en",
+                        "text": "Put a Pokémon or a Basic Energy card from your discard pile into your hand.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06.5-061",
+                        "mechanicsDigest": "sha256:aaa07004601dd1d0ea73e202cce60f432d9c118ec6484e18d8ee563e3d39aa65"
+                    },
+                    "referenceDigest": "sha256-json-v1:374cd066043b5394d14d5f9a5a74d5a297c02e7d770792a4b463a733cef16fb1",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SSP",
+                "number": "177",
+                "variant": "default",
+                "providerId": "sv08-177"
+            },
+            "names": [
+                "Gravity Mountain"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Gravity Mountain"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SSP",
+                            "number": "177",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08-177",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Gravity Mountain"
+                        },
+                        "language": "en",
+                        "text": "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08-177",
+                        "mechanicsDigest": "sha256:cb926df016093e3a2c40504e68b0840cd4abde814ca959579b7d94f259aab20a"
+                    },
+                    "referenceDigest": "sha256-json-v1:41fa3e028069d7ba614f7380ae6ebdcc8f9c046b7098d1319d80d38021146cca",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SSP",
+                "number": "187",
+                "variant": "default",
+                "providerId": "sv08-187"
+            },
+            "names": [
+                "Surfer"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Surfer"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SSP",
+                            "number": "187",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08-187",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Surfer"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08-187",
+                        "mechanicsDigest": "sha256:9c73d37550b0c8226f0bf412f5e31caff0463cc109612bd9e383bf5d4191da45"
+                    },
+                    "referenceDigest": "sha256-json-v1:de8d3a989c2a549a3eeb5401a3be82faef05b52f2831c4881be335e4a9a82c8e",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVE",
+                "number": "6",
+                "variant": "default",
+                "providerId": "sve-006"
+            },
+            "names": [
+                "Basic {F} Energy"
+            ],
+            "copies": 12,
+            "status": "SUPPORTED_NATIVE",
+            "components": [],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "TWM",
+                "number": "141",
+                "variant": "default",
+                "providerId": "sv06-141"
+            },
+            "names": [
+                "Bloodmoon Ursaluna ex"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Blood Moon"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "TWM",
+                            "number": "141",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06-141",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Blood Moon"
+                        },
+                        "language": "en",
+                        "text": "During your next turn, this Pokémon can't attack.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06-141",
+                        "mechanicsDigest": "sha256:241f654d42ac1e8b7f68c0554b9ca279ebdff29797a19237a067903aa3c9d629"
+                    },
+                    "referenceDigest": "sha256-json-v1:09fe6e7257b90c84474663c69a55bb098402116a3ce22c22cd44a582c21f8c6f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Seasoned Skill"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "TWM",
+                            "number": "141",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06-141",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Seasoned Skill"
+                        },
+                        "language": "en",
+                        "text": "Blood Moon used by this Pokémon costs {C} less for each Prize card your opponent has taken.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06-141",
+                        "mechanicsDigest": "sha256:241f654d42ac1e8b7f68c0554b9ca279ebdff29797a19237a067903aa3c9d629"
+                    },
+                    "referenceDigest": "sha256-json-v1:7e1bf393c0b8d09a0166369e736d33ff7bbab3ecda2b500e02f260e82b8d0bfa",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "TWM",
+                "number": "163",
+                "variant": "default",
+                "providerId": "sv06-163"
+            },
+            "names": [
+                "Secret Box"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Secret Box"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "TWM",
+                            "number": "163",
+                            "provider": "TCGDEX",
+                            "providerId": "sv06-163",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Secret Box"
+                        },
+                        "language": "en",
+                        "text": "You can use this card only if you discard 3 other cards from your hand.\n\nSearch your deck for an Item card, a Pokémon Tool card, a Supporter card, and a Stadium card, reveal them, and put them into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv06-163",
+                        "mechanicsDigest": "sha256:acdd468e64cb16ea457c6675ab6d6a6e112f7854d22f1c3dab184a4f05b7cba6"
+                    },
+                    "referenceDigest": "sha256-json-v1:5925e3efb929549c0a3b7170de9d771fc2623a4c1202752dcddec254b780d3e8",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        }
+    ],
+    "pendingComponents": [],
+    "diagnostics": [],
+    "coverageComplete": true,
+    "libraryDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capabilityCatalogDigest": "8657584468e601e5f2c4e8c37d1223c7e9a02049c91532be775733607dc6f8e0",
+    "compilerVersion": 2,
+    "coverageVersion": "2026-10-15.4",
+    "packageFormatVersion": 1,
+    "effectSchemaVersion": 1,
+    "reportVersion": 1
+}

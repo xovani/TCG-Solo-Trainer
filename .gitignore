@@ -1,0 +1,29 @@
+# Dados e ferramentas locais
+.gradle/
+.gradle-user-home/
+.kotlin/
+.android/
+.idea/
+.vscode/
+.tools/
+**/build/
+local.properties
+*.iml
+*.jks
+*.keystore
+*.pem
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+*.stsession
+*.stknowledge
+artifacts/
+jp/
+Piper portátil*/
+# Dependencias externas da voz Windows; veja docs/RECURSOS_PIPER.md
+desktop/piper-resources/common/piper/runtime/
+desktop/piper-resources/common/piper/*.onnx
+desktop/piper-resources/common/piper/licenses/*.tar.gz

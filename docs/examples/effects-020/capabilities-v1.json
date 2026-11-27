@@ -1,0 +1,405 @@
+{
+    "effectSchemaVersion": 1,
+    "irVersion": 1,
+    "maxInstructions": 12,
+    "maxDiscardCost": 3,
+    "requirements": [
+        "RECENT_OWN_KNOCKOUT",
+        "BEHIND_IN_PRIZES"
+    ],
+    "knownCapabilities": [
+        "ABILITY.DRAW",
+        "ATTACK.DRAW",
+        "ATTACK.RETURN_ENERGY_BONUS",
+        "ATTACK.SELF_DAMAGE",
+        "EffectProgram.v1",
+        "TRAINER.ATTACH_DISCARD",
+        "TRAINER.DRAW",
+        "TRAINER.DRAW_TO",
+        "TRAINER.GUST",
+        "TRAINER.HEAL",
+        "TRAINER.RECOVER",
+        "TRAINER.SEARCH",
+        "TRAINER.SWITCH",
+        "cost.HAND_DISCARD",
+        "limit.ONCE_PER_POKEMON_TURN",
+        "requirement.BEHIND_IN_PRIZES",
+        "requirement.RECENT_OWN_KNOCKOUT"
+    ],
+    "selectorParameters": {
+        "energyTypes": [
+            "GRASS",
+            "FIRE",
+            "WATER",
+            "LIGHTNING",
+            "PSYCHIC",
+            "FIGHTING",
+            "DARKNESS",
+            "METAL",
+            "FAIRY",
+            "COLORLESS",
+            "DRAGON"
+        ],
+        "typeAllowedFor": [
+            "BASIC_POKEMON",
+            "BASIC_ENERGY"
+        ],
+        "maxHpAllowedFor": "BASIC_POKEMON",
+        "minimumMaxHp": 10,
+        "maximumMaxHp": 500,
+        "typeAndMaxHpTogether": false
+    },
+    "cost": {
+        "kind": "HAND_DISCARD",
+        "minimumAmount": 0,
+        "maximumAmount": 3,
+        "positiveCostOnlyWith": [
+            "DRAW",
+            "DRAW_TO",
+            "SEARCH"
+        ],
+        "order": "BEFORE_INSTRUCTIONS"
+    },
+    "contexts": [
+        {
+            "context": "TRAINER",
+            "trigger": "PLAY_TRAINER",
+            "costsAllowed": true,
+            "requirementsAllowed": true,
+            "oncePerTurn": false,
+            "sequence": "ORDERED_CONTINUATIONS"
+        },
+        {
+            "context": "ABILITY",
+            "trigger": "ACTIVATE_ABILITY",
+            "costsAllowed": false,
+            "requirementsAllowed": false,
+            "oncePerTurn": true,
+            "sequence": "ORDERED_CONTINUATIONS"
+        },
+        {
+            "context": "ATTACK",
+            "trigger": "ATTACK",
+            "costsAllowed": false,
+            "requirementsAllowed": false,
+            "oncePerTurn": false,
+            "sequence": "SINGLE_INSTRUCTION_ONLY"
+        }
+    ],
+    "restrictions": [
+        "Tipo e PV no mesmo seletor são bloqueados: a tradução interna não preserva ambos.",
+        "BENCH em SEARCH exige BASIC_POKEMON; ATTACH_DISCARD exige alvo tipado e sameTarget=true.",
+        "Custo de descarte só com DRAW, DRAW_TO e SEARCH; antes do benefício.",
+        "Ataque externo tem uma instrução: sequências de compra/dano próprio não foram comprovadas.",
+        "Habilidade: somente compra, uma vez por Pokémon por turno, sem custo ou requisito.",
+        "Sem modificadores, gatilhos passivos, fórmulas ou handlers específicos externos."
+    ],
+    "operations": [
+        {
+            "opcode": "DRAW",
+            "contexts": [
+                "TRAINER",
+                "ABILITY",
+                "ATTACK"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 10,
+            "amountMultiple": 1,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                false
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "DRAW_TO",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 10,
+            "amountMultiple": 1,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                false
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "SEARCH",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 3,
+            "amountMultiple": 1,
+            "selectors": [
+                "POKEMON",
+                "BASIC_POKEMON",
+                "BASIC_ENERGY",
+                "POKEMON_OR_ENERGY",
+                "ITEM",
+                "TOOL",
+                "SUPPORTER",
+                "STADIUM"
+            ],
+            "destinations": [
+                "HAND",
+                "BENCH"
+            ],
+            "optional": [
+                false,
+                true
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "RECOVER",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 3,
+            "amountMultiple": 1,
+            "selectors": [
+                "POKEMON",
+                "BASIC_ENERGY",
+                "POKEMON_OR_ENERGY"
+            ],
+            "destinations": [
+                "HAND",
+                "DECK"
+            ],
+            "optional": [
+                false,
+                true
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "SWITCH",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 1,
+            "amountMultiple": 1,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                false
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "GUST",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 1,
+            "amountMultiple": 1,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                false
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "HEAL",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 10,
+            "maximumAmount": 500,
+            "amountMultiple": 10,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                false
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "ATTACH_DISCARD",
+            "contexts": [
+                "TRAINER"
+            ],
+            "minimumAmount": 1,
+            "maximumAmount": 3,
+            "amountMultiple": 1,
+            "selectors": [
+                "BASIC_ENERGY"
+            ],
+            "destinations": [
+                "FIELD"
+            ],
+            "optional": [
+                false,
+                true
+            ],
+            "typedTargetRequired": true,
+            "sameTarget": true,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "RETURN_ENERGY_BONUS",
+            "contexts": [
+                "ATTACK"
+            ],
+            "minimumAmount": 10,
+            "maximumAmount": 500,
+            "amountMultiple": 10,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                true
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        },
+        {
+            "opcode": "SELF_DAMAGE",
+            "contexts": [
+                "ATTACK"
+            ],
+            "minimumAmount": 10,
+            "maximumAmount": 500,
+            "amountMultiple": 10,
+            "selectors": [
+                "ANY"
+            ],
+            "destinations": [
+                "HAND"
+            ],
+            "optional": [
+                false
+            ],
+            "typedTargetRequired": false,
+            "sameTarget": false,
+            "parameters": [
+                "opcode",
+                "amount",
+                "selector",
+                "destination",
+                "optional",
+                "targetType",
+                "sameTarget"
+            ]
+        }
+    ]
+}

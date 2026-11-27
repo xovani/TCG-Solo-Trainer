@@ -1,0 +1,144 @@
+{
+    "deckId": "analysis-fixture",
+    "deckName": "Public isolated fixture",
+    "totalCards": 60,
+    "distinctReferences": 1,
+    "counts": {
+        "SUPPORTED_NATIVE": 0,
+        "SUPPORTED_LOCAL": 0,
+        "SUPPORTED_IMPORTED": 0,
+        "PENDING": 1,
+        "MISSING_REFERENCE": 0,
+        "INCOMPATIBLE": 0
+    },
+    "cards": [
+        {
+            "identity": {
+                "setCode": "NEW",
+                "number": "1",
+                "variant": "default",
+                "providerId": "new-001"
+            },
+            "names": [
+                "Unfamiliar draw 001"
+            ],
+            "copies": 60,
+            "status": "PENDING",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Unfamiliar draw 001"
+                    },
+                    "status": "PENDING",
+                    "reference": {
+                        "card": {
+                            "setCode": "NEW",
+                            "number": "001",
+                            "provider": "TCGDEX",
+                            "providerId": "new-001",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Unfamiliar draw 001"
+                        },
+                        "language": "en",
+                        "text": "Take two cards from the top of your deck and add them to your hand.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/new-001",
+                        "mechanicsDigest": "sha256:facbf9074a82ea0fc17667e5054736c3bf34a280de6ffc28115038a12d3f86ca"
+                    },
+                    "referenceDigest": "sha256-json-v1:5991b6c529924dd0448518a4698d6d3ade819efc5b44ff7079e9d6a60be81972",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": [
+                        {
+                            "code": "UNRECOGNIZED_TEXT",
+                            "path": "trainer",
+                            "message": "Cláusula ou combinação não suportada: Take two cards from the top of your deck and add them to your hand.",
+                            "missingCapability": null
+                        }
+                    ]
+                }
+            ],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:facbf9074a82ea0fc17667e5054736c3bf34a280de6ffc28115038a12d3f86ca"
+        }
+    ],
+    "pendingComponents": [
+        {
+            "reference": {
+                "card": {
+                    "setCode": "NEW",
+                    "number": "001",
+                    "provider": "TCGDEX",
+                    "providerId": "new-001",
+                    "variant": "default"
+                },
+                "effect": {
+                    "kind": "TRAINER",
+                    "key": "trainer",
+                    "name": "Unfamiliar draw 001"
+                },
+                "language": "en",
+                "text": "Take two cards from the top of your deck and add them to your hand.",
+                "source": "https://api.tcgdex.net/v2/en/cards/new-001",
+                "mechanicsDigest": "sha256:facbf9074a82ea0fc17667e5054736c3bf34a280de6ffc28115038a12d3f86ca"
+            },
+            "referenceDigest": "sha256-json-v1:5991b6c529924dd0448518a4698d6d3ade819efc5b44ff7079e9d6a60be81972",
+            "mechanics": {
+                "id": "new-001",
+                "localId": "001",
+                "set": {
+                    "id": "new"
+                },
+                "name": "Unfamiliar draw 001",
+                "category": "Trainer",
+                "rarity": "Common",
+                "regulationMark": "I",
+                "trainerType": "Item",
+                "effect": "Take two cards from the top of your deck and add them to your hand."
+            },
+            "diagnostics": [
+                {
+                    "code": "UNRECOGNIZED_TEXT",
+                    "path": "trainer",
+                    "message": "Cláusula ou combinação não suportada: Take two cards from the top of your deck and add them to your hand.",
+                    "missingCapability": null
+                }
+            ],
+            "availableCapabilities": [
+                "ABILITY.DRAW",
+                "ATTACK.DRAW",
+                "ATTACK.RETURN_ENERGY_BONUS",
+                "ATTACK.SELF_DAMAGE",
+                "EffectProgram.v1",
+                "TRAINER.ATTACH_DISCARD",
+                "TRAINER.DRAW",
+                "TRAINER.DRAW_TO",
+                "TRAINER.GUST",
+                "TRAINER.HEAL",
+                "TRAINER.RECOVER",
+                "TRAINER.SEARCH",
+                "TRAINER.SWITCH",
+                "cost.HAND_DISCARD",
+                "limit.ONCE_PER_POKEMON_TURN",
+                "requirement.BEHIND_IN_PRIZES",
+                "requirement.RECENT_OWN_KNOCKOUT"
+            ],
+            "packageFormatVersion": 1,
+            "effectSchemaVersion": 1
+        }
+    ],
+    "diagnostics": [],
+    "coverageComplete": false,
+    "libraryDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capabilityCatalogDigest": "8657584468e601e5f2c4e8c37d1223c7e9a02049c91532be775733607dc6f8e0",
+    "compilerVersion": 2,
+    "coverageVersion": "2026-10-15.4",
+    "packageFormatVersion": 1,
+    "effectSchemaVersion": 1,
+    "reportVersion": 1
+}

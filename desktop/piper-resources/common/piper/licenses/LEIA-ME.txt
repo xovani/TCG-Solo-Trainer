@@ -1,0 +1,7 @@
+Piper1.8.0 — OHF-Voice/piper1-gpl, GPL-3.0. Fonte e licença incluídas.
+Voz pt_BR-faber-medium: datasetCC0; MODEL_CARD original preservado.
+Runtime CPython3.13.9 incluído, licençaPSF em runtime/LICENSE.txt. Não exige Python instalado.
+ONNX Runtime1.32.0 (MIT), NumPy2.5.4 e demais dependências: licenças nos diretórios *.dist-info e pacotes do runtime.
+Fonte eSpeak fonemizador incluída. O reprodutor Windows não faz síntese de voz.
+Modelo/voz Piper, sem Kokoro e sem SAPI. Sem rede na execução.
+Fontes: https://github.com/OHF-Voice/piper1-gpl/tree/v1.8.0 e https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium

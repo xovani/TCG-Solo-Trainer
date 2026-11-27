@@ -1,0 +1,69 @@
+{
+  "engine": "OHF-Voice Piper1.8.0",
+  "voice": "pt_BR-faber-medium",
+  "python": "3.13.9 embedded x64",
+  "dependencies": [
+    {
+      "name": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4"
+    },
+    {
+      "name": "numpy-2.5.4-cp313-cp313-win_amd64.whl",
+      "sha256": "8b4d2fd2d34e5f8c9235ee787de5631a37a28402b15cb80814df973d2be54129"
+    },
+    {
+      "name": "onnxruntime-1.32.0-cp313-cp313-win_amd64.whl",
+      "sha256": "c7f9aa98036ba2a47aa041a4a8c6d0a1f7bfe1bde44c131dcd15ce334f2f148d"
+    },
+    {
+      "name": "packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+    },
+    {
+      "name": "pathvalidate-3.3.1-py3-none-any.whl",
+      "sha256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f"
+    },
+    {
+      "name": "piper_tts-1.8.0-cp39-abi3-win_amd64.whl",
+      "sha256": "5da9bfdb05dfe15da3536859d422e605483ffa6d2b3ec2c5b9593bae6b5aa6a4"
+    },
+    {
+      "name": "protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+      "sha256": "a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353"
+    }
+  ],
+  "modelSha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+  "resourceBytes": 271950273,
+  "source": "https://github.com/OHF-Voice/piper1-gpl/tree/v1.8.0",
+  "espeakCommit": "724808c5a83f9ef95fdd0db886ba7ba537ff224a",
+  "visualCpp": {
+    "source": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+    "version": "14.44.35211.0",
+    "files": [
+      {
+        "name": "msvcp140.dll",
+        "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+      },
+      {
+        "name": "msvcp140_1.dll",
+        "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+      },
+      {
+        "name": "vcruntime140.dll",
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+      },
+      {
+        "name": "vcruntime140_1.dll",
+        "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+      }
+    ]
+  },
+  "workerSha256": "384a94a647ed2ee6164aa481f6d5d8fa722c2b1c02a73e0cf2be84551aba0384",
+  "manifestSha256": "924d23990280c17958f4365c4242656a4afa76ac6fce04c10e7e2d4a52957380",
+  "startupVerification": {
+    "criticalFiles": 107,
+    "fullPackageFiles": 1971,
+    "criticalManifestSha256": "e1c834054ef3ed75bcb2763f1ef597169b9a251018617a9167538807f087af10",
+    "packageManifestSha256": "c615d99c2a772cf04fb8efeb59e1c45bdc2b5e31222dc80261c34b67609cf444"
+  }
+}

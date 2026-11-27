@@ -1,0 +1,30 @@
+Pokémon: 19
+4 Abra MEG 54
+4 Kadabra MEG 55
+3 Alakazam MEG 56
+3 Dunsparce JTG 120
+2 Dudunsparce TEF 129
+1 Clefairy ex da Lílian JTG 56
+1 Fezandipiti ex ASC 142
+1 Genesect SFA 40
+
+Treinador: 34
+4 Dawn PFL 87
+3 Hilda WHT 84
+3 Ordem da Chefia MEG 114
+1 Êri TEF 146
+1 Ajuda da Vitória TWM 155
+4 Poffin de Colega TEF 144
+4 Poké Tablet POR 81
+3 Doce Raro MEG 125
+2 Fragmento Encantado PFL 94
+1 Maca Noturna ASC 196
+1 Cinza Sagrada DRI 168
+2 Balão de Ar ASC 181
+1 Capacete da Sorte TWM 158
+4 Jaula de Batalha PFL 85
+
+Energia: 7
+4 Energia Psíquico Telepática POR 88
+2 Energia Psíquica MEE 13
+1 Energia Enriquecedora SSP 191

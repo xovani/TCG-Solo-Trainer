@@ -1,0 +1,37 @@
+Pokémon: 22
+2 Presa Grande PRE 55
+2 Mankey PBL 42
+2 Pupitar PRE 48
+2 Gabite da Cíntia ASC 110
+1 Stonjourner MEG 81
+2 Cranidos PBL 44
+1 Gible da Cíntia DRI 102
+1 Gible da Cíntia ASC 109
+2 Primeape PBL 43
+1 Sudowoodo do Ethan DRI 93
+1 Larvitar PRE 47
+1 Koraidon PBL 47
+1 Landorus BLK 53
+1 Larvitar JTG 80
+1 Okidogi ASC 122
+1 Drilbur PBL 46
+
+Treinador: 20
+4 Gongo de Luta MEG 116
+2 Fóssil Crânio Arcaico PBL 73
+3 Suplemento Premium Pro MEG 124
+1 Tranquilidade do AZ CRI 76
+1 Busca de Energia POR 72
+1 Drayton SSP 174
+1 Tarsila SCR 139
+3 Tarragon POR 85
+1 Poção POR 83
+1 Mata-Energia POR 73
+1 Cidade de Lumiose POR 77
+1 Espírito de Luta da Iris JTG 149
+
+Energia: 18
+2 Energia de Luta SVE 14
+16 Energia de Luta MEE 6
+
+Total Cards: 60

@@ -1,0 +1,26 @@
+Pokémon: 16
+3 Riolu MEG 76
+3 Mega Lucario ex MEG 77
+3 Solrock MEG 75
+2 Makuhita MEG 72
+2 Hariyama MEG 73
+2 Lunatone MEG 74
+1 Meowth ex POR 62
+
+Treinador: 33
+4 Determinação da Lílian MEG 119
+2 Juiz POR 76
+2 Ordem da Chefia MEG 114
+1 Petrel da Equipe Rocket DRI 176
+1 Compaixão do Wally MEG 132
+4 Gongo de Luta MEG 116
+4 Poké Tablet POR 81
+4 Suplemento Premium Pro MEG 124
+4 Ultra Bola MEG 131
+1 Carimbo da Injustiça TWM 165
+1 Substituição MEG 130
+2 Balão de Ar ASC 181
+3 Montanha da Gravidade SSP 177
+
+Energia: 11
+11 Energia Luta MEE 14

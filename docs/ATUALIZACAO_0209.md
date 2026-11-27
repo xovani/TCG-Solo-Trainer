@@ -1,0 +1,18 @@
+# Atualização 0.20.9 — Ações diretas e Estádio/Treinadores à direita
+
+## Objetivo
+Aprimorar a mesa central implementada na 0.20.8: reduzir a sequência "Minha jogada → Ação disponível → Selecionar" e aproveitar melhor as dimensões de celular/tablet em retrato e paisagem.
+
+## Implementações
+- **Ações diretas em duas colunas adaptativas:** no painel "Minha jogada", os filtros de categoria ficam à esquerda e a lista de TODAS as jogadas legalmente disponíveis no grupo selecionado aparece imediatamente à direita, sem abrir o menu suspenso "Ação disponível". Ao selecionar uma jogada, o diálogo de confirmação apresenta sua descrição, detalhes e eventuais decisões de moeda. A execução permanece condicionada à confirmação e à validação do motor.
+- **Responsividade:** abaixo de 310 dp úteis, os grupos passam a uma faixa horizontal e a lista aparece abaixo; nos demais formatos, filtros à esquerda (108 dp no celular; 176 dp no tablet/área larga) e opções à direita ocupando o restante. O painel usa a altura disponível. O layout recalcula com mudanças de orientação/tamanho, mantendo a mesa e o rodapé acessíveis.
+- **Encerrar turno fixo:** botão "Encerrar turno" no rodapé, sempre no mesmo local durante a vez humana. Ele fica desabilitado quando o motor não informa a ação legal `EndTurn`; a ação não aparece mais dentro de "Outras" nem exige seleção em lista. A transição é aplicada pelo motor e respeita suas restrições.
+- **Estádio e Treinadores na direita:** saiu a faixa horizontal do Estádio entre as duas mesas. A nova coluna lateral exibe o Estádio em jogo, com arte maior, e os Itens de Treinador já jogados publicamente no turno por BOT/jogador, também com miniaturas maiores e nomes. Não assume cartas ocultas da mão nem inventa registros de Apoiadores: o resumo do BOT segue identificando Item, Apoiador ou Estádio pelo nome e efeito quando usado.
+- **Layout adaptativo:** a área da mesa reduz/expande dinamicamente e mantém o Banco com rolagem horizontal independente. A coluna lateral tem 126 dp em telas menores e 195 dp em área larga, com cartas até 132/170 dp de altura e sua própria rolagem quando necessária.
+- **Compatibilidade:** motor de regras, BOT estratégico offline, Central de Efeitos, 12 decks, biblioteca cumulativa, imagens PT, schemas Room 3 e assinatura são preservados. O Solo Guiado físico continua usando o painel original.
+
+## Segurança e validação
+Backup prévio: `artifacts/backups/before-actions-direct-20261113-191209.zip`; SHA-256 `DC4F3B578C56D49F0AEDAD55F7BC2EFBDABC0BAA2DD4563CC4694089EC43E387`. Versão funcional 0.20.9, versionCode 40. Validação final: Gradle `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug`: **BUILD SUCCESSFUL**. **551 testes em 49 suítes**, sem erros, falhas ou ignorados; lint sem erros e 17 avisos. APK de instrumentação compilado, não executado em aparelho. Assinatura igual à 0.20.8; os assets de 12 decks, 192 referências e 192 imagens PT são byte a byte idênticos aos anteriores. APK: `artifacts/releases/solo-trainer-0.20.9.apk` (25.785.711 bytes), SHA-256 `07975D5B775E86B6CE5FE0F32647063E219F2ABCAE006E9B4603D5F733FC3CAD`. Relatório de validação `artifacts/releases/solo-trainer-0.20.9-validation.json`. Sem instalação em aparelho real.
+
+## Limitações
+A mesa acompanha somente informações que o motor conhece; a mão física humana permanece privada. Ações especiais continuam apresentando etapas obrigatórias para o jogador. A orientação retrato/paisagem foi tratada pelo dimensionamento responsivo do Compose, mas precisa de teste visual em celular e tablet reais, inclusive texto aumentado/acessibilidade.

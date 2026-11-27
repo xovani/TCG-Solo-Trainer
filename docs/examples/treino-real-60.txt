@@ -1,0 +1,11 @@
+# Exemplo auxiliar de treino livre: 60 cartas reais do catálogo selecionado.
+# Não é lista competitiva, recomendação de compra ou deck otimizado.
+4 Magnemite SVI 063
+4 Magneton SVI 064
+4 Charmander OBF 026
+4 Charmeleon OBF 027
+4 Potion SVI 188
+4 Switch SVI 194
+4 Nemona SVI 180
+16 Basic Fire Energy SVE 002
+16 Basic Lightning Energy SVE 004

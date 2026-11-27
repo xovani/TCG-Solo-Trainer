@@ -1,0 +1,48 @@
+{
+  "category": "Pokemon",
+  "id": "me01-095",
+  "localId": "095",
+  "name": "Dialga",
+  "rarity": "Rare",
+  "set": {
+    "id": "me01"
+  },
+  "hp": 140,
+  "types": [
+    "Metal"
+  ],
+  "stage": "Basic",
+  "attacks": [
+    {
+      "cost": [
+        "Metal"
+      ],
+      "name": "Beam",
+      "damage": 30
+    },
+    {
+      "cost": [
+        "Metal",
+        "Metal",
+        "Colorless"
+      ],
+      "name": "Chrono Burst",
+      "effect": "You may shuffle all Energy attached to this Pokémon into your deck and have this attack do 80 more damage.",
+      "damage": "80+"
+    }
+  ],
+  "weaknesses": [
+    {
+      "type": "Fire",
+      "value": "×2"
+    }
+  ],
+  "resistances": [
+    {
+      "type": "Grass",
+      "value": "-30"
+    }
+  ],
+  "retreat": 2,
+  "regulationMark": "I"
+}

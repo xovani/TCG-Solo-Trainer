@@ -1,0 +1,33 @@
+Pokémon: 16
+4 Zorua do N JTG 97
+4 Zoroark ex do N JTG 98
+2 Munkidori TWM 95
+1 Reshiram do N JTG 116
+1 Zekrom do N ASC 155
+1 Purrloin do N JTG 96
+1 Fezandipiti ex ASC 142
+1 Pecharunt ex SFA 39
+1 Tatsugiri TWM 131
+
+Treinador: 36
+4 Determinação da Lílian MEG 119
+3 Ordem da Chefia MEG 114
+2 Cyrano SSP 170
+2 Juiz POR 76
+1 Busca do Brock JTG 146
+1 Dom Secreto da Janine PRE 112
+1 Treino de Faixa Preta JTG 143
+4 Poffin de Colega TEF 144
+3 Poké Tablet POR 81
+3 PP Up do N JTG 153
+2 Ultra Bola MEG 131
+2 Maca Noturna ASC 196
+1 Caixa Secreta TWM 163
+1 Cartão Vermelho Especial CRI 82
+1 Balão de Ar ASC 181
+1 Moti Vinculante PRE 95
+1 Capacete Punk PFL 92
+3 Torre de Vigia da Equipe Rocket DRI 180
+
+Energia: 8
+8 Energia Escuridão MEE 15

@@ -1,0 +1,359 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Solo Trainer Effect Package 1 / Effect Schema 1",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "packageFormatVersion": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+        },
+        "effectSchemaVersion": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+        },
+        "requiredCapabilities": {
+            "type": "array",
+            "maxItems": 2400,
+            "items": {
+                "type": "string",
+                "maxLength": 30000
+            }
+        },
+        "definitions": {
+            "type": "array",
+            "maxItems": 2400,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                    "reference": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "card": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "setCode": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "number": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "provider": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "providerId": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "variant": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    }
+                                },
+                                "required": [
+                                    "setCode",
+                                    "number",
+                                    "provider",
+                                    "providerId",
+                                    "variant"
+                                ]
+                            },
+                            "effect": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "kind": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "key": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    }
+                                },
+                                "required": [
+                                    "kind",
+                                    "key",
+                                    "name"
+                                ]
+                            },
+                            "language": {
+                                "type": "string",
+                                "maxLength": 30000
+                            },
+                            "text": {
+                                "type": "string",
+                                "maxLength": 30000
+                            },
+                            "source": {
+                                "type": "string",
+                                "maxLength": 30000
+                            },
+                            "mechanicsDigest": {
+                                "type": "string",
+                                "maxLength": 30000
+                            }
+                        },
+                        "required": [
+                            "card",
+                            "effect",
+                            "language",
+                            "text",
+                            "source",
+                            "mechanicsDigest"
+                        ]
+                    },
+                    "referenceDigest": {
+                        "type": "string",
+                        "maxLength": 30000
+                    },
+                    "definitionVersion": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                    },
+                    "program": {
+                        "anyOf": [
+                            {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                    "irVersion": {
+                                        "type": "integer",
+                                        "minimum": -2147483648,
+                                        "maximum": 2147483647
+                                    },
+                                    "trigger": {
+                                        "type": "string",
+                                        "maxLength": 30000
+                                    },
+                                    "instructions": {
+                                        "type": "array",
+                                        "maxItems": 2400,
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "opcode": {
+                                                    "type": "string",
+                                                    "maxLength": 30000
+                                                },
+                                                "amount": {
+                                                    "type": "integer",
+                                                    "minimum": -2147483648,
+                                                    "maximum": 2147483647
+                                                },
+                                                "selector": {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "kind": {
+                                                            "type": "string",
+                                                            "maxLength": 30000
+                                                        },
+                                                        "type": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string",
+                                                                    "maxLength": 30000
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        },
+                                                        "maxHp": {
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "integer",
+                                                                    "minimum": -2147483648,
+                                                                    "maximum": 2147483647
+                                                                },
+                                                                {
+                                                                    "type": "null"
+                                                                }
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": []
+                                                },
+                                                "destination": {
+                                                    "type": "string",
+                                                    "maxLength": 30000
+                                                },
+                                                "optional": {
+                                                    "type": "boolean"
+                                                },
+                                                "targetType": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string",
+                                                            "maxLength": 30000
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ]
+                                                },
+                                                "sameTarget": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "opcode"
+                                            ]
+                                        }
+                                    },
+                                    "cost": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "kind": {
+                                                "type": "string",
+                                                "maxLength": 30000
+                                            },
+                                            "amount": {
+                                                "type": "integer",
+                                                "minimum": -2147483648,
+                                                "maximum": 2147483647
+                                            }
+                                        },
+                                        "required": []
+                                    },
+                                    "requirements": {
+                                        "type": "array",
+                                        "maxItems": 2400,
+                                        "items": {
+                                            "type": "string",
+                                            "maxLength": 30000
+                                        }
+                                    },
+                                    "oncePerTurn": {
+                                        "type": "boolean"
+                                    },
+                                    "modifiers": {
+                                        "type": "array",
+                                        "maxItems": 2400,
+                                        "items": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "kind": {
+                                                    "type": "string",
+                                                    "maxLength": 30000
+                                                },
+                                                "text": {
+                                                    "type": "string",
+                                                    "maxLength": 30000
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "text"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "irVersion",
+                                    "trigger",
+                                    "instructions"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "diagnostics": {
+                        "type": "array",
+                        "maxItems": 2400,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                                "kind": {
+                                    "type": "string",
+                                    "maxLength": 30000
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "maxLength": 30000
+                                }
+                            },
+                            "required": [
+                                "kind",
+                                "text"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "reference",
+                    "referenceDigest",
+                    "definitionVersion",
+                    "program"
+                ]
+            }
+        },
+        "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "origin": {
+                    "type": "string",
+                    "maxLength": 30000
+                },
+                "createdAt": {
+                    "type": "string",
+                    "maxLength": 30000
+                }
+            },
+            "required": [
+                "origin",
+                "createdAt"
+            ]
+        },
+        "requestId": {
+            "anyOf": [
+                {
+                    "type": "string",
+                    "maxLength": 30000
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "batchId": {
+            "anyOf": [
+                {
+                    "type": "string",
+                    "maxLength": 30000
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        }
+    },
+    "required": [
+        "packageFormatVersion",
+        "effectSchemaVersion",
+        "requiredCapabilities",
+        "definitions",
+        "provenance"
+    ]
+}

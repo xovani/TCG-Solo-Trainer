@@ -1,0 +1,1187 @@
+[
+  {
+    "id": {
+      "setCode": "MEG",
+      "number": "95"
+    },
+    "providerId": "me01-095",
+    "english": {
+      "name": "Dialga",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 140,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: I",
+        "Ataque: Beam · Custo: Metal · Dano: 30",
+        "Ataque: Chrono Burst · Custo: Metal, Metal, Colorless · Dano: 80+ · You may shuffle all Energy attached to this Pokémon into your deck and have this attack do 80 more damage.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me01-095\",\"localId\":\"095\",\"name\":\"Dialga\",\"rarity\":\"Rare\",\"set\":{\"id\":\"me01\"},\"hp\":140,\"types\":[\"Metal\"],\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Beam\",\"damage\":30},{\"cost\":[\"Metal\",\"Metal\",\"Colorless\"],\"name\":\"Chrono Burst\",\"effect\":\"You may shuffle all Energy attached to this Pokémon into your deck and have this attack do 80 more damage.\",\"damage\":\"80+\"}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Dialga",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 140,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: I",
+        "Ataque: Feixe · Custo: Metal · Dano: 30",
+        "Ataque: Explosão Temporal · Custo: Metal, Metal, Incolor · Dano: 80+ · Você pode embaralhar todas as Energias ligadas a este Pokémon no seu baralho e fazer este ataque causar 80 pontos de dano a mais.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me01-095\",\"localId\":\"095\",\"name\":\"Dialga\",\"rarity\":\"Rara\",\"set\":{\"id\":\"me01\"},\"hp\":140,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Feixe\",\"damage\":30},{\"cost\":[\"Metal\",\"Metal\",\"Incolor\"],\"name\":\"Explosão Temporal\",\"effect\":\"Você pode embaralhar todas as Energias ligadas a este Pokémon no seu baralho e fazer este ataque causar 80 pontos de dano a mais.\",\"damage\":\"80+\"}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099851566,
+    "translationCheckedAt": 1792099851800
+  },
+  {
+    "id": {
+      "setCode": "CRI",
+      "number": "63"
+    },
+    "providerId": "me04-063",
+    "english": {
+      "name": "Ferrothorn",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 130,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Ferroseed",
+        "Marca de regulamentação: J",
+        "Descrição: This Pokémon scrapes its spikes across rocks, and then uses the tips of its feelers to absorb the nutrients it finds within the stone.",
+        "Habilidade: Startling Drop · Ability · During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck.",
+        "Ataque: Special Whip · Custo: Metal, Metal · Dano: 70+ · If this Pokémon has any Special Energy attached, this attack does 70 more damage.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me04-063\",\"localId\":\"063\",\"name\":\"Ferrothorn\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me04\"},\"hp\":130,\"types\":[\"Metal\"],\"evolveFrom\":\"Ferroseed\",\"description\":\"This Pokémon scrapes its spikes across rocks, and then uses the tips of its feelers to absorb the nutrients it finds within the stone.\",\"stage\":\"Stage1\",\"abilities\":[{\"type\":\"Ability\",\"name\":\"Startling Drop\",\"effect\":\"During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck.\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Metal\"],\"name\":\"Special Whip\",\"effect\":\"If this Pokémon has any Special Energy attached, this attack does 70 more damage.\",\"damage\":\"70+\"}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Ferrothorn",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 130,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Marca de regulamentação: J",
+        "Habilidade: Queda Desconcertante · Habilidade · Durante o turno do seu oponente, se este Pokémon for descartado do seu baralho pelo efeito de um ataque ou Habilidade dos Pokémon do seu oponente, ou pelo efeito das cartas de Item ou Apoiador do seu oponente, descarte as 8 cartas de cima do baralho do seu oponente.",
+        "Ataque: Chicotada Especial · Custo: Metal, Metal · Dano: 70+ · Se este Pokémon tiver alguma Energia Especial ligada a ele, este ataque causará 70 pontos de dano a mais.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me04-063\",\"localId\":\"063\",\"name\":\"Ferrothorn\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me04\"},\"hp\":130,\"types\":[\"Metal\"],\"stage\":\"Estágio 1\",\"abilities\":[{\"type\":\"Habilidade\",\"name\":\"Queda Desconcertante\",\"effect\":\"Durante o turno do seu oponente, se este Pokémon for descartado do seu baralho pelo efeito de um ataque ou Habilidade dos Pokémon do seu oponente, ou pelo efeito das cartas de Item ou Apoiador do seu oponente, descarte as 8 cartas de cima do baralho do seu oponente.\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Metal\"],\"name\":\"Chicotada Especial\",\"effect\":\"Se este Pokémon tiver alguma Energia Especial ligada a ele, este ataque causará 70 pontos de dano a mais.\",\"damage\":\"70+\"}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099852452,
+    "translationCheckedAt": 1792099852687
+  },
+  {
+    "id": {
+      "setCode": "WHT",
+      "number": "69"
+    },
+    "providerId": "sv10.5w-069",
+    "english": {
+      "name": "Ferrothorn",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 140,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Ferroseed",
+        "Marca de regulamentação: I",
+        "Ataque: Power Whip · Custo: Metal · This attack does 20 damage to 1 of your opponent's Pokémon for each Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "Ataque: Metal Claw · Custo: Metal, Colorless, Colorless, Colorless · Dano: 130",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"sv10.5w-069\",\"localId\":\"069\",\"name\":\"Ferrothorn\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"sv10.5w\"},\"hp\":140,\"types\":[\"Metal\"],\"evolveFrom\":\"Ferroseed\",\"stage\":\"Stage1\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Power Whip\",\"effect\":\"This attack does 20 damage to 1 of your opponent's Pokémon for each Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)\"},{\"cost\":[\"Metal\",\"Colorless\",\"Colorless\",\"Colorless\"],\"name\":\"Metal Claw\",\"damage\":130}],\"retreat\":3,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Ferrothorn",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 140,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Evolui de: Ferroseed",
+        "Marca de regulamentação: I",
+        "Ataque: Chicote Poderoso · Custo: Metal · Este ataque causa 20 pontos de dano a 1 dos Pokémon do seu oponente para cada Energia ligada a este Pokémon. (Não aplique Fraqueza e Resistência aos Pokémon no Banco.)",
+        "Ataque: Garra de Metal · Custo: Metal, Incolor, Incolor, Incolor · Dano: 130",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"sv10.5w-069\",\"localId\":\"069\",\"name\":\"Ferrothorn\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"sv10.5w\"},\"hp\":140,\"types\":[\"Metal\"],\"evolveFrom\":\"Ferroseed\",\"stage\":\"Estágio 1\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Chicote Poderoso\",\"effect\":\"Este ataque causa 20 pontos de dano a 1 dos Pokémon do seu oponente para cada Energia ligada a este Pokémon. (Não aplique Fraqueza e Resistência aos Pokémon no Banco.)\"},{\"cost\":[\"Metal\",\"Incolor\",\"Incolor\",\"Incolor\"],\"name\":\"Garra de Metal\",\"damage\":130}],\"retreat\":3,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099853353,
+    "translationCheckedAt": 1792099853567
+  },
+  {
+    "id": {
+      "setCode": "CRI",
+      "number": "62"
+    },
+    "providerId": "me04-062",
+    "english": {
+      "name": "Ferroseed",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 70,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: J",
+        "Descrição: It defends itself by launching spikes, but its aim isn't very good at first. Only after a lot of practice will it improve.",
+        "Ataque: Rolling Tackle · Custo: Metal, Metal · Dano: 40",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me04-062\",\"localId\":\"062\",\"name\":\"Ferroseed\",\"rarity\":\"Common\",\"set\":{\"id\":\"me04\"},\"hp\":70,\"types\":[\"Metal\"],\"description\":\"It defends itself by launching spikes, but its aim isn't very good at first. Only after a lot of practice will it improve.\",\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\",\"Metal\"],\"name\":\"Rolling Tackle\",\"damage\":40}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Ferroseed",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 70,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: J",
+        "Ataque: Golpe de Colisão Rolante · Custo: Metal, Metal · Dano: 40",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me04-062\",\"localId\":\"062\",\"name\":\"Ferroseed\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me04\"},\"hp\":70,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\",\"Metal\"],\"name\":\"Golpe de Colisão Rolante\",\"damage\":40}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099853744,
+    "translationCheckedAt": 1792099853963
+  },
+  {
+    "id": {
+      "setCode": "PFL",
+      "number": "73"
+    },
+    "providerId": "me02-073",
+    "english": {
+      "name": "Togedemaru",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 80,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: I",
+        "Descrição: When it's in trouble, it curls up into a ball, makes its fur spikes stand on end, and then discharges electricity indiscriminately.",
+        "Ataque: Find a Friend · Custo: Colorless · Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "Ataque: Gnaw · Custo: Metal · Dano: 30",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me02-073\",\"localId\":\"073\",\"name\":\"Togedemaru\",\"rarity\":\"Common\",\"set\":{\"id\":\"me02\"},\"hp\":80,\"types\":[\"Metal\"],\"description\":\"When it's in trouble, it curls up into a ball, makes its fur spikes stand on end, and then discharges electricity indiscriminately.\",\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Colorless\"],\"name\":\"Find a Friend\",\"effect\":\"Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\"},{\"cost\":[\"Metal\"],\"name\":\"Gnaw\",\"damage\":30}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Togedemaru",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 80,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: I",
+        "Ataque: Encontre um Amigo · Custo: Incolor · Procure por um Pokémon no seu baralho, revele-o e coloque-o na sua mão. Em seguida, embaralhe o seu baralho.",
+        "Ataque: Roída · Custo: Metal · Dano: 30",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me02-073\",\"localId\":\"073\",\"name\":\"Togedemaru\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me02\"},\"hp\":80,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Incolor\"],\"name\":\"Encontre um Amigo\",\"effect\":\"Procure por um Pokémon no seu baralho, revele-o e coloque-o na sua mão. Em seguida, embaralhe o seu baralho.\"},{\"cost\":[\"Metal\"],\"name\":\"Roída\",\"damage\":30}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099854595,
+    "translationCheckedAt": 1792099854827
+  },
+  {
+    "id": {
+      "setCode": "PBL",
+      "number": "60"
+    },
+    "providerId": "me05-060",
+    "english": {
+      "name": "Skarmory",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 120,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: J",
+        "Ataque: Steel Cutter · Custo: Metal · Dano: 40× · Discard up to 2 Basic {M} Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way.",
+        "Fraqueza: Lightning · ×2",
+        "Resistência: Fighting · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me05-060\",\"localId\":\"060\",\"name\":\"Skarmory\",\"rarity\":\"Common\",\"set\":{\"id\":\"me05\"},\"hp\":120,\"types\":[\"Metal\"],\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Steel Cutter\",\"effect\":\"Discard up to 2 Basic {M} Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way.\",\"damage\":\"40×\"}],\"weaknesses\":[{\"type\":\"Lightning\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Fighting\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Skarmory",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 120,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: J",
+        "Ataque: Cortador de Aço · Custo: Metal · Dano: 40× · Descarte até 2 cartas de Energia {M} Básica da sua mão, e este ataque causa 40 pontos de dano para cada carta descartada desta forma.",
+        "Fraqueza: Elétrico · ×2",
+        "Resistência: Lutador · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me05-060\",\"localId\":\"060\",\"name\":\"Skarmory\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me05\"},\"hp\":120,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Cortador de Aço\",\"effect\":\"Descarte até 2 cartas de Energia {M} Básica da sua mão, e este ataque causa 40 pontos de dano para cada carta descartada desta forma.\",\"damage\":\"40×\"}],\"weaknesses\":[{\"type\":\"Elétrico\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Lutador\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099855480,
+    "translationCheckedAt": 1792099855684
+  },
+  {
+    "id": {
+      "setCode": "POR",
+      "number": "59"
+    },
+    "providerId": "me03-059",
+    "english": {
+      "name": "Klefki",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 70,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: J",
+        "Ataque: Memory Lock · Custo: Metal · Dano: 30 · Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me03-059\",\"localId\":\"059\",\"name\":\"Klefki\",\"rarity\":\"Common\",\"set\":{\"id\":\"me03\"},\"hp\":70,\"types\":[\"Metal\"],\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Memory Lock\",\"effect\":\"Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack.\",\"damage\":30}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Klefki",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 70,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: J",
+        "Ataque: Fechadura da Memória · Custo: Metal · Dano: 30 · Escolha 1 dos ataques do Pokémon Ativo do seu oponente. Durante o próximo turno do seu oponente, aquele Pokémon não poderá usar aquele ataque.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me03-059\",\"localId\":\"059\",\"name\":\"Klefki\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me03\"},\"hp\":70,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Fechadura da Memória\",\"effect\":\"Escolha 1 dos ataques do Pokémon Ativo do seu oponente. Durante o próximo turno do seu oponente, aquele Pokémon não poderá usar aquele ataque.\",\"damage\":30}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099856330,
+    "translationCheckedAt": 1792099856560
+  },
+  {
+    "id": {
+      "setCode": "PRE",
+      "number": "70"
+    },
+    "providerId": "sv08.5-070",
+    "english": {
+      "name": "Archaludon",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 180,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Duraludon",
+        "Marca de regulamentação: H",
+        "Habilidade: Metal Bridge · Ability · All of your Pokémon that have {M} Energy attached have no Retreat Cost.",
+        "Ataque: Iron Blaster · Custo: Metal, Metal, Colorless · Dano: 160 · During your next turn, this Pokémon can't attack.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"sv08.5-070\",\"localId\":\"070\",\"name\":\"Archaludon\",\"rarity\":\"Rare\",\"set\":{\"id\":\"sv08.5\"},\"hp\":180,\"types\":[\"Metal\"],\"evolveFrom\":\"Duraludon\",\"stage\":\"Stage1\",\"abilities\":[{\"type\":\"Ability\",\"name\":\"Metal Bridge\",\"effect\":\"All of your Pokémon that have {M} Energy attached have no Retreat Cost.\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Metal\",\"Colorless\"],\"name\":\"Iron Blaster\",\"effect\":\"During your next turn, this Pokémon can't attack.\",\"damage\":160}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Archaludon",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 180,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Evolui de: Duraludon",
+        "Marca de regulamentação: H",
+        "Habilidade: Ponte Metálica · Habilidade · Todos os seus Pokémon que têm Energia {M} ligada a eles não têm custo de Recuo.",
+        "Ataque: Detonador de Ferro · Custo: Metal, Metal, Incolor · Dano: 160 · Durante o seu próximo turno, este Pokémon não poderá atacar.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"sv08.5-070\",\"localId\":\"070\",\"name\":\"Archaludon\",\"rarity\":\"Rara\",\"set\":{\"id\":\"sv08.5\"},\"hp\":180,\"types\":[\"Metal\"],\"evolveFrom\":\"Duraludon\",\"stage\":\"Estágio 1\",\"abilities\":[{\"type\":\"Habilidade\",\"name\":\"Ponte Metálica\",\"effect\":\"Todos os seus Pokémon que têm Energia {M} ligada a eles não têm custo de Recuo.\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Metal\",\"Incolor\"],\"name\":\"Detonador de Ferro\",\"effect\":\"Durante o seu próximo turno, este Pokémon não poderá atacar.\",\"damage\":160}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099857177,
+    "translationCheckedAt": 1792099857588
+  },
+  {
+    "id": {
+      "setCode": "PFL",
+      "number": "75"
+    },
+    "providerId": "me02-075",
+    "english": {
+      "name": "Archaludon",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 180,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Duraludon",
+        "Marca de regulamentação: I",
+        "Descrição: It gathers static electricity from its surroundings. The beams it launches when down on all fours are tremendously powerful.",
+        "Ataque: Coated Attack · Custo: Metal, Metal, Metal · Dano: 120 · During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me02-075\",\"localId\":\"075\",\"name\":\"Archaludon\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me02\"},\"hp\":180,\"types\":[\"Metal\"],\"evolveFrom\":\"Duraludon\",\"description\":\"It gathers static electricity from its surroundings. The beams it launches when down on all fours are tremendously powerful.\",\"stage\":\"Stage1\",\"attacks\":[{\"cost\":[\"Metal\",\"Metal\",\"Metal\"],\"name\":\"Coated Attack\",\"effect\":\"During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon.\",\"damage\":120}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Archaludon",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 180,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Evolui de: Duraludon",
+        "Marca de regulamentação: I",
+        "Ataque: Ataque Revestido · Custo: Metal, Metal, Metal · Dano: 120 · Durante o próximo turno do seu oponente, previna todo o dano causado a este Pokémon por ataques de Pokémon Básicos.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me02-075\",\"localId\":\"075\",\"name\":\"Archaludon\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me02\"},\"hp\":180,\"types\":[\"Metal\"],\"evolveFrom\":\"Duraludon\",\"stage\":\"Estágio 1\",\"attacks\":[{\"cost\":[\"Metal\",\"Metal\",\"Metal\"],\"name\":\"Ataque Revestido\",\"effect\":\"Durante o próximo turno do seu oponente, previna todo o dano causado a este Pokémon por ataques de Pokémon Básicos.\",\"damage\":120}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099857776,
+    "translationCheckedAt": 1792099857962
+  },
+  {
+    "id": {
+      "setCode": "PFL",
+      "number": "74"
+    },
+    "providerId": "me02-074",
+    "english": {
+      "name": "Duraludon",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 130,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: I",
+        "Descrição: Duraludon's body is comprised of a special metal that's lightweight and scratch resistant. It's also smooth, as though it was given a mirror finish.",
+        "Ataque: Hyper Beam · Custo: Metal, Metal, Metal · Dano: 70 · Discard an Energy from your opponent's Active Pokémon.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me02-074\",\"localId\":\"074\",\"name\":\"Duraludon\",\"rarity\":\"Common\",\"set\":{\"id\":\"me02\"},\"hp\":130,\"types\":[\"Metal\"],\"description\":\"Duraludon's body is comprised of a special metal that's lightweight and scratch resistant. It's also smooth, as though it was given a mirror finish.\",\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\",\"Metal\",\"Metal\"],\"name\":\"Hyper Beam\",\"effect\":\"Discard an Energy from your opponent's Active Pokémon.\",\"damage\":70}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Duraludon",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 130,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: I",
+        "Ataque: Hiper-raio · Custo: Metal, Metal, Metal · Dano: 70 · Descarte uma Energia do Pokémon Ativo do seu oponente.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me02-074\",\"localId\":\"074\",\"name\":\"Duraludon\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me02\"},\"hp\":130,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\",\"Metal\",\"Metal\"],\"name\":\"Hiper-raio\",\"effect\":\"Descarte uma Energia do Pokémon Ativo do seu oponente.\",\"damage\":70}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099858143,
+    "translationCheckedAt": 1792099858326
+  },
+  {
+    "id": {
+      "setCode": "PRE",
+      "number": "69"
+    },
+    "providerId": "sv08.5-069",
+    "english": {
+      "name": "Duraludon",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 130,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: H",
+        "Ataque: Hammer In · Custo: Metal · Dano: 30",
+        "Ataque: Raging Hammer · Custo: Metal, Metal, Colorless · Dano: 80+ · This attack does 10 more damage for each damage counter on this Pokémon.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"sv08.5-069\",\"localId\":\"069\",\"name\":\"Duraludon\",\"rarity\":\"Common\",\"set\":{\"id\":\"sv08.5\"},\"hp\":130,\"types\":[\"Metal\"],\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Hammer In\",\"damage\":30},{\"cost\":[\"Metal\",\"Metal\",\"Colorless\"],\"name\":\"Raging Hammer\",\"effect\":\"This attack does 10 more damage for each damage counter on this Pokémon.\",\"damage\":\"80+\"}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Duraludon",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 130,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: H",
+        "Ataque: Martelada · Custo: Metal · Dano: 30",
+        "Ataque: Martelo Feroz · Custo: Metal, Metal, Incolor · Dano: 80+ · Este ataque causa 10 pontos de dano a mais para cada contador de dano neste Pokémon.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 2"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"sv08.5-069\",\"localId\":\"069\",\"name\":\"Duraludon\",\"rarity\":\"Comum\",\"set\":{\"id\":\"sv08.5\"},\"hp\":130,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Martelada\",\"damage\":30},{\"cost\":[\"Metal\",\"Metal\",\"Incolor\"],\"name\":\"Martelo Feroz\",\"effect\":\"Este ataque causa 10 pontos de dano a mais para cada contador de dano neste Pokémon.\",\"damage\":\"80+\"}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":2,\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099858527,
+    "translationCheckedAt": 1792099858728
+  },
+  {
+    "id": {
+      "setCode": "ASC",
+      "number": "148"
+    },
+    "providerId": "me02.5-148",
+    "english": {
+      "name": "Kingambit",
+      "category": "POKEMON",
+      "stage": "Stage2",
+      "hp": 170,
+      "lines": [
+        "Estágio: Stage2",
+        "Evolui de: Bisharp",
+        "Marca de regulamentação: I",
+        "Descrição: Though it commands a massive army in battle, it’s not skilled at devising complex strategies. It just uses brute strength to keep pushing.",
+        "Habilidade: Supreme Overlord · Ability · Attacks used by this Pokémon do 30 more damage to your opponent's Active Pokémon for each Prize card your opponent has taken (before applying Weakness and Resistance).",
+        "Ataque: Double-Edged Slash · Custo: Metal, Metal · Dano: 180 · This Pokémon also does 50 damage to itself.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me02.5-148\",\"localId\":\"148\",\"name\":\"Kingambit\",\"rarity\":\"Rare\",\"set\":{\"id\":\"me02.5\"},\"hp\":170,\"types\":[\"Metal\"],\"evolveFrom\":\"Bisharp\",\"description\":\"Though it commands a massive army in battle, it’s not skilled at devising complex strategies. It just uses brute strength to keep pushing.\",\"stage\":\"Stage2\",\"abilities\":[{\"type\":\"Ability\",\"name\":\"Supreme Overlord\",\"effect\":\"Attacks used by this Pokémon do 30 more damage to your opponent's Active Pokémon for each Prize card your opponent has taken (before applying Weakness and Resistance).\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Metal\"],\"name\":\"Double-Edged Slash\",\"effect\":\"This Pokémon also does 50 damage to itself.\",\"damage\":180}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Kingambit",
+      "category": "POKEMON",
+      "stage": "Estágio 2",
+      "hp": 170,
+      "lines": [
+        "Estágio: Estágio 2",
+        "Evolui de: Bisharp",
+        "Marca de regulamentação: I",
+        "Habilidade: General Supremo · Habilidade · Os ataques usados por este Pokémon causam 30 pontos de dano a mais ao Pokémon Ativo do seu oponente para cada carta de Prêmio que seu oponente pegou (antes de aplicar Fraqueza e Resistência).",
+        "Ataque: Talho de Dois Gumes · Custo: Metal, Metal · Dano: 180 · Este Pokémon também causa 50 pontos de dano a si mesmo.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me02.5-148\",\"localId\":\"148\",\"name\":\"Kingambit\",\"rarity\":\"Rara\",\"set\":{\"id\":\"me02.5\"},\"hp\":170,\"types\":[\"Metal\"],\"evolveFrom\":\"Bisharp\",\"stage\":\"Estágio 2\",\"abilities\":[{\"type\":\"Habilidade\",\"name\":\"General Supremo\",\"effect\":\"Os ataques usados por este Pokémon causam 30 pontos de dano a mais ao Pokémon Ativo do seu oponente para cada carta de Prêmio que seu oponente pegou (antes de aplicar Fraqueza e Resistência).\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Metal\"],\"name\":\"Talho de Dois Gumes\",\"effect\":\"Este Pokémon também causa 50 pontos de dano a si mesmo.\",\"damage\":180}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099859550,
+    "translationCheckedAt": 1792099859759
+  },
+  {
+    "id": {
+      "setCode": "ASC",
+      "number": "147"
+    },
+    "providerId": "me02.5-147",
+    "english": {
+      "name": "Bisharp",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 120,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Pawniard",
+        "Marca de regulamentação: I",
+        "Descrição: Bisharp mercilessly cuts its opponents to pieces with the sharp blades covering its body. It will do anything to win.",
+        "Ataque: Rapid Draw · Custo: Metal · Dano: 50 · Draw 2 cards.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me02.5-147\",\"localId\":\"147\",\"name\":\"Bisharp\",\"rarity\":\"Common\",\"set\":{\"id\":\"me02.5\"},\"hp\":120,\"types\":[\"Metal\"],\"evolveFrom\":\"Pawniard\",\"description\":\"Bisharp mercilessly cuts its opponents to pieces with the sharp blades covering its body. It will do anything to win.\",\"stage\":\"Stage1\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Rapid Draw\",\"effect\":\"Draw 2 cards.\",\"damage\":50}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Bisharp",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 120,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Evolui de: Pawniard",
+        "Marca de regulamentação: I",
+        "Ataque: Retirada Rápida · Custo: Metal · Dano: 50 · Compre 2 cartas.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me02.5-147\",\"localId\":\"147\",\"name\":\"Bisharp\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me02.5\"},\"hp\":120,\"types\":[\"Metal\"],\"evolveFrom\":\"Pawniard\",\"stage\":\"Estágio 1\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Retirada Rápida\",\"effect\":\"Compre 2 cartas.\",\"damage\":50}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":1,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099860060,
+    "translationCheckedAt": 1792099860276
+  },
+  {
+    "id": {
+      "setCode": "BLK",
+      "number": "64"
+    },
+    "providerId": "sv10.5b-064",
+    "english": {
+      "name": "Pawniard",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 60,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: I",
+        "Ataque: Corner · Custo: Metal · Dano: 10 · During your opponent's next turn, the Defending Pokémon can't retreat.",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"sv10.5b-064\",\"localId\":\"064\",\"name\":\"Pawniard\",\"rarity\":\"Common\",\"set\":{\"id\":\"sv10.5b\"},\"hp\":60,\"types\":[\"Metal\"],\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Corner\",\"effect\":\"During your opponent's next turn, the Defending Pokémon can't retreat.\",\"damage\":10}],\"retreat\":1,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Pawniard",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 60,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: I",
+        "Ataque: Quina · Custo: Metal · Dano: 10 · Durante o próximo turno do seu oponente, o Pokémon Defensor não poderá recuar.",
+        "Recuo: 1"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"sv10.5b-064\",\"localId\":\"064\",\"name\":\"Pawniard\",\"rarity\":\"Comum\",\"set\":{\"id\":\"sv10.5b\"},\"hp\":60,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Quina\",\"effect\":\"Durante o próximo turno do seu oponente, o Pokémon Defensor não poderá recuar.\",\"damage\":10}],\"retreat\":1,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099860498,
+    "translationCheckedAt": 1792099860716
+  },
+  {
+    "id": {
+      "setCode": "PRE",
+      "number": "67"
+    },
+    "providerId": "sv08.5-067",
+    "english": {
+      "name": "Bronzong",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 130,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Bronzor",
+        "Marca de regulamentação: H",
+        "Habilidade: Protective Bell · Ability · All of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+        "Ataque: Heavy Impact · Custo: Metal, Colorless · Dano: 50",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"sv08.5-067\",\"localId\":\"067\",\"name\":\"Bronzong\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"sv08.5\"},\"hp\":130,\"types\":[\"Metal\"],\"evolveFrom\":\"Bronzor\",\"stage\":\"Stage1\",\"abilities\":[{\"type\":\"Ability\",\"name\":\"Protective Bell\",\"effect\":\"All of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Colorless\"],\"name\":\"Heavy Impact\",\"damage\":50}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Bronzong",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 130,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Evolui de: Bronzor",
+        "Marca de regulamentação: H",
+        "Habilidade: Sino Protetor · Habilidade · Todos os seus Pokémon recebem 10 pontos de dano a menos de ataques dos Pokémon do seu oponente (depois de aplicar Fraqueza e Resistência).",
+        "Ataque: Impacto Pesado · Custo: Metal, Incolor · Dano: 50",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"sv08.5-067\",\"localId\":\"067\",\"name\":\"Bronzong\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"sv08.5\"},\"hp\":130,\"types\":[\"Metal\"],\"evolveFrom\":\"Bronzor\",\"stage\":\"Estágio 1\",\"abilities\":[{\"type\":\"Habilidade\",\"name\":\"Sino Protetor\",\"effect\":\"Todos os seus Pokémon recebem 10 pontos de dano a menos de ataques dos Pokémon do seu oponente (depois de aplicar Fraqueza e Resistência).\"}],\"attacks\":[{\"cost\":[\"Metal\",\"Incolor\"],\"name\":\"Impacto Pesado\",\"damage\":50}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099860944,
+    "translationCheckedAt": 1792099861151
+  },
+  {
+    "id": {
+      "setCode": "PFL",
+      "number": "72"
+    },
+    "providerId": "me02-072",
+    "english": {
+      "name": "Bronzong",
+      "category": "POKEMON",
+      "stage": "Stage1",
+      "hp": 140,
+      "lines": [
+        "Estágio: Stage1",
+        "Evolui de: Bronzor",
+        "Marca de regulamentação: I",
+        "Descrição: In ages past, this Pokémon was revered as a bringer of rain. It was found buried in the ground.",
+        "Ataque: Triple Draw · Custo: Colorless · Draw 3 cards.",
+        "Ataque: Tool Drop · Custo: Colorless, Colorless, Colorless · Dano: 40× · This attack does 40 damage for each Pokémon Tool attached to all Pokémon.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me02-072\",\"localId\":\"072\",\"name\":\"Bronzong\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me02\"},\"hp\":140,\"types\":[\"Metal\"],\"evolveFrom\":\"Bronzor\",\"description\":\"In ages past, this Pokémon was revered as a bringer of rain. It was found buried in the ground.\",\"stage\":\"Stage1\",\"attacks\":[{\"cost\":[\"Colorless\"],\"name\":\"Triple Draw\",\"effect\":\"Draw 3 cards.\"},{\"cost\":[\"Colorless\",\"Colorless\",\"Colorless\"],\"name\":\"Tool Drop\",\"effect\":\"This attack does 40 damage for each Pokémon Tool attached to all Pokémon.\",\"damage\":\"40×\"}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Bronzong",
+      "category": "POKEMON",
+      "stage": "Estágio 1",
+      "hp": 140,
+      "lines": [
+        "Estágio: Estágio 1",
+        "Evolui de: Bronzor",
+        "Marca de regulamentação: I",
+        "Ataque: Compra Tripla · Custo: Incolor · Compre 3 cartas.",
+        "Ataque: Queda de Ferramenta · Custo: Incolor, Incolor, Incolor · Dano: 40× · Este ataque causa 40 pontos de dano para cada Ferramenta Pokémon ligada a todos os Pokémon.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me02-072\",\"localId\":\"072\",\"name\":\"Bronzong\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me02\"},\"hp\":140,\"types\":[\"Metal\"],\"evolveFrom\":\"Bronzor\",\"stage\":\"Estágio 1\",\"attacks\":[{\"cost\":[\"Incolor\"],\"name\":\"Compra Tripla\",\"effect\":\"Compre 3 cartas.\"},{\"cost\":[\"Incolor\",\"Incolor\",\"Incolor\"],\"name\":\"Queda de Ferramenta\",\"effect\":\"Este ataque causa 40 pontos de dano para cada Ferramenta Pokémon ligada a todos os Pokémon.\",\"damage\":\"40×\"}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099861409,
+    "translationCheckedAt": 1792099862116
+  },
+  {
+    "id": {
+      "setCode": "PBL",
+      "number": "63"
+    },
+    "providerId": "me05-063",
+    "english": {
+      "name": "Bronzor",
+      "category": "POKEMON",
+      "stage": "Basic",
+      "hp": 80,
+      "lines": [
+        "Estágio: Basic",
+        "Marca de regulamentação: J",
+        "Ataque: Mirror Attack · Custo: Metal · Dano: 10+ · If your opponent's Active Pokémon is a {M} Pokémon, this attack does 30 more damage.",
+        "Fraqueza: Fire · ×2",
+        "Resistência: Grass · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokemon\",\"id\":\"me05-063\",\"localId\":\"063\",\"name\":\"Bronzor\",\"rarity\":\"Common\",\"set\":{\"id\":\"me05\"},\"hp\":80,\"types\":[\"Metal\"],\"stage\":\"Basic\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Mirror Attack\",\"effect\":\"If your opponent's Active Pokémon is a {M} Pokémon, this attack does 30 more damage.\",\"damage\":\"10+\"}],\"weaknesses\":[{\"type\":\"Fire\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Grass\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Bronzor",
+      "category": "POKEMON",
+      "stage": "Básico",
+      "hp": 80,
+      "lines": [
+        "Estágio: Básico",
+        "Marca de regulamentação: J",
+        "Ataque: Golpe Espelhado · Custo: Metal · Dano: 10+ · Se o Pokémon Ativo do seu oponente for um Pokémon {M}, este ataque causará 30 pontos de dano a mais.",
+        "Fraqueza: Fogo · ×2",
+        "Resistência: Planta · -30",
+        "Recuo: 3"
+      ],
+      "rulesJson": "{\"category\":\"Pokémon\",\"id\":\"me05-063\",\"localId\":\"063\",\"name\":\"Bronzor\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me05\"},\"hp\":80,\"types\":[\"Metal\"],\"stage\":\"Básico\",\"attacks\":[{\"cost\":[\"Metal\"],\"name\":\"Golpe Espelhado\",\"effect\":\"Se o Pokémon Ativo do seu oponente for um Pokémon {M}, este ataque causará 30 pontos de dano a mais.\",\"damage\":\"10+\"}],\"weaknesses\":[{\"type\":\"Fogo\",\"value\":\"×2\"}],\"resistances\":[{\"type\":\"Planta\",\"value\":\"-30\"}],\"retreat\":3,\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099862516,
+    "translationCheckedAt": 1792099862709
+  },
+  {
+    "id": {
+      "setCode": "ASC",
+      "number": "215"
+    },
+    "providerId": "me02.5-215",
+    "english": {
+      "name": "Waitress",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: J",
+        "Efeito: Look at the top 6 cards of your deck and attach a Basic Energy card you find there to 1 of your Pokémon. Shuffle the other cards back into your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me02.5-215\",\"localId\":\"215\",\"name\":\"Waitress\",\"rarity\":\"Common\",\"set\":{\"id\":\"me02.5\"},\"effect\":\"Look at the top 6 cards of your deck and attach a Basic Energy card you find there to 1 of your Pokémon. Shuffle the other cards back into your deck.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Garçonete",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: J",
+        "Efeito: Olhe as 6 cartas de cima do seu baralho e ligue uma carta de Energia Básica que você encontrar lá a 1 dos seus Pokémon. Embaralhe as outras cartas de volta no seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me02.5-215\",\"localId\":\"215\",\"name\":\"Garçonete\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me02.5\"},\"effect\":\"Olhe as 6 cartas de cima do seu baralho e ligue uma carta de Energia Básica que você encontrar lá a 1 dos seus Pokémon. Embaralhe as outras cartas de volta no seu baralho.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099862928,
+    "translationCheckedAt": 1792099863132
+  },
+  {
+    "id": {
+      "setCode": "ASC",
+      "number": "200"
+    },
+    "providerId": "me02.5-200",
+    "english": {
+      "name": "Surfer",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: H",
+        "Efeito: Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me02.5-200\",\"localId\":\"200\",\"name\":\"Surfer\",\"rarity\":\"Common\",\"set\":{\"id\":\"me02.5\"},\"effect\":\"Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Surfista",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: H",
+        "Efeito: Troque o seu Pokémon Ativo por 1 dos seus Pokémon no Banco. Se fizer isto, compre cartas até ter 5 cartas na sua mão."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me02.5-200\",\"localId\":\"200\",\"name\":\"Surfista\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me02.5\"},\"effect\":\"Troque o seu Pokémon Ativo por 1 dos seus Pokémon no Banco. Se fizer isto, compre cartas até ter 5 cartas na sua mão.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099863376,
+    "translationCheckedAt": 1792099863589
+  },
+  {
+    "id": {
+      "setCode": "POR",
+      "number": "76"
+    },
+    "providerId": "me03-076",
+    "english": {
+      "name": "Judge",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: J",
+        "Efeito: Each player shuffles their hand into their deck and draws 4 cards."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me03-076\",\"localId\":\"076\",\"name\":\"Judge\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me03\"},\"effect\":\"Each player shuffles their hand into their deck and draws 4 cards.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Juiz",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: J",
+        "Efeito: Cada jogador embaralha a própria mão no próprio baralho e compra 4 cartas."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me03-076\",\"localId\":\"076\",\"name\":\"Juiz\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me03\"},\"effect\":\"Cada jogador embaralha a própria mão no próprio baralho e compra 4 cartas.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099863807,
+    "translationCheckedAt": 1792099864053
+  },
+  {
+    "id": {
+      "setCode": "CRI",
+      "number": "76"
+    },
+    "providerId": "me04-076",
+    "english": {
+      "name": "AZ's Tranquility",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: J",
+        "Efeito: Switch your Active Pokémon with 1 of your Benched Pokémon. If you moved a Pokémon ex to your Bench in this way, heal 80 damage from that Pokémon."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me04-076\",\"localId\":\"076\",\"name\":\"AZ's Tranquility\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me04\"},\"effect\":\"Switch your Active Pokémon with 1 of your Benched Pokémon. If you moved a Pokémon ex to your Bench in this way, heal 80 damage from that Pokémon.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Tranquilidade do AZ",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: J",
+        "Efeito: Troque o seu Pokémon Ativo por 1 dos seus Pokémon no Banco. Se você moveu um Pokémon ex para o seu Banco desta forma, cure 80 pontos de dano daquele Pokémon."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me04-076\",\"localId\":\"076\",\"name\":\"Tranquilidade do AZ\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me04\"},\"effect\":\"Troque o seu Pokémon Ativo por 1 dos seus Pokémon no Banco. Se você moveu um Pokémon ex para o seu Banco desta forma, cure 80 pontos de dano daquele Pokémon.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099864294,
+    "translationCheckedAt": 1792099864521
+  },
+  {
+    "id": {
+      "setCode": "PBL",
+      "number": "78"
+    },
+    "providerId": "me05-078",
+    "english": {
+      "name": "Gwynn",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: J",
+        "Efeito: Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me05-078\",\"localId\":\"078\",\"name\":\"Gwynn\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me05\"},\"effect\":\"Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)\",\"trainerType\":\"Supporter\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Clarita",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: J",
+        "Efeito: Descarte até 2 Pokémon que não têm uma Caixa de Regras da sua mão e compre 3 cartas para cada carta descartada desta forma. (Pokémon ex, Pokémon V, etc. têm Caixa de Regras.)"
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me05-078\",\"localId\":\"078\",\"name\":\"Clarita\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me05\"},\"effect\":\"Descarte até 2 Pokémon que não têm uma Caixa de Regras da sua mão e compre 3 cartas para cada carta descartada desta forma. (Pokémon ex, Pokémon V, etc. têm Caixa de Regras.)\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099864810,
+    "translationCheckedAt": 1792099865055
+  },
+  {
+    "id": {
+      "setCode": "SSP",
+      "number": "174"
+    },
+    "providerId": "sv08-174",
+    "english": {
+      "name": "Drayton",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: H",
+        "Efeito: Look at the top 7 cards of your deck. You may reveal a Pokémon and a Trainer card you find there and put them into your hand. Shuffle the other cards back into your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"sv08-174\",\"localId\":\"174\",\"name\":\"Drayton\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"sv08\"},\"effect\":\"Look at the top 7 cards of your deck. You may reveal a Pokémon and a Trainer card you find there and put them into your hand. Shuffle the other cards back into your deck.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Drayton",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: H",
+        "Efeito: Olhe as 7 cartas de cima do seu baralho. Você pode revelar um Pokémon e uma carta de Treinador que encontrar lá e colocá-los na sua mão. Embaralhe as outras cartas de volta no seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"sv08-174\",\"localId\":\"174\",\"name\":\"Drayton\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"sv08\"},\"effect\":\"Olhe as 7 cartas de cima do seu baralho. Você pode revelar um Pokémon e uma carta de Treinador que encontrar lá e colocá-los na sua mão. Embaralhe as outras cartas de volta no seu baralho.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099865240,
+    "translationCheckedAt": 1792099865412
+  },
+  {
+    "id": {
+      "setCode": "JTG",
+      "number": "146"
+    },
+    "providerId": "sv09-146",
+    "english": {
+      "name": "Brock's Scouting",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: I",
+        "Efeito: Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"sv09-146\",\"localId\":\"146\",\"name\":\"Brock's Scouting\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"sv09\"},\"effect\":\"Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Busca do Brock",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: I",
+        "Efeito: Procure por até 2 Pokémon Básicos ou 1 Pokémon de Evolução no seu baralho, revele-os e coloque-os na sua mão. Em seguida, embaralhe o seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"sv09-146\",\"localId\":\"146\",\"name\":\"Busca do Brock\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"sv09\"},\"effect\":\"Procure por até 2 Pokémon Básicos ou 1 Pokémon de Evolução no seu baralho, revele-os e coloque-os na sua mão. Em seguida, embaralhe o seu baralho.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099865625,
+    "translationCheckedAt": 1792099865841
+  },
+  {
+    "id": {
+      "setCode": "TEF",
+      "number": "148"
+    },
+    "providerId": "sv05-148",
+    "english": {
+      "name": "Full Metal Lab",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Stadium",
+        "Marca de regulamentação: H",
+        "Efeito: {M} Pokémon (both yours and your opponent's) take 30 less damage from attacks from the opponent's Pokémon (after applying Weakness and Resistance)."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"sv05-148\",\"localId\":\"148\",\"name\":\"Full Metal Lab\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"sv05\"},\"effect\":\"{M} Pokémon (both yours and your opponent's) take 30 less damage from attacks from the opponent's Pokémon (after applying Weakness and Resistance).\",\"trainerType\":\"Stadium\",\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Laboratório Metálico",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Estádio",
+        "Marca de regulamentação: H",
+        "Efeito: Os Pokémon {M} (seus e do seu oponente) recebem 30 pontos de dano a menos de ataques dos Pokémon do oponente (depois de aplicar Fraqueza e Resistência)."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"sv05-148\",\"localId\":\"148\",\"name\":\"Laboratório Metálico\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"sv05\"},\"effect\":\"Os Pokémon {M} (seus e do seu oponente) recebem 30 pontos de dano a menos de ataques dos Pokémon do oponente (depois de aplicar Fraqueza e Resistência).\",\"trainerType\":\"Estádio\",\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099866063,
+    "translationCheckedAt": 1792099866313
+  },
+  {
+    "id": {
+      "setCode": "ASC",
+      "number": "184"
+    },
+    "providerId": "me02.5-184",
+    "english": {
+      "name": "Buddy-Buddy Poffin",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: H",
+        "Efeito: Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me02.5-184\",\"localId\":\"184\",\"name\":\"Buddy-Buddy Poffin\",\"rarity\":\"Common\",\"set\":{\"id\":\"me02.5\"},\"effect\":\"Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.\",\"trainerType\":\"Item\",\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Poffin de Colega",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: H",
+        "Efeito: Procure por até 2 Pokémon Básicos com 70 PS ou menos no seu baralho e coloque-os no seu Banco. Em seguida, embaralhe o seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me02.5-184\",\"localId\":\"184\",\"name\":\"Poffin de Colega\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me02.5\"},\"effect\":\"Procure por até 2 Pokémon Básicos com 70 PS ou menos no seu baralho e coloque-os no seu Banco. Em seguida, embaralhe o seu baralho.\",\"trainerType\":\"Item\",\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099866539,
+    "translationCheckedAt": 1792099866743
+  },
+  {
+    "id": {
+      "setCode": "MEG",
+      "number": "131"
+    },
+    "providerId": "me01-131",
+    "english": {
+      "name": "Ultra Ball",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: I",
+        "Efeito: You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me01-131\",\"localId\":\"131\",\"name\":\"Ultra Ball\",\"rarity\":\"Common\",\"set\":{\"id\":\"me01\"},\"effect\":\"You can use this card only if you discard 2 other cards from your hand.\\n\\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\",\"trainerType\":\"Item\",\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Ultra Bola",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: I",
+        "Efeito: Você só pode usar esta carta se descartar outras 2 cartas da sua mão.\n\nProcure por um Pokémon no seu baralho, revele-o e coloque-o na sua mão. Em seguida, embaralhe o seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me01-131\",\"localId\":\"131\",\"name\":\"Ultra Bola\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me01\"},\"effect\":\"Você só pode usar esta carta se descartar outras 2 cartas da sua mão.\\n\\nProcure por um Pokémon no seu baralho, revele-o e coloque-o na sua mão. Em seguida, embaralhe o seu baralho.\",\"trainerType\":\"Item\",\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099836247,
+    "translationCheckedAt": 1792099836481
+  },
+  {
+    "id": {
+      "setCode": "POR",
+      "number": "83"
+    },
+    "providerId": "me03-083",
+    "english": {
+      "name": "Potion",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: J",
+        "Efeito: Heal 30 damage from 1 of your Pokémon."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me03-083\",\"localId\":\"083\",\"name\":\"Potion\",\"rarity\":\"Common\",\"set\":{\"id\":\"me03\"},\"effect\":\"Heal 30 damage from 1 of your Pokémon.\",\"trainerType\":\"Item\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Poção",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: J",
+        "Efeito: Cure 30 pontos de dano de 1 dos seus Pokémon."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me03-083\",\"localId\":\"083\",\"name\":\"Poção\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me03\"},\"effect\":\"Cure 30 pontos de dano de 1 dos seus Pokémon.\",\"trainerType\":\"Item\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099866948,
+    "translationCheckedAt": 1792099867169
+  },
+  {
+    "id": {
+      "setCode": "POR",
+      "number": "72"
+    },
+    "providerId": "me03-072",
+    "english": {
+      "name": "Energy Search",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: J",
+        "Efeito: Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me03-072\",\"localId\":\"072\",\"name\":\"Energy Search\",\"rarity\":\"Common\",\"set\":{\"id\":\"me03\"},\"effect\":\"Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.\",\"trainerType\":\"Item\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Busca de Energia",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: J",
+        "Efeito: Procure por uma carta de Energia Básica no seu baralho, revele-a e coloque-a na sua mão. Em seguida, embaralhe o seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me03-072\",\"localId\":\"072\",\"name\":\"Busca de Energia\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me03\"},\"effect\":\"Procure por uma carta de Energia Básica no seu baralho, revele-a e coloque-a na sua mão. Em seguida, embaralhe o seu baralho.\",\"trainerType\":\"Item\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099867391,
+    "translationCheckedAt": 1792099867627
+  },
+  {
+    "id": {
+      "setCode": "MEG",
+      "number": "125"
+    },
+    "providerId": "me01-125",
+    "english": {
+      "name": "Rare Candy",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: I",
+        "Efeito: Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me01-125\",\"localId\":\"125\",\"name\":\"Rare Candy\",\"rarity\":\"Common\",\"set\":{\"id\":\"me01\"},\"effect\":\"Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.\",\"trainerType\":\"Item\",\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Doce Raro",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: I",
+        "Efeito: Escolha 1 dos seus Pokémon Básicos em jogo. Se você tiver uma carta de Estágio 2 na sua mão que evolua daquele Pokémon, coloque-a sobre o Pokémon Básico para evoluí-lo, pulando o Estágio 1. Você não pode usar esta carta durante o seu primeiro turno ou em um Pokémon Básico que foi colocado em jogo neste turno."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me01-125\",\"localId\":\"125\",\"name\":\"Doce Raro\",\"rarity\":\"Comum\",\"set\":{\"id\":\"me01\"},\"effect\":\"Escolha 1 dos seus Pokémon Básicos em jogo. Se você tiver uma carta de Estágio 2 na sua mão que evolua daquele Pokémon, coloque-a sobre o Pokémon Básico para evoluí-lo, pulando o Estágio 1. Você não pode usar esta carta durante o seu primeiro turno ou em um Pokémon Básico que foi colocado em jogo neste turno.\",\"trainerType\":\"Item\",\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099867874,
+    "translationCheckedAt": 1792099868096
+  },
+  {
+    "id": {
+      "setCode": "SSP",
+      "number": "171"
+    },
+    "providerId": "sv08-171",
+    "english": {
+      "name": "Deduction Kit",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: H",
+        "Efeito: Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"sv08-171\",\"localId\":\"171\",\"name\":\"Deduction Kit\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"sv08\"},\"effect\":\"Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.\",\"trainerType\":\"Item\",\"regulationMark\":\"H\"}"
+    },
+    "portuguese": {
+      "name": "Kit de Investigação",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: H",
+        "Efeito: Olhe as 3 cartas de cima do seu baralho e coloque-as de volta em qualquer ordem, ou embaralhe-as e coloque-as como as cartas de baixo do seu baralho."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"sv08-171\",\"localId\":\"171\",\"name\":\"Kit de Investigação\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"sv08\"},\"effect\":\"Olhe as 3 cartas de cima do seu baralho e coloque-as de volta em qualquer ordem, ou embaralhe-as e coloque-as como as cartas de baixo do seu baralho.\",\"trainerType\":\"Item\",\"regulationMark\":\"H\"}"
+    },
+    "fetchedAt": 1792099868297,
+    "translationCheckedAt": 1792099868525
+  },
+  {
+    "id": {
+      "setCode": "MEG",
+      "number": "118"
+    },
+    "providerId": "me01-118",
+    "english": {
+      "name": "Iron Defender",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: I",
+        "Efeito: During your opponent's next turn, all of your {M} Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)"
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me01-118\",\"localId\":\"118\",\"name\":\"Iron Defender\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me01\"},\"effect\":\"During your opponent's next turn, all of your {M} Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)\",\"trainerType\":\"Item\",\"regulationMark\":\"I\"}"
+    },
+    "portuguese": {
+      "name": "Defensor Férreo",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Item",
+        "Marca de regulamentação: I",
+        "Efeito: Durante o próximo turno do seu oponente, todos os seus Pokémon {M} receberão 30 pontos de dano a menos de ataques dos Pokémon do seu oponente (depois de aplicar Fraqueza e Resistência). (Isso inclui novos Pokémon que entrarem em jogo.)"
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me01-118\",\"localId\":\"118\",\"name\":\"Defensor Férreo\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me01\"},\"effect\":\"Durante o próximo turno do seu oponente, todos os seus Pokémon {M} receberão 30 pontos de dano a menos de ataques dos Pokémon do seu oponente (depois de aplicar Fraqueza e Resistência). (Isso inclui novos Pokémon que entrarem em jogo.)\",\"trainerType\":\"Item\",\"regulationMark\":\"I\"}"
+    },
+    "fetchedAt": 1792099868694,
+    "translationCheckedAt": 1792099868914
+  },
+  {
+    "id": {
+      "setCode": "CRI",
+      "number": "79"
+    },
+    "providerId": "me04-079",
+    "english": {
+      "name": "Philippe",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Supporter",
+        "Marca de regulamentação: J",
+        "Efeito: Attach up to 2 Basic {M} Energy cards from your discard pile to 1 of your {M} Pokémon."
+      ],
+      "rulesJson": "{\"category\":\"Trainer\",\"id\":\"me04-079\",\"localId\":\"079\",\"name\":\"Philippe\",\"rarity\":\"Uncommon\",\"set\":{\"id\":\"me04\"},\"effect\":\"Attach up to 2 Basic {M} Energy cards from your discard pile to 1 of your {M} Pokémon.\",\"trainerType\":\"Supporter\",\"regulationMark\":\"J\"}"
+    },
+    "portuguese": {
+      "name": "Philippe",
+      "category": "TRAINER",
+      "lines": [
+        "Treinador: Apoiador",
+        "Marca de regulamentação: J",
+        "Efeito: Ligue até 2 cartas de Energia {M} Básica da sua pilha de descarte a 1 dos seus Pokémon {M}."
+      ],
+      "rulesJson": "{\"category\":\"Treinador\",\"id\":\"me04-079\",\"localId\":\"079\",\"name\":\"Philippe\",\"rarity\":\"Incomum\",\"set\":{\"id\":\"me04\"},\"effect\":\"Ligue até 2 cartas de Energia {M} Básica da sua pilha de descarte a 1 dos seus Pokémon {M}.\",\"trainerType\":\"Apoiador\",\"regulationMark\":\"J\"}"
+    },
+    "fetchedAt": 1792099869140,
+    "translationCheckedAt": 1792099869361
+  },
+  {
+    "id": {
+      "setCode": "SVE",
+      "number": "8"
+    },
+    "providerId": "sve-008",
+    "english": {
+      "name": "Metal Energy",
+      "category": "ENERGY",
+      "lines": [
+        "Energia: Normal"
+      ],
+      "rulesJson": "{\"category\":\"Energy\",\"id\":\"sve-008\",\"localId\":\"008\",\"name\":\"Metal Energy\",\"rarity\":\"Common\",\"set\":{\"id\":\"sve\"},\"energyType\":\"Normal\"}"
+    },
+    "portuguese": {
+      "name": "Energia de Metal",
+      "category": "ENERGY",
+      "lines": [
+        "Energia: Normal"
+      ],
+      "rulesJson": "{\"category\":\"Energia\",\"id\":\"sve-008\",\"localId\":\"008\",\"name\":\"Energia de Metal\",\"rarity\":\"Comum\",\"set\":{\"id\":\"sve\"},\"energyType\":\"Normal\"}"
+    },
+    "fetchedAt": 1792099869583,
+    "translationCheckedAt": 1792099869801
+  }
+]

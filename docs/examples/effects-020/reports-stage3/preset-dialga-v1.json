@@ -1,0 +1,1917 @@
+{
+    "deckId": "preset-dialga-v1",
+    "deckName": "Dialga — treino",
+    "totalCards": 60,
+    "distinctReferences": 34,
+    "counts": {
+        "SUPPORTED_NATIVE": 28,
+        "SUPPORTED_LOCAL": 6,
+        "SUPPORTED_IMPORTED": 0,
+        "PENDING": 0,
+        "MISSING_REFERENCE": 0,
+        "INCOMPATIBLE": 0
+    },
+    "cards": [
+        {
+            "identity": {
+                "setCode": "ASC",
+                "number": "147",
+                "variant": "default",
+                "providerId": "me02.5-147"
+            },
+            "names": [
+                "Bisharp"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_LOCAL",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Rapid Draw"
+                    },
+                    "status": "LOCAL",
+                    "reference": {
+                        "card": {
+                            "setCode": "ASC",
+                            "number": "147",
+                            "provider": "TCGDEX",
+                            "providerId": "me02.5-147",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Rapid Draw"
+                        },
+                        "language": "en",
+                        "text": "Draw 2 cards.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02.5-147",
+                        "mechanicsDigest": "sha256:a2e1c47bcbcc76513de8643f06dd92dd92a6700c7512caadc2679b0d6b6e9e5b"
+                    },
+                    "referenceDigest": "sha256-json-v1:53861a82fce108464311bf274975d96ab01e6036fb4c21e67524ea971645a4d9",
+                    "requiredCapabilities": [
+                        "ATTACK.DRAW",
+                        "EffectProgram.v1"
+                    ],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:a2e1c47bcbcc76513de8643f06dd92dd92a6700c7512caadc2679b0d6b6e9e5b"
+        },
+        {
+            "identity": {
+                "setCode": "ASC",
+                "number": "148",
+                "variant": "default",
+                "providerId": "me02.5-148"
+            },
+            "names": [
+                "Kingambit"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Double-Edged Slash"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "ASC",
+                            "number": "148",
+                            "provider": "TCGDEX",
+                            "providerId": "me02.5-148",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Double-Edged Slash"
+                        },
+                        "language": "en",
+                        "text": "This Pokémon also does 50 damage to itself.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02.5-148",
+                        "mechanicsDigest": "sha256:80c2acb626f13a0003972af1b4672068e901d64c74bf144703c2fed696ef26b0"
+                    },
+                    "referenceDigest": "sha256-json-v1:1750dab1ac6474defaed85cdb50662fa6898a2337e8c1e46e28851706f6bbed2",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Supreme Overlord"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "ASC",
+                            "number": "148",
+                            "provider": "TCGDEX",
+                            "providerId": "me02.5-148",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Supreme Overlord"
+                        },
+                        "language": "en",
+                        "text": "Attacks used by this Pokémon do 30 more damage to your opponent's Active Pokémon for each Prize card your opponent has taken (before applying Weakness and Resistance).",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02.5-148",
+                        "mechanicsDigest": "sha256:80c2acb626f13a0003972af1b4672068e901d64c74bf144703c2fed696ef26b0"
+                    },
+                    "referenceDigest": "sha256-json-v1:c9a2cee97eb579df3c544ff07202867722fb777821a6367c320cbeb3fb0df2f8",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "ASC",
+                "number": "184",
+                "variant": "default",
+                "providerId": "me02.5-184"
+            },
+            "names": [
+                "Buddy-Buddy Poffin"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Buddy-Buddy Poffin"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "ASC",
+                            "number": "184",
+                            "provider": "TCGDEX",
+                            "providerId": "me02.5-184",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Buddy-Buddy Poffin"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02.5-184",
+                        "mechanicsDigest": "sha256:497577f26fa02324cf31acca5a9846fe2ba4754167c12031f4a0981447dd740b"
+                    },
+                    "referenceDigest": "sha256-json-v1:2235fe0b50f6d2bcf010fd08b6a8a308af4fcdc3d7373c39a5e8b2cde78f88d4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "ASC",
+                "number": "200",
+                "variant": "default",
+                "providerId": "me02.5-200"
+            },
+            "names": [
+                "Surfer"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Surfer"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "ASC",
+                            "number": "200",
+                            "provider": "TCGDEX",
+                            "providerId": "me02.5-200",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Surfer"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02.5-200",
+                        "mechanicsDigest": "sha256:00baff8f2e97a8654458193eb7c7f4120a88b7c03ef2565724bb82d59f774001"
+                    },
+                    "referenceDigest": "sha256-json-v1:9a3eb2a624dd83c4fdbeb09a9fea042dccbc673c0a1ab134d0fa4c8de5397ca4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "ASC",
+                "number": "215",
+                "variant": "default",
+                "providerId": "me02.5-215"
+            },
+            "names": [
+                "Waitress"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Waitress"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "ASC",
+                            "number": "215",
+                            "provider": "TCGDEX",
+                            "providerId": "me02.5-215",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Waitress"
+                        },
+                        "language": "en",
+                        "text": "Look at the top 6 cards of your deck and attach a Basic Energy card you find there to 1 of your Pokémon. Shuffle the other cards back into your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02.5-215",
+                        "mechanicsDigest": "sha256:857407c636b67b74be418e11506e02d4fb54ae89f198f438a020d7430a459814"
+                    },
+                    "referenceDigest": "sha256-json-v1:6c16f1a0ef4de2e461a8a7494b58f25f1a817c42cae6705d472722d4668517bf",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "BLK",
+                "number": "64",
+                "variant": "default",
+                "providerId": "sv10.5b-064"
+            },
+            "names": [
+                "Pawniard"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Corner"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "BLK",
+                            "number": "64",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10.5b-064",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Corner"
+                        },
+                        "language": "en",
+                        "text": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10.5b-064",
+                        "mechanicsDigest": "sha256:c7cdaf89f63205d49ebdd7447c1b1e82ad06b3415e526cade5fd6431da87a24d"
+                    },
+                    "referenceDigest": "sha256-json-v1:9f41f564e76071b053ba7032ad307d6824d1af4afc451620d6b238359512d272",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "CRI",
+                "number": "62",
+                "variant": "default",
+                "providerId": "me04-062"
+            },
+            "names": [
+                "Ferroseed"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_LOCAL",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Rolling Tackle"
+                    },
+                    "status": "LOCAL",
+                    "reference": null,
+                    "referenceDigest": null,
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:78bf4e78c243c408fcf9ba4856d744f27acd9c4b0b81c05ace2d2670e13afe46"
+        },
+        {
+            "identity": {
+                "setCode": "CRI",
+                "number": "63",
+                "variant": "default",
+                "providerId": "me04-063"
+            },
+            "names": [
+                "Ferrothorn"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Special Whip"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "CRI",
+                            "number": "63",
+                            "provider": "TCGDEX",
+                            "providerId": "me04-063",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Special Whip"
+                        },
+                        "language": "en",
+                        "text": "If this Pokémon has any Special Energy attached, this attack does 70 more damage.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me04-063",
+                        "mechanicsDigest": "sha256:0ca1d8635dfb857fb77de47e99bac81eada67c7880e709b63345926c8f7d9a62"
+                    },
+                    "referenceDigest": "sha256-json-v1:84d2ae12bb4a25229661ae10b8321834165c37844acf16a981e939e616880eaf",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Startling Drop"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "CRI",
+                            "number": "63",
+                            "provider": "TCGDEX",
+                            "providerId": "me04-063",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Startling Drop"
+                        },
+                        "language": "en",
+                        "text": "During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me04-063",
+                        "mechanicsDigest": "sha256:0ca1d8635dfb857fb77de47e99bac81eada67c7880e709b63345926c8f7d9a62"
+                    },
+                    "referenceDigest": "sha256-json-v1:fd1fb32f80b256e10662baa23c6e7f93f4071af94f62d6da78dc761002f468e5",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "CRI",
+                "number": "76",
+                "variant": "default",
+                "providerId": "me04-076"
+            },
+            "names": [
+                "AZ's Tranquility"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "AZ's Tranquility"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "CRI",
+                            "number": "76",
+                            "provider": "TCGDEX",
+                            "providerId": "me04-076",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "AZ's Tranquility"
+                        },
+                        "language": "en",
+                        "text": "Switch your Active Pokémon with 1 of your Benched Pokémon. If you moved a Pokémon ex to your Bench in this way, heal 80 damage from that Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me04-076",
+                        "mechanicsDigest": "sha256:0f6bdcbaa4ef21203f1d1790eec2867c0d73e896c588e66dd2836fc03205018b"
+                    },
+                    "referenceDigest": "sha256-json-v1:c289b60da7e1a2c31f03c85a28606b3a89271e388889e23ff3f6d92711c2967d",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "CRI",
+                "number": "79",
+                "variant": "default",
+                "providerId": "me04-079"
+            },
+            "names": [
+                "Philippe"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_LOCAL",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Philippe"
+                    },
+                    "status": "LOCAL",
+                    "reference": {
+                        "card": {
+                            "setCode": "CRI",
+                            "number": "79",
+                            "provider": "TCGDEX",
+                            "providerId": "me04-079",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Philippe"
+                        },
+                        "language": "en",
+                        "text": "Attach up to 2 Basic {M} Energy cards from your discard pile to 1 of your {M} Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me04-079",
+                        "mechanicsDigest": "sha256:986a3fb4fc3ab136bcc626f1c52e0984878607393a542f68162f9b14b7b3c5c5"
+                    },
+                    "referenceDigest": "sha256-json-v1:133b93239a138bab41b99502b4cc202e398e0514f709948e1003b53c8c365eec",
+                    "requiredCapabilities": [
+                        "EffectProgram.v1",
+                        "TRAINER.ATTACH_DISCARD"
+                    ],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:986a3fb4fc3ab136bcc626f1c52e0984878607393a542f68162f9b14b7b3c5c5"
+        },
+        {
+            "identity": {
+                "setCode": "JTG",
+                "number": "146",
+                "variant": "default",
+                "providerId": "sv09-146"
+            },
+            "names": [
+                "Brock's Scouting"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Brock's Scouting"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "JTG",
+                            "number": "146",
+                            "provider": "TCGDEX",
+                            "providerId": "sv09-146",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Brock's Scouting"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv09-146",
+                        "mechanicsDigest": "sha256:89e63b64205ec0dea15925059be1faa7120915221a097493f9710951606625b6"
+                    },
+                    "referenceDigest": "sha256-json-v1:345397637a37c0f9603640fc8426b8750a4d507294c1dca6c0462d0f0cbb426b",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "118",
+                "variant": "default",
+                "providerId": "me01-118"
+            },
+            "names": [
+                "Iron Defender"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Iron Defender"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "118",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-118",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Iron Defender"
+                        },
+                        "language": "en",
+                        "text": "During your opponent's next turn, all of your {M} Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-118",
+                        "mechanicsDigest": "sha256:083bbdf77692ef2d00db93431054351e406ba876fe4c5ad1b43f178173153972"
+                    },
+                    "referenceDigest": "sha256-json-v1:e3932243aa5eadd2740ff9ef9fa7b19880b2882e5384bb772c812890f5d8f591",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "125",
+                "variant": "default",
+                "providerId": "me01-125"
+            },
+            "names": [
+                "Rare Candy"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Rare Candy"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "125",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-125",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Rare Candy"
+                        },
+                        "language": "en",
+                        "text": "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it, skipping the Stage 1. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-125",
+                        "mechanicsDigest": "sha256:daf2dc5da173dba7fe2691f565ce38c24b3c9735d5149e1e1df6e9491a8dbf11"
+                    },
+                    "referenceDigest": "sha256-json-v1:6d0b94d8d19e064cc1b571ad91ce1d92a663b7a4adfdac803bc9b2794082db8c",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "131",
+                "variant": "default",
+                "providerId": "me01-131"
+            },
+            "names": [
+                "Ultra Ball"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Ultra Ball"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "131",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-131",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Ultra Ball"
+                        },
+                        "language": "en",
+                        "text": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-131",
+                        "mechanicsDigest": "sha256:c8d182ade861026a3d8941fa303e545ce9a9a8b41512dea4004c3fd853e89935"
+                    },
+                    "referenceDigest": "sha256-json-v1:82c06209f9e4d43d0a76bb4b17fdd2f5d99d50f0aa43a1d915a9f96b85c43484",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "MEG",
+                "number": "95",
+                "variant": "default",
+                "providerId": "me01-095"
+            },
+            "names": [
+                "Dialga"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_LOCAL",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Beam"
+                    },
+                    "status": "LOCAL",
+                    "reference": null,
+                    "referenceDigest": null,
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:1",
+                        "name": "Chrono Burst"
+                    },
+                    "status": "LOCAL",
+                    "reference": {
+                        "card": {
+                            "setCode": "MEG",
+                            "number": "95",
+                            "provider": "TCGDEX",
+                            "providerId": "me01-095",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:1",
+                            "name": "Chrono Burst"
+                        },
+                        "language": "en",
+                        "text": "You may shuffle all Energy attached to this Pokémon into your deck and have this attack do 80 more damage.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me01-095",
+                        "mechanicsDigest": "sha256:daecce03a39a491cf5d282236b251e535bfde1753dc984823ad5b5d2c8a3ee5b"
+                    },
+                    "referenceDigest": "sha256-json-v1:78c358222de73b46e451830153556dde68e90f72404a53c8eae88c4ea39b03b7",
+                    "requiredCapabilities": [
+                        "ATTACK.RETURN_ENERGY_BONUS",
+                        "EffectProgram.v1"
+                    ],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:daecce03a39a491cf5d282236b251e535bfde1753dc984823ad5b5d2c8a3ee5b"
+        },
+        {
+            "identity": {
+                "setCode": "PBL",
+                "number": "60",
+                "variant": "default",
+                "providerId": "me05-060"
+            },
+            "names": [
+                "Skarmory"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Steel Cutter"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PBL",
+                            "number": "60",
+                            "provider": "TCGDEX",
+                            "providerId": "me05-060",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Steel Cutter"
+                        },
+                        "language": "en",
+                        "text": "Discard up to 2 Basic {M} Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me05-060",
+                        "mechanicsDigest": "sha256:90470f894fd7aa9889bb305508b6b3f74b7ad4aecf6590eb080ddf2dd2b1c12a"
+                    },
+                    "referenceDigest": "sha256-json-v1:5a6350fbf678e880ca1970dde7e1ff54cc2543013c7b2e552e9ad059f73b7169",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PBL",
+                "number": "63",
+                "variant": "default",
+                "providerId": "me05-063"
+            },
+            "names": [
+                "Bronzor"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Mirror Attack"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PBL",
+                            "number": "63",
+                            "provider": "TCGDEX",
+                            "providerId": "me05-063",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Mirror Attack"
+                        },
+                        "language": "en",
+                        "text": "If your opponent's Active Pokémon is a {M} Pokémon, this attack does 30 more damage.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me05-063",
+                        "mechanicsDigest": "sha256:ebc120e0eb0ae7bfa8f5fb8ac33f0ab540bc37c35149db963447a5e60794e8c0"
+                    },
+                    "referenceDigest": "sha256-json-v1:079f3c9d4985023c697b2cd88dc89d3ae15b15d4a5802a0b1ee7f5aae5d40879",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PBL",
+                "number": "78",
+                "variant": "default",
+                "providerId": "me05-078"
+            },
+            "names": [
+                "Gwynn"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Gwynn"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PBL",
+                            "number": "78",
+                            "provider": "TCGDEX",
+                            "providerId": "me05-078",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Gwynn"
+                        },
+                        "language": "en",
+                        "text": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me05-078",
+                        "mechanicsDigest": "sha256:93b09ce0d5d80986c37463d856429cf30bdb8815d568259e7af329b046e6320e"
+                    },
+                    "referenceDigest": "sha256-json-v1:dd62f895ca92f206c7e9dcfbb3051da65eb5482329924eb057ffbeb2b92525b5",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PFL",
+                "number": "72",
+                "variant": "default",
+                "providerId": "me02-072"
+            },
+            "names": [
+                "Bronzong"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Triple Draw"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PFL",
+                            "number": "72",
+                            "provider": "TCGDEX",
+                            "providerId": "me02-072",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Triple Draw"
+                        },
+                        "language": "en",
+                        "text": "Draw 3 cards.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02-072",
+                        "mechanicsDigest": "sha256:999f19be47056a407afe23d49dabb15fd3c2a217b97549fe23abccdbfa71c1dc"
+                    },
+                    "referenceDigest": "sha256-json-v1:e66767f806a91bc15f939db894575cca40c93487da97e6da39733c48167aefdb",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:1",
+                        "name": "Tool Drop"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PFL",
+                            "number": "72",
+                            "provider": "TCGDEX",
+                            "providerId": "me02-072",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:1",
+                            "name": "Tool Drop"
+                        },
+                        "language": "en",
+                        "text": "This attack does 40 damage for each Pokémon Tool attached to all Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02-072",
+                        "mechanicsDigest": "sha256:999f19be47056a407afe23d49dabb15fd3c2a217b97549fe23abccdbfa71c1dc"
+                    },
+                    "referenceDigest": "sha256-json-v1:184d15325e4523166b1baa18895f4e02e3b5fc3763a8d680bb6dc5c47b6e1ed4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PFL",
+                "number": "73",
+                "variant": "default",
+                "providerId": "me02-073"
+            },
+            "names": [
+                "Togedemaru"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Find a Friend"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PFL",
+                            "number": "73",
+                            "provider": "TCGDEX",
+                            "providerId": "me02-073",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Find a Friend"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02-073",
+                        "mechanicsDigest": "sha256:96db0a15644140d8759da2b6aa3f57bc3e1e70d28d67ed5ea2d9c1cf8529a4e2"
+                    },
+                    "referenceDigest": "sha256-json-v1:3f9b3344136487aefc873bbaafe1e359037207909f1f5cab8da73cc4bb96df2d",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PFL",
+                "number": "74",
+                "variant": "default",
+                "providerId": "me02-074"
+            },
+            "names": [
+                "Duraludon"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Hyper Beam"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PFL",
+                            "number": "74",
+                            "provider": "TCGDEX",
+                            "providerId": "me02-074",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Hyper Beam"
+                        },
+                        "language": "en",
+                        "text": "Discard an Energy from your opponent's Active Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02-074",
+                        "mechanicsDigest": "sha256:0a78ee87f6c5cf3005bf37d8f9d454c2f27b4c03c6b5f3e49a3052a1c1f4d392"
+                    },
+                    "referenceDigest": "sha256-json-v1:3cfdbfe7e48684684aad255152873924553985ca609c1e6a99786deaf183ca5f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PFL",
+                "number": "75",
+                "variant": "default",
+                "providerId": "me02-075"
+            },
+            "names": [
+                "Archaludon"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Coated Attack"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PFL",
+                            "number": "75",
+                            "provider": "TCGDEX",
+                            "providerId": "me02-075",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Coated Attack"
+                        },
+                        "language": "en",
+                        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me02-075",
+                        "mechanicsDigest": "sha256:b9ae183d2dd932ff5fd26629e48567e461ef83f6c66d7603c698193c192cb15d"
+                    },
+                    "referenceDigest": "sha256-json-v1:7e053ef956cc72f1f65f46e80e059bd3fb6aa617c92fc6aa874277cb75d9e1e4",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "POR",
+                "number": "59",
+                "variant": "default",
+                "providerId": "me03-059"
+            },
+            "names": [
+                "Klefki"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Memory Lock"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "POR",
+                            "number": "59",
+                            "provider": "TCGDEX",
+                            "providerId": "me03-059",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Memory Lock"
+                        },
+                        "language": "en",
+                        "text": "Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me03-059",
+                        "mechanicsDigest": "sha256:090a12419e7bbc6879defb08dfc7837173522bae3e4084397025cfdacc631ced"
+                    },
+                    "referenceDigest": "sha256-json-v1:67512ea7e5277b0cbeeee201d045ff3a39444413429b3dd6f0dd50aedb7e8c07",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "POR",
+                "number": "72",
+                "variant": "default",
+                "providerId": "me03-072"
+            },
+            "names": [
+                "Energy Search"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Energy Search"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "POR",
+                            "number": "72",
+                            "provider": "TCGDEX",
+                            "providerId": "me03-072",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Energy Search"
+                        },
+                        "language": "en",
+                        "text": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me03-072",
+                        "mechanicsDigest": "sha256:3b810a9b4b3acea2d2ca75a83f429a6ffe9a86c377ffa60812caf32a64ebfe30"
+                    },
+                    "referenceDigest": "sha256-json-v1:dcdf5d784ee68f71b9aaadf372d4a5068e34d6e5ee0b6595604d77c6119c2319",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "POR",
+                "number": "76",
+                "variant": "default",
+                "providerId": "me03-076"
+            },
+            "names": [
+                "Judge"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Judge"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "POR",
+                            "number": "76",
+                            "provider": "TCGDEX",
+                            "providerId": "me03-076",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Judge"
+                        },
+                        "language": "en",
+                        "text": "Each player shuffles their hand into their deck and draws 4 cards.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me03-076",
+                        "mechanicsDigest": "sha256:cf952a6bf6c1b9465aef05e3f73943304acf9fcfd42e87768b390efa67d23faf"
+                    },
+                    "referenceDigest": "sha256-json-v1:52b1bc18c6b0c52be1c925e4fbf6e2b8d34b435eded12e744ef259d8842559ed",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "POR",
+                "number": "83",
+                "variant": "default",
+                "providerId": "me03-083"
+            },
+            "names": [
+                "Potion"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_LOCAL",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Potion"
+                    },
+                    "status": "LOCAL",
+                    "reference": {
+                        "card": {
+                            "setCode": "POR",
+                            "number": "83",
+                            "provider": "TCGDEX",
+                            "providerId": "me03-083",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Potion"
+                        },
+                        "language": "en",
+                        "text": "Heal 30 damage from 1 of your Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/me03-083",
+                        "mechanicsDigest": "sha256:01e904fd234d032fcd86975197a17f32af49c8bbd00831b2be7ce84367f6e4c8"
+                    },
+                    "referenceDigest": "sha256-json-v1:111562aebb25a055549e74fa7f850f97f8b39715a0ab0d59a2d547f729075114",
+                    "requiredCapabilities": [
+                        "EffectProgram.v1",
+                        "TRAINER.HEAL"
+                    ],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:01e904fd234d032fcd86975197a17f32af49c8bbd00831b2be7ce84367f6e4c8"
+        },
+        {
+            "identity": {
+                "setCode": "PRE",
+                "number": "67",
+                "variant": "default",
+                "providerId": "sv08.5-067"
+            },
+            "names": [
+                "Bronzong"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Protective Bell"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PRE",
+                            "number": "67",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08.5-067",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Protective Bell"
+                        },
+                        "language": "en",
+                        "text": "All of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08.5-067",
+                        "mechanicsDigest": "sha256:11e1562fadd7d8109d5b4e146c29d556cb7ea4484fec53ae46dde6864817de74"
+                    },
+                    "referenceDigest": "sha256-json-v1:7db58786bcafe6576eb504c439773d2ce72e18b84447bb3e96756def77b3163f",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PRE",
+                "number": "69",
+                "variant": "default",
+                "providerId": "sv08.5-069"
+            },
+            "names": [
+                "Duraludon"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:1",
+                        "name": "Raging Hammer"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PRE",
+                            "number": "69",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08.5-069",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:1",
+                            "name": "Raging Hammer"
+                        },
+                        "language": "en",
+                        "text": "This attack does 10 more damage for each damage counter on this Pokémon.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08.5-069",
+                        "mechanicsDigest": "sha256:d227b2171b4ac6db38b5f31dacf71153715bfa06e5808d608ba920e6e5f03538"
+                    },
+                    "referenceDigest": "sha256-json-v1:5489f66e79e1d3ef3a92b4767c91b69c351fc051d2b5eb439acc2c9c72e0b980",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "PRE",
+                "number": "70",
+                "variant": "default",
+                "providerId": "sv08.5-070"
+            },
+            "names": [
+                "Archaludon"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Iron Blaster"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PRE",
+                            "number": "70",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08.5-070",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Iron Blaster"
+                        },
+                        "language": "en",
+                        "text": "During your next turn, this Pokémon can't attack.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08.5-070",
+                        "mechanicsDigest": "sha256:775a12898d6f533033f0893ffbe30f96cbb11f096fb7ff25b0656d85e5aae3d8"
+                    },
+                    "referenceDigest": "sha256-json-v1:5d853403fa5a9ea78d41206a126bdd117a14eab32e4a58c37436a8e1b2d62781",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                },
+                {
+                    "component": {
+                        "kind": "ABILITY",
+                        "key": "ability:0",
+                        "name": "Metal Bridge"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "PRE",
+                            "number": "70",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08.5-070",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ABILITY",
+                            "key": "ability:0",
+                            "name": "Metal Bridge"
+                        },
+                        "language": "en",
+                        "text": "All of your Pokémon that have {M} Energy attached have no Retreat Cost.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08.5-070",
+                        "mechanicsDigest": "sha256:775a12898d6f533033f0893ffbe30f96cbb11f096fb7ff25b0656d85e5aae3d8"
+                    },
+                    "referenceDigest": "sha256-json-v1:39aee64c31ae9a1ecf91c412b044531971977d0795b5b0a77fbb71cd0382ceb2",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SSP",
+                "number": "171",
+                "variant": "default",
+                "providerId": "sv08-171"
+            },
+            "names": [
+                "Deduction Kit"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Deduction Kit"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SSP",
+                            "number": "171",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08-171",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Deduction Kit"
+                        },
+                        "language": "en",
+                        "text": "Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08-171",
+                        "mechanicsDigest": "sha256:9dd0b4bc132401ad87e1c14df774e7edb4504e4a9abc642331694f93d1857040"
+                    },
+                    "referenceDigest": "sha256-json-v1:edbf995e95678955ea9ffa1c130205ea148112a79fb229f1ab083dd1070a102b",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SSP",
+                "number": "174",
+                "variant": "default",
+                "providerId": "sv08-174"
+            },
+            "names": [
+                "Drayton"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Drayton"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "SSP",
+                            "number": "174",
+                            "provider": "TCGDEX",
+                            "providerId": "sv08-174",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Drayton"
+                        },
+                        "language": "en",
+                        "text": "Look at the top 7 cards of your deck. You may reveal a Pokémon and a Trainer card you find there and put them into your hand. Shuffle the other cards back into your deck.",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv08-174",
+                        "mechanicsDigest": "sha256:464f6e6b2670d930e904a52391ed128d112451f17499cb149b7ef344d1cc85ba"
+                    },
+                    "referenceDigest": "sha256-json-v1:20a7b29a9150384b15a7840e38387697a0d5187d7760816f6d675e8de4eda3cd",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "SVE",
+                "number": "8",
+                "variant": "default",
+                "providerId": "sve-008"
+            },
+            "names": [
+                "Basic {M} Energy"
+            ],
+            "copies": 18,
+            "status": "SUPPORTED_LOCAL",
+            "components": [],
+            "diagnostics": [],
+            "mechanicsDigest": "sha256:d93181cc2fd00d3b203b377f89df14057f0fc55dda5f87b9556b5322b19b1b5a"
+        },
+        {
+            "identity": {
+                "setCode": "TEF",
+                "number": "148",
+                "variant": "default",
+                "providerId": "sv05-148"
+            },
+            "names": [
+                "Full Metal Lab"
+            ],
+            "copies": 2,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "TRAINER",
+                        "key": "trainer",
+                        "name": "Full Metal Lab"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "TEF",
+                            "number": "148",
+                            "provider": "TCGDEX",
+                            "providerId": "sv05-148",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "TRAINER",
+                            "key": "trainer",
+                            "name": "Full Metal Lab"
+                        },
+                        "language": "en",
+                        "text": "{M} Pokémon (both yours and your opponent's) take 30 less damage from attacks from the opponent's Pokémon (after applying Weakness and Resistance).",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv05-148",
+                        "mechanicsDigest": "sha256:fc4415e9777bed36a65308eeb8af3d653b600a24e5b5f3bd71717c24a8b5b455"
+                    },
+                    "referenceDigest": "sha256-json-v1:0e4fd0279908034fc0d1b06ac5d79123b4ac0362a2d88fcf6a7716c96b277387",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        },
+        {
+            "identity": {
+                "setCode": "WHT",
+                "number": "69",
+                "variant": "default",
+                "providerId": "sv10.5w-069"
+            },
+            "names": [
+                "Ferrothorn"
+            ],
+            "copies": 1,
+            "status": "SUPPORTED_NATIVE",
+            "components": [
+                {
+                    "component": {
+                        "kind": "ATTACK",
+                        "key": "attack:0",
+                        "name": "Power Whip"
+                    },
+                    "status": "NATIVE",
+                    "reference": {
+                        "card": {
+                            "setCode": "WHT",
+                            "number": "69",
+                            "provider": "TCGDEX",
+                            "providerId": "sv10.5w-069",
+                            "variant": "default"
+                        },
+                        "effect": {
+                            "kind": "ATTACK",
+                            "key": "attack:0",
+                            "name": "Power Whip"
+                        },
+                        "language": "en",
+                        "text": "This attack does 20 damage to 1 of your opponent's Pokémon for each Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+                        "source": "https://api.tcgdex.net/v2/en/cards/sv10.5w-069",
+                        "mechanicsDigest": "sha256:d488936d2928579c88639da7d529a8cde7e4c430b091bc3323706dc6dcbdd098"
+                    },
+                    "referenceDigest": "sha256-json-v1:b4bbec9955742a55b62c57ca258ee74fc20578c3a6a2bea8187ddffc8397d21c",
+                    "requiredCapabilities": [],
+                    "revisions": [],
+                    "diagnostics": []
+                }
+            ],
+            "diagnostics": [
+                {
+                    "code": "NATIVE_PRIORITY",
+                    "path": "card",
+                    "message": "Conhecimento nativo revisado é a autoridade; cache não o substitui.",
+                    "missingCapability": null
+                }
+            ],
+            "mechanicsDigest": null
+        }
+    ],
+    "pendingComponents": [],
+    "diagnostics": [],
+    "coverageComplete": true,
+    "libraryDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capabilityCatalogDigest": "8657584468e601e5f2c4e8c37d1223c7e9a02049c91532be775733607dc6f8e0",
+    "compilerVersion": 2,
+    "coverageVersion": "2026-10-15.4",
+    "packageFormatVersion": 1,
+    "effectSchemaVersion": 1,
+    "reportVersion": 1
+}

@@ -1,0 +1,31 @@
+Pokémon: 14
+4 Tarountula da Equipe Rocket DRI 19
+2 Mewtwo ex da Equipe Rocket DRI 81
+2 Articuno da Equipe Rocket DRI 51
+1 Mimikyu da Equipe Rocket DRI 87
+1 Clefairy ex da Lílian JTG 56
+4 Spidops da Equipe Rocket DRI 20
+
+Treinador: 34
+1 Kit Caça-inseto PRE 102
+4 Ultra Bola SVI 196
+2 Substituição de Energia SVI 173
+4 Determinação da Lílian MEG 119
+1 Maca Noturna MEG 173
+4 Athena da Equipe Rocket DRI 171
+3 Giovanni da Equipe Rocket DRI 174
+1 Maca Noturna SFA 61
+1 Substituição MEG 130
+1 Cinturão Máximo PRE 117
+3 Fábrica da Equipe Rocket DRI 173
+1 Petrel da Equipe Rocket DRI 176
+4 Transmissor da Equipe Rocket DRI 178
+1 Apollo da Equipe Rocket DRI 170
+3 Próton da Equipe Rocket DRI 177
+
+Energia: 12
+4 Energia da Equipe Rocket DRI 182
+6 Energia Planta MEE 1
+2 Energia Psíquica SVE 5
+
+Total Cards: 60
