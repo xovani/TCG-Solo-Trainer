@@ -2,11 +2,13 @@
 
 **Treine suas decisões, acompanhe a mesa e pratique com os decks disponíveis.** Aplicativo para Android e Windows, desenvolvido por **xovani**.
 
-![Mesa do Solo Trainer no Windows](docs/images/desktop.png)
+![Mesa do Solo Trainer no Windows 0.2.22, com cronômetro, cartas e painel de ações](docs/images/desktop-0.2.22.png)
+
+*Windows 0.2.22 — captura real de 28/11/2026, com partida de demonstração em banco isolado.*
 
 | Plataforma | Versão do código publicado |
 | --- | --- |
-| Android | 0.20.25 · código 56 · Android 8 ou superior |
+| Android | 0.20.37 · código 68 · Android 8 ou superior |
 | Windows | 0.2.22 · aplicação desktop em Kotlin/Compose |
 | Biblioteca | 19 decks com listas de 60 cartas e recursos de referência embarcados |
 
@@ -20,14 +22,13 @@ Inclui **Hydrapple, Zoroark ex do N ? LAIC2026 e Greninja ex**, al?m de **Aleat?
 - **Solo Guiado:** dois decks físicos, prioridades, D6/moeda e resolução humana. Esse modo continua separado da lógica do BOT Autônomo.
 - **Recursos:** biblioteca de decks, detalhes das cartas, ações legais, histórico, controles de mesa e persistência. As versões Android e Windows têm interfaces e limitações próprias, descritas nos relatórios.
 
-<details>
-<summary><strong>Veja também a interface Android</strong></summary>
+## Interface Android
 
-<p align="center"><img src="docs/images/android.png" alt="Mesa de treino no Android com Ativo, Banco e controles" width="320"></p>
+![Mesa do Solo Trainer no Android 0.20.37, com duas mesas, anexos e cronômetro](docs/images/android-0.20.37.png)
 
-</details>
+*Android 0.20.37 — captura real de 28/11/2026 em tablet, na orientação paisagem. Mostra as duas mesas, os contadores, as Energias e Ferramentas ao lado das cartas e os controles de jogada.*
 
-*Capturas reais de versões anteriores: Windows 0.2.1 e Android 0.20.22. Ilustram a interface e não representam uma homologação visual das versões atuais.*
+As capturas mostram o visual das versões disponíveis nos downloads abaixo. O layout se adapta ao tamanho e à orientação da tela.
 
 ## Baixar Android e Windows
 
