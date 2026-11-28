@@ -2,9 +2,13 @@
 
 **Treine suas decisões, acompanhe a mesa e pratique com os decks disponíveis.** Aplicativo para Android e Windows, desenvolvido por **xovani**.
 
-![Mesa do Solo Trainer no Windows 0.2.22, com cronômetro, cartas e painel de ações](docs/images/desktop-0.2.22.png)
+![Mesa do Solo Trainer no Windows 0.2.22, com cronômetro, cartas e painel de ações](docs/images/windows-mesa-20261128.jpg)
 
-*Windows 0.2.22 — captura real de 28/11/2026, com partida de demonstração em banco isolado.*
+*Windows 0.2.22 — mesa de jogo com BOT Virtual, adversário surpresa e cronômetro. Captura fornecida pelo autor em 28/11/2026.*
+
+![Biblioteca de decks do Solo Trainer no Windows 0.2.22, com lista de cartas e Mega Lucario ex em destaque](docs/images/windows-biblioteca-20261128.jpg)
+
+*Biblioteca offline com 19 decks, lista de cartas e acesso à ampliação e aos detalhes. Captura fornecida pelo autor em 28/11/2026.*
 
 | Plataforma | Versão do código publicado |
 | --- | --- |
