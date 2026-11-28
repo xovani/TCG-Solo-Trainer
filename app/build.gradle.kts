@@ -15,8 +15,8 @@ android {
         applicationId = "br.com.solotrainer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 60
-        versionName = "0.20.29"
+        versionCode = 68
+        versionName = "0.20.37"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }

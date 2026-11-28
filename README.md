@@ -7,10 +7,12 @@
 | Plataforma | Versão do código publicado |
 | --- | --- |
 | Android | 0.20.25 · código 56 · Android 8 ou superior |
-| Windows | 0.2.19 · aplicação desktop em Kotlin/Compose |
+| Windows | 0.2.22 · aplicação desktop em Kotlin/Compose |
 | Biblioteca | 19 decks com listas de 60 cartas e recursos de referência embarcados |
 
 Inclui **Hydrapple, Zoroark ex do N ? LAIC2026 e Greninja ex**, al?m de **Aleat?rio / Advers?rio surpresa** para o BOT Virtual. A biblioteca atual tem 19 decks e 253 refer?ncias/artes PT-BR; o Solo Guiado continua separado.
+
+**Mesa e cron?metro:** duas mesas Android com contadores fixos, cartas maiores e anexos laterais quando h? espa?o, al?m de cron?metro compartilhado de 50 minutos em Android e Windows. O rel?gio pausa fora da mesa e durante Ciente; ao zerar, apenas avisa. Leia [as regras do cron?metro e a compatibilidade das transfer?ncias](docs/MESA_CRONOMETRO_02035.md).
 
 ## Escolha como treinar
 
@@ -74,9 +76,50 @@ Os registros abaixo descrevem entregas e verificações feitas ao longo do desen
 
 ## Hist?rico t?cnico de desenvolvimento
 
-Os registros abaixo s?o hist?ricos. Evid?ncias em artifacts/ s?o locais; n?o representam downloads do reposit?rio.
+Os registros abaixo s?o hist?ricos. Evid?ncias em artifacts/ s?o locais e n?o s?o arquivos para download do reposit?rio.
 
 # Pokémon TCG Solo Trainer
+
+## Android0.20.37/68 e Windows0.2.22 — mesa e cronômetro (28/11/2026)
+
+**Entregue.** Android mantém o título completo Pokémon TCG Solo Trainer, nomes sem reticências, botões principais maiores (mínimo52dp) distribuídos pela largura e duas mesas com cabeçalhos/contadores fixos. Nas posições largas, Energias, dano, condições e Ferramenta em miniatura ficam ao lado da imagem, liberando altura para cartas maiores. Estádio/Treinadores continuam visíveis na faixa lateral; ampliação, detalhes, correções, vagas fixas e ações preservados. Telas estreitas/fontes ampliadas têm adaptação e rolagem local quando necessária, sem a barra sobrepor a mesa.
+
+Cronômetro compartilhado50min regressivos, pausado fora da mesa/segundo plano e durante resumo Ciente; somente avisa ao zerar. Topo mostra último turno concluído com JOGADOR/BOT. BOT Virtual recebe estimativas por tipo de decisão; cobra max(tempo real, estimado), sem atrasar jogadas ou duplicar a espera. Persistido como matchClock opcional de TrainingSession, fora de GameState/desfazer; desfazer não devolve tempo. Partidas sem relógio começam a contar ao abrir, sem inventar tempos anteriores. Windows pausa também ao perder foco. Repaint por segundo não grava o banco.
+
+**Três casos selecionados aprovados**, zero falhas/erros/ignorados,28,568s. Compilação final Android9min25s; Windows8min07s. APK0.20.37 instalado no Tab S7 FE e conferido com screenshot/ADB: duas contagens visíveis, título/nomes completos, relógio, detalhes e miniatura da Ferramenta funcionando. Partida deixada pausada na tela inicial, sem jogadas reais. Instalação preservou todas as tabelas/preferências; após navegação, somente matchClock mudou. Cartas, histórico, desfazer, posições,20decks salvos e276referências em cache preservados.19decks/253referências/imagens embarcados, mesma assinatura, Room3/SQLiteDesktop2 e estratégia/regras/áudio mantidos.
+
+Artefatos: artifacts/releases/solo-trainer-0.20.37.apk; instalador e ZIP completo com Piper/Faber em artifacts/releases/desktop-0.2.22. Relatório docs/MESA_CRONOMETRO_02035.md, manifesto/hashes/evidências em artifacts/validation/layout-clock. Backup verificado de930arquivos; releases/intermediários preservados. Não houve suíte completa, instalação/GUI Windows ou teste físico no S23; celular/orientações/fontes foram exercitados em Compose/Robolectric. Transferências .stsession com matchClock exigem versões de destino atualizadas. Blocos abaixo são históricos.
+
+## Android 0.20.34 / código 65 — baixar Pokémon na vaga do Banco (28/11/2026)
+
+Implementados os dois acessos: **Minha jogada → Pokémon** com seleção da posição vazia/Primeira vaga, e toque direto na vaga da mesa para escolher um Básico legal. A posição escolhida é gravada atomicamente com a partida; outros Pokémon mantêm suas posições. Desfazer, reabertura e histórico de novas colocações usam a posição física correta. Ação continua validada pelo motor, sem confirmação redundante.
+
+Na retomada do tablet foi identificado também um payload de4.213.341bytes, maior que o CursorWindow do Android. Consultas agora usam cabeçalhos e blocos BLOB de256KiB em transação, decodificando UTF-8 após juntar os bytes. Sem migração, conversão ou perda de histórico/desfazer. Room3, motor, estratégia, Windows0.2.21,19 decks e253 referências/imagens preservados.
+
+**Três casos selecionados aprovados**, zero falhas/erros/ignorados;40,064s, compilação7min09s. APK completo com assinatura anterior em artifacts/releases/solo-trainer-0.20.34.apk. Instalado no Tab S7 FE; partida retomada no turno26 e ambos os acessos conferidos por ADB, sem jogar/baixar Pokémon na partida real. Todas as10tabelas e preferências idênticas antes/depois da atualização e navegação:20 decks do usuário,1partida,276referências em cache. Colocação/persistência/retomada/desfazer exercitados em bancos isolados. Nenhuma suíte completa ou mudança Windows nesta entrega.
+
+Backup, manifestações e evidências em artifacts/validation/bench-vacancy; relatório docs/ANDROID_02033_VAGA_BANCO.md. APK técnico0.20.33 e todos os artefatos anteriores preservados. Blocos abaixo são históricos.
+
+## Android0.20.32/63 e Windows0.2.21 — moeda pendente (28/11/2026)
+
+Moeda geral passa a resolver o efeito coin pendente nas duas plataformas; sem pendência, continua livre. No Android, efeitos que exigem ação flip, como Combo de Disparo Rápido de Mega Kangaskhan ex, usam a escolha legal do motor em vez de enviar heads/tails. Resultado nativo aparece nos controles; sorteios livres anteriores não são reaplicados. Banco fixo, tela ligada, histórico por autor,19 decks e253 referências/imagens preservados.
+
+Três casos selecionados aprovados, incluindo execução pelos métodos reais do ViewModel em Room isolado; build final7min56s. APK0.20.32 e Windows0.2.21 (instalador/ZIP com Piper) publicados. Atualizado no Tab S7 FE: todas as tabelas/preferências idênticas, partida e moeda pendente preservadas; tela ligada confirmada. Não houve jogada real por teste. Regras, estratégia e schemas permanecem iguais. Ver docs/MOEDA_EFEITO_02032.md e artifacts/validation/effect-coin/STATUS.txt. Blocos abaixo são históricos.
+
+
+## Android0.20.31/62 e Windows0.2.20 — histórico JOGADOR/BOT (28/11/2026)
+
+Históricos exibem data/hora · JOGADOR/BOT · turno. Campo público opcional GameEvent.actor identifica novas ações antes de mudar o turno, inclusive Prêmios/promoção; registros antigos permanecem intactos e recebem identificação pelo turno ou indicação pública existente. Banco fixo e tela ligada da0.20.30 preservados; Room3/SQLite2, cartas, áudio e estratégia sem mudanças.
+
+Auditoria do tablet: Suplemento funcionou contra Talonflame (270+30−30=270). Okidogi contra Latias no turno20: nenhum Prêmio do BOT no turno19;80−30=50. Acerto de Contas não soma Prêmios de toda a partida. Histórico concluído: três casos aprovados, APK0.20.31 e Windows0.2.20 publicados. Correção adicional da moeda em análise; ver docs/HISTORICO_ATOR_02031.md e artifacts/validation/history-actors/STATUS.txt. Blocos abaixo são históricos.
+
+
+## Android 0.20.30 / código 61 — Banco fixo e tela ligada (28/11/2026)
+
+Posições do Banco por instância, independentes da compactação do motor: promoção deixa vaga, recuo/troca reutiliza a posição escolhida e novos Pokémon entram na primeira vaga livre. Mapas persistidos atomicamente na mesma linha da partida, com reabertura/desfazer e numeração coerente em mesas, ações, correções e instruções. Room 3 e motor compartilhado preservados. Tela permanece ligada enquanto o app está visível.
+
+Auditoria da partida real confirmou Suplemento correto: Megavalentia contra Talonflame ex resulta em 270 +30 −30 de Resistência =270; sem Suplemento,240. Não há correção dessa regra a aplicar ao Windows. Windows 0.2.19 permanece intacto. Três casos selecionados aprovados e APK completo publicado em artifacts/releases/solo-trainer-0.20.30.apk. Instalado no Tab S7 FE: todas as tabelas preservadas, partida intacta, janela mantendo a tela ligada. Nenhuma jogada real executada por teste. Ver docs/ANDROID_02030_BANCO_FIXO.md e artifacts/validation/android-fixed-bench/STATUS.txt. Blocos abaixo são históricos.
+
 
 ## Android 0.20.29 / código 60 e Windows 0.2.19 — decks e adversário surpresa (27/11/2026)
 

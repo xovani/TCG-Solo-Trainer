@@ -11,13 +11,13 @@ internal fun stadiumEffectDescription(state: GameState, referenceLines: List<Str
 }
 
 /** Public field only; no hands, deck order or Prize identities. Mirrors the implemented predicates. */
-internal fun boardEffectSummary(s: GameState, owner: PlayerId, name: (CardId) -> String): List<String> = buildList {
+internal fun boardEffectSummary(s: GameState, owner: PlayerId, name: (CardId) -> String, layout: br.com.solotrainer.data.AndroidBenchLayout? = null): List<String> = buildList {
     val own = RulesSupport.inPlay(s.board(owner))
     if (s.itemLocks[owner] == s.turn.number) add("Bloqueio de Itens neste turno: não é permitido jogar Itens da mão.")
     own.filter { s.attackShields[it.instanceId] == s.turn.number }.forEach { add("${name(it.cardId)}: proteção contra dano e efeitos de ataques neste turno, após Cara na moeda.") }
     fun definition(p: PokemonInPlay) = RulesSupport.definition(s, p.cardId)
     fun location(side: PlayerId, p: PokemonInPlay): String =
-        if (s.board(side).active?.instanceId == p.instanceId) "Ativo" else "Banco ${s.board(side).bench.indexOfFirst { it.instanceId == p.instanceId } + 1}"
+        effectiveBenchLayout(s,layout).position(s,side,p.instanceId)
     fun source(side: PlayerId, p: PokemonInPlay) = "${name(p.cardId)} (${if (side == owner) "sua mesa" else "adversário"}, ${location(side, p)})"
     fun targets(ps: List<PokemonInPlay>) = ps.joinToString { "${name(it.cardId)} (${location(owner, it)})" }
     own.forEach { p ->

@@ -28,6 +28,7 @@ object SessionTransfer {
     }
     fun validate(s:TrainingSession) {
         require(!s.isRetiredGenerative && s.state.id.isNotBlank() && s.state.id.length<=160)
+        require(s.matchClock?.valid()!=false) { "Cronômetro de partida inválido." }
         require(s.undo.size<=30 && s.humanDeck.total==60 && s.botDeck.total==60)
         require(s.humanDeck.entries.size<=60 && s.botDeck.entries.size<=60)
         require(s.state.effectKnowledge?.usable != false) { "Conhecimento fixado incompatível." }

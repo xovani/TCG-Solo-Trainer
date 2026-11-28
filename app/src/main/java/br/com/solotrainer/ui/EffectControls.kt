@@ -30,12 +30,13 @@ internal fun EffectControls(model: TrainerViewModel, state: GameState, busy: Boo
     }
     if (step.kind == "counters" && step.player == PlayerId.HUMAN) {
         val targets = state.otherBoard(step.player).bench
+        val layout=effectiveBenchLayout(state,LocalAndroidBenchLayout.current)
         val names = LocalCardNames.current
         var distribution by remember(state) { mutableStateOf<Map<String, Int>>(emptyMap()) }
         Text("Distribua ${step.count} marcadores de dano. Selecionados: ${distribution.values.sum()}.")
         targets.forEachIndexed { index, target ->
             val count = distribution[target.instanceId] ?: 0
-            Counter("Banco ${index + 1} • ${names(target.cardId)}", count) { value ->
+            Counter("${layout.position(state,step.player.opponent(),target.instanceId)} • ${names(target.cardId)}", count) { value ->
                 if (value >= 0 && value <= step.count && distribution.values.sum() - count + value <= step.count)
                     distribution = distribution + (target.instanceId to value)
             }
@@ -142,7 +143,7 @@ internal fun EffectControls(model: TrainerViewModel, state: GameState, busy: Boo
             modifier = Modifier.fillMaxWidth().testTag("effect-coin-roll")) {
             Text("🪙 Jogar moeda no aplicativo")
         }
-        state.events.lastOrNull { it.description.startsWith("Moeda virtual (") }?.let {
+        state.events.lastOrNull { it.description.startsWith("Moeda virtual") }?.let {
             Text(it.description, style = MaterialTheme.typography.bodySmall)
         }
     }

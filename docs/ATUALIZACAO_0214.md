@@ -1,7 +1,7 @@
 # Atualização 0.20.14 — instalação real no Galaxy Tab S7 FE
 
 ## Instalação e salvaguardas
-- Tablet via ADB: Samsung Galaxy Tab S7 FE, SM-T735, Android 14, ID ADB DEVICE_SERIAL.
+- Tablet via ADB: Samsung Galaxy Tab S7 FE, SM-T735, Android 14, ID ADB [identificador local omitido].
 - Versão anterior instalada: 0.20.13/código 44. Versão instalada por `adb install -r`: **0.20.14/código 45**. Após a instalação, o Android confirmou versão 45.
 - **Não houve desinstalação, limpeza de dados, exclusão de decks nem redefinição de banco.**
 - Antes da instalação, foi criado backup consistente dos diretórios privados `databases` e `files` do aplicativo (incluindo DataStore), após fechar o processo: `artifacts/backups/tablet-SM-T735-v02013-before-update-20261113-220018.tar`, 5.302.272 bytes, SHA-256 `f23ef6b8dfda15f49a19585709bc251a92267b0e5a70b4c03fecca02c0c111d9`. Backup verificado por leitura do arquivo TAR.

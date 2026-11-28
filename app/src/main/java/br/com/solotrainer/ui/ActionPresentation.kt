@@ -66,12 +66,12 @@ internal fun shortActionLabel(state: GameState, action: GameAction, name: (CardI
 }
 
 internal fun pokemonTargetLabel(state: GameState, targetId: String, name: (CardId) -> String,
-    alreadyNamed: String = "", includeSide: Boolean = true): String? {
+    alreadyNamed: String = "", includeSide: Boolean = true, layout: br.com.solotrainer.data.AndroidBenchLayout? = null): String? {
     PlayerId.entries.forEach { side ->
         val board = state.board(side)
         val pokemon = RulesSupport.inPlay(board).firstOrNull { it.instanceId == targetId } ?: return@forEach
         val title = name(pokemon.cardId)
-        val position = if (board.active?.instanceId == targetId) "Ativo" else "Banco ${board.bench.indexOfFirst { it.instanceId == targetId } + 1}"
+        val position = effectiveBenchLayout(state,layout).position(state,side,targetId)
         return listOfNotNull(title.takeUnless { alreadyNamed.contains(it, ignoreCase = true) },
             side.label.takeIf { includeSide }, position).joinToString(" • ")
     }
@@ -79,7 +79,7 @@ internal fun pokemonTargetLabel(state: GameState, targetId: String, name: (CardI
 }
 
 internal fun actionChoiceLabel(state: GameState, action: GameAction, name: (CardId) -> String,
-    localize: (String) -> String): String {
+    localize: (String) -> String, layout: br.com.solotrainer.data.AndroidBenchLayout? = null): String {
     val label = shortActionLabel(state, action, name, localize)
     val target = when (action) {
         is GameAction.ReportEnergy -> action.pokemonId
@@ -95,7 +95,7 @@ internal fun actionChoiceLabel(state: GameState, action: GameAction, name: (Card
         else -> null
     }
     val energy = action is GameAction.ReportEnergy || action is GameAction.ReportAttachEnergy || action is GameAction.AttachEnergy
-    val position = target?.let { pokemonTargetLabel(state, it, name, label, includeSide = !energy) }
+    val position = target?.let { pokemonTargetLabel(state, it, name, label, includeSide = !energy, layout = layout) }
     return listOfNotNull(label, position).joinToString(" • ")
 }
 

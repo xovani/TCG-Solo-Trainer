@@ -100,7 +100,7 @@ internal fun MatchActionPicker(state: GameState, actions: List<LegalAction>, bus
         }
     }
     val visible = choices.filter { group == "Todas" || category(it.action) == group }
-    val labels = visible.associate { it.id to actionChoiceLabel(state, it.action, name, localize) }
+    val labels = visible.associate { it.id to actionChoiceLabel(state, it.action, name, localize, LocalAndroidBenchLayout.current) }
     val duplicates = labels.values.groupingBy { it }.eachCount()
     SearchableChoice("Ação disponível", visible.map { choice ->
         val label = labels.getValue(choice.id)
@@ -122,6 +122,6 @@ internal fun MatchActionPicker(state: GameState, actions: List<LegalAction>, bus
             }, enabled = !busy && true, modifier = Modifier.weight(1f).testTag("action-confirm")) { Text("Confirmar") }
         }
         if (needsCoin) Text("🪙 A moeda será sorteada automaticamente ao confirmar.")
-        SelectedActionDetails(choice.instruction, actionCard(state, choice.action))
+        SelectedActionDetails(physicalActionInstruction(state,choice.action,choice.instruction,LocalAndroidBenchLayout.current), actionCard(state, choice.action))
     }
 }

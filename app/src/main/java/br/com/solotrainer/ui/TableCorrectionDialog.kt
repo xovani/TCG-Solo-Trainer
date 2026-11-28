@@ -14,6 +14,7 @@ internal fun TableCorrectionDialog(state: GameState, dismiss: () -> Unit,
     remove: (PlayerId, String, TableCorrection.Destination, String) -> Unit,
     confirm: (PlayerId, String, CardId, Int, String) -> Unit) {
     val name = LocalCardNames.current
+    val layout=effectiveBenchLayout(state,LocalAndroidBenchLayout.current)
     var player by remember { mutableStateOf(PlayerId.HUMAN) }
     var instance by remember(player) { mutableStateOf<String?>(null) }
     var card by remember(player, instance) { mutableStateOf<String?>(null) }
@@ -40,7 +41,7 @@ internal fun TableCorrectionDialog(state: GameState, dismiss: () -> Unit,
             Text("Corrija a identidade ou o dano sem jogar outra carta. Energias, condições e posição são preservadas. Para refazer uma evolução ou escolha durante efeito, use Desfazer.")
             PlayerId.entries.forEach { side -> FilterChip(player == side, { player = side }, label = { Text(side.label) }) }
             SearchableChoice("Posição", pokemon.map { p -> ActionSearchOption(p.instanceId,
-                "${if (p.instanceId == board.active?.instanceId) "Ativo" else "Banco ${board.bench.indexOf(p) + 1}"} • ${name(p.cardId)}") },
+                "${layout.position(state,player,p.instanceId)} • ${name(p.cardId)}") },
                 instance, player, true, voice = false) { id -> instance = id; damage = pokemon.first { it.instanceId == id }.damage.toString() }
             if (original != null) Toggle("Remover Pokémon desta posição", removing) { removing = it }
             if (removing) {

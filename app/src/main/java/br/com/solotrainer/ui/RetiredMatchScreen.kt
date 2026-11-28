@@ -9,6 +9,6 @@ import br.com.solotrainer.domain.botDeckDisplayName
 internal fun RetiredMatchScreen(model: TrainerViewModel, session: TrainingSession, busy: Boolean) {
     InfoCard("Partida experimental arquivada", "O modo Gemma foi encerrado. Este registro foi preservado e não pode ser continuado pelo motor Kotlin. Inicie uma nova partida com cartas suportadas.")
     Text("${session.humanDeck.name} × ${session.botDeckDisplayName}")
-    session.state.events.forEach { Text(it.description) }
+    session.state.events.forEach { Text("${historyHeading(session.state,it)}\n${it.description}") }
     SessionActions(model, session, busy)
 }

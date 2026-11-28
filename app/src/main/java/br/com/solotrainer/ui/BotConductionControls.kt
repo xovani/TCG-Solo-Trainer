@@ -38,7 +38,7 @@ internal fun BotConductionControls(model: TrainerViewModel, session: TrainingSes
     if (!session.botAutopilot) return
     val status = BotConduction.status(session)
     pending?.let { decision ->
-        BotActionCard(decision.action.instruction, decision.explanation.reason)
+        BotActionCard(physicalDecisionInstruction(decision,LocalAndroidBenchLayout.current), decision.explanation.reason)
         if (!session.botVirtual) Text("Coloque na mesa somente as cartas indicadas. Compras, buscas, embaralhamento, mão e Prêmios do BOT são virtuais.")
         var heads by remember(decision.state, decision.action.id) { mutableStateOf<Boolean?>(null) }
         val coin = decision.action.action is GameAction.Attack && SpecialCondition.CONFUSED in s.bot.active?.conditions.orEmpty()

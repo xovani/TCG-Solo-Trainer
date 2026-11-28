@@ -11,6 +11,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import br.com.solotrainer.domain.*
+import br.com.solotrainer.presentation.EventHistory
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 internal fun actionGroup(a:GameAction):String=when(a){is GameAction.Attack->"Ataques";is GameAction.UseAbility->"Habilidades";is GameAction.PlayTrainer->"Treinadores";is GameAction.AttachEnergy,is GameAction.ReportEnergy->"Energias";is GameAction.PlayBasic,is GameAction.ReportPlayBasic,is GameAction.Evolve->"Pokémon";is GameAction.ResolveEffect,is GameAction.RecordPeek->"Resolver";else->"Outras"}
 internal fun desktopActionTarget(s:GameState,id:String,name:(CardId)->String,layout:DesktopBenchLayout=DesktopBenchLayout.initial(s)):String? = PlayerId.entries.firstNotNullOfOrNull { side->
@@ -71,7 +75,7 @@ internal fun actionChoices(state:GameState,actions:List<LegalAction>):List<Legal
     var history by remember{mutableStateOf(false)}
     Column(Modifier.fillMaxSize().padding(12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Row {TextButton(onClick={history=false}){Text("Ações")};TextButton(onClick={history=true}){Text("Histórico")}}
-        if(history){LazyColumn{items(s.state.events.asReversed(),key={it.id}){event->Text("Turno ${event.turn} • "+m.text(event.description),modifier=Modifier.padding(vertical=8.dp));HorizontalDivider()}};return}
+        if(history){val time=remember{SimpleDateFormat("dd/MM HH:mm:ss",Locale("pt","BR"))};LazyColumn{items(s.state.events.asReversed(),key={it.id}){event->Text(EventHistory.heading(event,s.state.turn.startingPlayer,time.format(Date(event.timestampMillis)))+"\n"+m.text(event.description),modifier=Modifier.padding(vertical=8.dp));HorizontalDivider()}};return}
         s.botAcknowledgement?.let{message->
             Text("RESUMO DO BOT",color=tablePurple,style=MaterialTheme.typography.titleMedium)
             narrationStatus()

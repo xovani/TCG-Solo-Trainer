@@ -15,10 +15,10 @@ internal fun MatchRandomControls(state: GameState, busy: Boolean, dice: () -> Un
             Text("Rolar D6 virtual e registrar")
         }
         Button(coin,enabled=!busy && state.result==null,modifier=Modifier.weight(1f).fillMaxHeight().heightIn(min=56.dp).testTag("match-coin")) {
-            Text("Jogar moeda virtual e registrar")
+            Text(if(state.effects.firstOrNull()?.kind=="coin")"Resolver moeda do efeito" else "Jogar moeda virtual e registrar")
         }
     }
-    state.events.lastOrNull { it.description.startsWith("Moeda virtual:") || it.description.startsWith("D6 virtual:") }?.let {
-        Text("Último sorteio livre • ${it.description}",color=MaterialTheme.colorScheme.primary)
+    state.events.lastOrNull { it.description.startsWith("Moeda virtual") || it.description.startsWith("D6 virtual:") }?.let {
+        Text("Último lançamento • ${it.description}",color=MaterialTheme.colorScheme.primary)
     }
 }

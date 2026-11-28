@@ -126,7 +126,11 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
         val presented = if(action is GameAction.PlayTrainer)
             PublicTrainerHistory.record(PublicItemHistory.record(finalState,state.actingPlayer,requireNotNull(catalog.find(action.cardId)),state.turn.number),state.actingPlayer,requireNotNull(catalog.find(action.cardId)),state.turn.number)
             else finalState
-        val result = applied.copy(state = presented)
+        val priorIds=state.events.map{it.id}.toSet()
+        val owner=if(action is GameAction.ReportHumanHandCount || action is GameAction.SetCondition)PlayerId.HUMAN else state.actingPlayer
+        val attributed=presented.events.map{if(it.id !in priorIds && it.actor==null)it.copy(actor=owner) else it}
+        val byId=attributed.associateBy{it.id}
+        val result = applied.copy(state = presented.copy(events=attributed),events=applied.events.map{byId[it.id] ?: it.copy(actor=owner)})
         val details = PublicActionHistory.describe(state, result.state, action, catalog)
         if (details.isBlank()) return result
         val updated = result.events.map { it.copy(description = it.description + "\n" + details) }

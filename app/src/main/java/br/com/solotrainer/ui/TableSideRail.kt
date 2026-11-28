@@ -50,6 +50,6 @@ internal fun TableSideRail(state: GameState, modifier: Modifier, cardHeight: Dp)
 private fun SideTrainerArtwork(id: CardId, label: String, height: Dp, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         CardArtwork(id, false, height)
-        Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 2)
+        Text(label, style = MaterialTheme.typography.labelSmall)
     }
 }

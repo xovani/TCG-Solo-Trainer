@@ -25,7 +25,7 @@ internal fun MatchWorkspaceFrame(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val config = LocalConfiguration.current
         val fontScale=LocalDensity.current.fontScale
-        val compact = MatchDisplayProfile.forWindow(config.smallestScreenWidthDp, maxWidth.value.toInt(), maxHeight.value.toInt()).compactControls || maxHeight < 620.dp || fontScale>1.35f
+        val compact = MatchDisplayProfile.forWindow(config.smallestScreenWidthDp, maxWidth.value.toInt(), maxHeight.value.toInt()).compactControls || maxHeight < 820.dp || fontScale>1.35f
         val barLimit=(maxHeight*.26f).coerceAtLeast(52.dp)
         Column(Modifier.fillMaxSize().testTag("match-workspace")) {
             header(compact)
@@ -38,7 +38,7 @@ internal fun MatchWorkspaceFrame(
                     verticalArrangement = Arrangement.spacedBy(if(compact) 2.dp else 6.dp)) {
                     MaterialTheme(colorScheme=MaterialTheme.colorScheme,shapes=MaterialTheme.shapes,
                         typography=MaterialTheme.typography.copy(labelLarge=MaterialTheme.typography.labelLarge.copy(
-                            fontSize=if(compact)12.sp else 14.sp,lineHeight=if(compact)16.sp else 20.sp))){controls(compact)}
+                            fontSize=14.sp,lineHeight=20.sp))){controls(compact)}
                 }
             }
         }
@@ -48,39 +48,46 @@ internal fun MatchWorkspaceFrame(
 @Composable
 internal fun MatchTurnControls(compact:Boolean, needsAttention:Boolean, canAct:Boolean, canFinish:Boolean,
     actions:()->Unit, tools:()->Unit, table:()->Unit, endTurn:()->Unit) {
-    if(compact) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("compact-match-controls"),
-            horizontalArrangement=Arrangement.spacedBy(4.dp), verticalAlignment=Alignment.CenterVertically) {
-            Button(onClick=actions,enabled=canAct,contentPadding=PaddingValues(horizontal=8.dp,vertical=4.dp),modifier=Modifier.testTag("pinned-actions")) {
-                Text(if(needsAttention) "Resolver ação" else "Minha jogada",maxLines=1)
-            }
-            Button(onClick=endTurn,enabled=canFinish,contentPadding=PaddingValues(horizontal=8.dp,vertical=4.dp),modifier=Modifier.testTag("pinned-end-turn")) { Text("Encerrar turno",maxLines=1) }
-            OutlinedButton(onClick=tools,contentPadding=PaddingValues(horizontal=8.dp,vertical=4.dp)){Text("Mais",maxLines=1)}
-            OutlinedButton(onClick=table,contentPadding=PaddingValues(horizontal=8.dp,vertical=4.dp)){Text("Mesa",maxLines=1)}
+    Row(Modifier.fillMaxWidth().testTag(if(compact)"compact-match-controls" else "regular-match-controls"),
+        horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.CenterVertically) {
+        Button(onClick=actions,enabled=canAct,contentPadding=PaddingValues(horizontal=8.dp,vertical=8.dp),
+            modifier=Modifier.weight(1.25f).heightIn(min=52.dp).testTag("pinned-actions")) {
+            Text(if(needsAttention)"Resolver ação" else "Minha jogada",textAlign=androidx.compose.ui.text.style.TextAlign.Center)
         }
-    } else {
-        if(needsAttention) Text("⚠️ Há uma ação ou resolução pendente.",style=MaterialTheme.typography.labelMedium)
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            Button(onClick=actions,enabled=canAct,modifier=Modifier.weight(1.4f).testTag("pinned-actions")) {
-                Text(if(needsAttention) "Resolver ação" else "Minha jogada")
-            }
-            OutlinedButton(onClick=tools,modifier=Modifier.weight(.8f)){Text("Mais")}
-            OutlinedButton(onClick=table,modifier=Modifier.weight(.7f)){Text("Mesa")}
+        Button(onClick=endTurn,enabled=canFinish,contentPadding=PaddingValues(horizontal=8.dp,vertical=8.dp),
+            modifier=Modifier.weight(1.25f).heightIn(min=52.dp).testTag("pinned-end-turn")) {
+            Text("Encerrar turno",textAlign=androidx.compose.ui.text.style.TextAlign.Center)
         }
-        Button(onClick=endTurn,enabled=canFinish,modifier=Modifier.fillMaxWidth().testTag("pinned-end-turn")){Text("Encerrar turno")}
+        OutlinedButton(onClick=tools,contentPadding=PaddingValues(horizontal=8.dp,vertical=8.dp),modifier=Modifier.weight(.8f).heightIn(min=52.dp)){Text("Mais")}
+        OutlinedButton(onClick=table,contentPadding=PaddingValues(horizontal=8.dp,vertical=8.dp),modifier=Modifier.weight(.8f).heightIn(min=52.dp)){Text("Mesa")}
     }
 }
 
 @Composable
-internal fun MatchWorkspaceHeader(compact:Boolean,status:String,back:()->Unit) {
+internal fun MatchWorkspaceHeader(compact:Boolean,status:String,back:()->Unit,clock:@Composable ()->Unit={}) {
     Surface(tonalElevation=3.dp,modifier=Modifier.fillMaxWidth().testTag("match-header")) {
-        Row(Modifier.fillMaxWidth().padding(horizontal=10.dp,vertical=if(compact) 0.dp else 4.dp),
-            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f)) {
-                if(!compact) Text("Solo Trainer · Mesa",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
-                Text(status,style=MaterialTheme.typography.labelSmall,maxLines=2)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val narrowHeader=maxWidth<600.dp
+            Column(Modifier.fillMaxWidth().padding(horizontal=10.dp,vertical=3.dp)) {
+                if(narrowHeader) {
+                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Text("Pokémon TCG Solo Trainer",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary,modifier=Modifier.weight(1f))
+                        TextButton(onClick=back){Text("Sair da mesa")}
+                    }
+                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Text(status,style=MaterialTheme.typography.labelSmall,modifier=Modifier.weight(1f))
+                        Box(Modifier.weight(1f),contentAlignment=Alignment.Center){clock()}
+                    }
+                } else Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Pokémon TCG Solo Trainer",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
+                        Text(status,style=MaterialTheme.typography.labelSmall)
+                    }
+                    Box(Modifier.weight(1f),contentAlignment=Alignment.Center){clock()}
+                    Box(Modifier.weight(1f),contentAlignment=Alignment.CenterEnd){TextButton(onClick=back){Text("Sair da mesa")}}
+                }
+                HorizontalDivider(color=MaterialTheme.colorScheme.primary.copy(alpha=.22f))
             }
-            TextButton(onClick=back){Text(if(compact) "Sair" else "Sair da mesa",maxLines=1)}
         }
     }
 }

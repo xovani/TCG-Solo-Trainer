@@ -13,6 +13,14 @@ class DesktopMatch(private val store:DesktopStore,
     private val random:Random=Random.Default) {
     private val engine=SelectedRulesEngine(clock) { UUID.randomUUID().toString() }
     private val benchPositions=DesktopBenchPositions(store)
+    private val matchClockRuntime=MatchClockRuntime()
+    private var clockVisible=false
+    internal fun clockPreview(s:TrainingSession)=matchClockRuntime.preview(s)
+    internal fun clockVisible(s:TrainingSession,enabled:Boolean):TrainingSession {
+        val timed=update(s,s)
+        clockVisible=enabled;matchClockRuntime.active(timed,enabled)
+        return timed
+    }
     internal fun benchLayout(state:GameState)=benchPositions.read(state)
     internal fun benchSlots(state:GameState,side:PlayerId):List<PokemonInPlay?> {
         val board=state.board(side);val slots=benchLayout(state).side(side)
@@ -223,6 +231,15 @@ class DesktopMatch(private val store:DesktopStore,
     fun finish(s:TrainingSession,winner:PlayerId?=null)=update(s,SessionLifecycle.finish(s,winner,"Encerramento solicitado no Desktop.",clock()))
     fun randomEvent(s:TrainingSession,coin:Boolean):TrainingSession {
         require(s.state.result==null)
+        if(coin && s.state.effects.firstOrNull()?.kind=="coin"){
+            require(s.botAcknowledgement==null){"Confirme Ciente antes de resolver a moeda."}
+            val legal=engine.legalActions(s.state,s.state.actingPlayer)
+            val native=legal.singleOrNull{(it.action as? GameAction.ResolveEffect)?.option=="flip"}
+                ?: legal.firstOrNull{(it.action as? GameAction.ResolveEffect)?.option=="heads"}
+                ?: error("Não há lançamento legal para este efeito.")
+            val (input,action)=this.coin(s.state,native.action)
+            return commit(s,applied(input,action))
+        }
         val result=if(coin)if(random.nextBoolean())"Cara" else "Coroa" else (random.nextInt(6)+1).toString()
         return commit(s,audited(s.state,(if(coin)"Moeda" else "D6")+" virtual: $result. Registro livre; não resolve automaticamente efeitos pendentes."))
     }
@@ -241,14 +258,16 @@ class DesktopMatch(private val store:DesktopStore,
     }
     fun commit(s:TrainingSession,state:GameState):TrainingSession=update(s,SessionSetup.commit(s,state,clock()))
     private fun update(previous:TrainingSession,next:TrainingSession,restoredLayout:DesktopBenchLayout?=null):TrainingSession {
+        val timed=matchClockRuntime.checkpoint(previous,next)
         val before=benchLayout(previous.state)
         val after=restoredLayout ?: nextBenchLayout(previous.state,next.state,before)
         store.transaction {
-            store.saveNext(previous,next)
+            store.saveNext(previous,timed)
             benchPositions.write(previous.state,before)
             benchPositions.write(next.state,after)
         }
-        return next
+        matchClockRuntime.active(timed,clockVisible)
+        return timed
     }
     fun persist(s:TrainingSession):TrainingSession {
         store.transaction{store.save(s);benchPositions.write(s.state,benchLayout(s.state))}

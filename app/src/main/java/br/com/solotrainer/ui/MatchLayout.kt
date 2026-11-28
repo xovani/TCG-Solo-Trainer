@@ -23,7 +23,7 @@ internal class MatchScroll(val scroll: ScrollState) {
 internal val LocalMatchScroll = staticCompositionLocalOf<MatchScroll?> { null }
 
 @Composable
-internal fun MatchTitle(session: TrainingSession, back: () -> Unit) {
+internal fun MatchTitle(session: TrainingSession, back: () -> Unit, clock:@Composable ()->Unit={}) {
     val s = session.state
     val status = if (s.physicalBot != null) if (s.ruleset == SoloGuidedTraining.RULESET) "Solo Guiado" else "Condução física"
         else when (BotConduction.status(session)) {
@@ -37,12 +37,15 @@ internal fun MatchTitle(session: TrainingSession, back: () -> Unit) {
             else -> "Condução manual"
         }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (session.botVirtual) "BOT Virtual" else "Mesa física", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.weight(1f).testTag("screen-title").semantics { heading() })
+        Column(Modifier.weight(1f).testTag("screen-title").semantics { heading() }) {
+            Text("Pokémon TCG Solo Trainer",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
+            Text(if(session.botVirtual)"BOT Virtual" else "Mesa física",style=MaterialTheme.typography.labelMedium)
+        }
         Column(Modifier.weight(1.3f)) {
             Text(status, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
             Text("Turno ${s.turn.number} • ${s.actingPlayer.label}${if (s.betweenTurns || s.physicalBot?.phase == PhysicalPhase.CHECKUP) " • Checape" else ""} • ${session.difficulty.label}", style = MaterialTheme.typography.bodySmall)
         }
+        Box(Modifier.weight(1f),contentAlignment=Alignment.Center){clock()}
         TextButton(onClick = back) { Text("Voltar ao início", style = MaterialTheme.typography.labelSmall) }
     }
 }

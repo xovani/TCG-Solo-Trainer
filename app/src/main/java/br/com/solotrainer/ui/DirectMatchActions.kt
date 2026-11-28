@@ -16,12 +16,16 @@ import br.com.solotrainer.domain.*
 internal fun DirectMatchActions(
     state: GameState, choices: List<LegalAction>, busy: Boolean,
     targetPokemonId: String?, clearPokemon: () -> Unit,
+    emptyBenchSlot: Int? = null,
+    placementOnly: Boolean = false,
+    selectBenchSlot: ((Int?)->Unit)? = null,
     showResolutionTools: Boolean = false,
     resolutionContent: @Composable ColumnScope.() -> Unit = {},
     submit: (LegalAction) -> Unit
 ) {
     val names = LocalCardNames.current
     val localize = LocalCardText.current
+    val layout=LocalAndroidBenchLayout.current
     val candidates = choices.distinctBy { it.id }.filter { choice ->
         if (choice.action is GameAction.EndTurn) return@filter false
         targetPokemonId == null || when (val action = choice.action) {
@@ -51,18 +55,30 @@ internal fun DirectMatchActions(
         active == "Habilidade" && state.effects.firstOrNull()?.kind in setOf(
             "training-reveal-hand", "four-slowking-top", "four-explorers-look"))
     val labels = visible.associate { choice ->
-        val short = actionChoiceLabel(state, choice.action, names, localize)
+        val short = actionChoiceLabel(state, choice.action, names, localize, LocalAndroidBenchLayout.current)
         val contextual = (choice.action is GameAction.ResolveEffect &&
             (short == "Confirmar escolha do efeito" || short == "Concluir escolhas do efeito")) ||
             (choice.action is GameAction.UseAbility && actionCard(state, choice.action) == null)
-        choice.id to if (contextual) localize(choice.instruction).trim().take(160) else short
+        val destination=emptyBenchSlot ?: (0 until RulesSupport.benchLimit(state,PlayerId.HUMAN)).firstOrNull{it !in effectiveBenchLayout(state,layout).human.values}
+        choice.id to if(choice.action is GameAction.ReportPlayBasic && destination!=null) short.removeSuffix(" no Banco")+" · Banco ${destination+1}"
+            else if (contextual) localize(physicalActionInstruction(state,choice.action,choice.instruction,layout)).trim().take(160) else short
     }
     val repeated = labels.values.groupingBy { it }.eachCount()
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    Text("Minha ação", style = MaterialTheme.typography.titleMedium,
+    Text(if(placementOnly && emptyBenchSlot!=null) "Baixar Pokémon · Banco ${emptyBenchSlot+1}" else "Minha ação", style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.testTag("modern-actions-title"))
-    if (targetPokemonId != null) TextButton(onClick = clearPokemon) { Text("Mostrar todos os Pokémon") }
+    if(selectBenchSlot!=null && candidates.any{it.action is GameAction.ReportPlayBasic} && (active=="Todas" || active=="Pokémon")) {
+        Text("Posição para baixar Pokémon",style=MaterialTheme.typography.labelMedium)
+        val occupied=effectiveBenchLayout(state,layout).human.values
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+            FilterChip(emptyBenchSlot==null,{selectBenchSlot(null)},enabled=!busy,label={Text("Primeira vaga")},modifier=Modifier.testTag("basic-slot-auto"))
+            (0 until RulesSupport.benchLimit(state,PlayerId.HUMAN)).filter{it !in occupied}.forEach { slot ->
+                FilterChip(emptyBenchSlot==slot,{selectBenchSlot(slot)},enabled=!busy,label={Text("Banco ${slot+1}")},modifier=Modifier.testTag("basic-slot-$slot"))
+            }
+        }
+    }
+    if (targetPokemonId != null || placementOnly) TextButton(onClick = clearPokemon) { Text("Mostrar todos os Pokémon") }
     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().testTag("fixed-action-columns")) {
         val wide = maxWidth >= 620.dp
         val narrow = maxWidth < 320.dp
@@ -105,7 +121,7 @@ internal fun DirectMatchActions(
             text = {
                 Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SelectedActionDetails(choice.instruction, actionCard(state, choice.action))
+                    SelectedActionDetails(physicalActionInstruction(state,choice.action,choice.instruction,layout), actionCard(state, choice.action))
                     if (needsCoin) Text("🪙 Ao executar o ataque, a moeda de Confusão será sorteada automaticamente.")
                 }
             },

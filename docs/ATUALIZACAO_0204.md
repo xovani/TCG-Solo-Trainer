@@ -24,7 +24,7 @@ Backup anterior à alteração: `artifacts/backups/before-0204-table-cards-20261
 
 Pasta de trabalho: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer`. JDK/SDK e Wrapper existentes, compilação pelo alias curto configurado. Sem limpeza de caches, builds, artefatos ou assinaturas.
 
-Tab S7 FE reconhecido como SM-T735, com 0.20.3/código 34. Backup consistente antes da atualização: `artifacts/backups/DEVICE_SERIAL-before-gameplay-20261105-004532.tar`. Há dez decks locais e uma partida; esses dados, incluindo exclusões anteriores, devem ser preservados. Testes de UI usam mesas sintéticas e bancos isolados.
+Tab S7 FE reconhecido como SM-T735, com 0.20.3/código 34. Backup consistente antes da atualização: `artifacts/backups/[identificador local omitido]-before-gameplay-20261105-004532.tar`. Há dez decks locais e uma partida; esses dados, incluindo exclusões anteriores, devem ser preservados. Testes de UI usam mesas sintéticas e bancos isolados.
 
 ## Validação
 
@@ -32,7 +32,7 @@ Concluída: build completo, **531 testes locais em 46 suítes**, zero falhas/err
 
 Testes acrescentados verificam seleção de Itens confirmados, ausência de uso de informações privadas, mudança de turno, agrupamento, persistência/desfazer e ciclo visual de Estádio/Ferramentas. Os testes de UI usam dados sintéticos. O teste que exige todos os presets na instalação real foi omitido para respeitar as exclusões do usuário; os 12 decks foram verificados em banco isolado.
 
-Todos os registros de todas as tabelas do banco, os dez decks, a partida salva e as preferências do tablet ficaram **exatamente iguais** aos do backup anterior. Apenas `files/profileInstalled`, metadado do instalador de perfil Android, mudou durante a atualização; formato conferido. Backup final: `artifacts/backups/DEVICE_SERIAL-final-gameplay-20261105-005451.tar`. Comparação e hashes: `artifacts/audits/0204-tablet-preservation.json`.
+Todos os registros de todas as tabelas do banco, os dez decks, a partida salva e as preferências do tablet ficaram **exatamente iguais** aos do backup anterior. Apenas `files/profileInstalled`, metadado do instalador de perfil Android, mudou durante a atualização; formato conferido. Backup final: `artifacts/backups/[identificador local omitido]-final-gameplay-20261105-005451.tar`. Comparação e hashes: `artifacts/audits/0204-tablet-preservation.json`.
 
 Captura da mesa sintética: `artifacts/device/tab-s7fe-0204-trainer-cards.png`. Log: `artifacts/device/tab-s7fe-0204-instrumentation.txt`.
 

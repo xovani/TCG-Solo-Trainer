@@ -27,6 +27,8 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
     var privateHandVisible by rememberSaveable { mutableStateOf(false) }
     var selectedCard by remember(state) { mutableStateOf<CardId?>(null) }
     var selectedPokemonId by remember(state) { mutableStateOf<String?>(null) }
+    var selectedBenchSlot by remember(state) { mutableStateOf<Int?>(null) }
+    var vacantBenchOnly by remember(state) { mutableStateOf(false) }
     var note by rememberSaveable(state.id) { mutableStateOf("") }
     var correct by remember { mutableStateOf(false) }
     var correctionState by remember { mutableStateOf<GameState?>(null) }
@@ -50,9 +52,13 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
         }
     }
     } else {
-        CompactBattleTable(state) { pokemon ->
-            selectedPokemonId = pokemon.instanceId
-            workspace.showActions()
+        CompositionLocalProvider(LocalEmptyHumanBenchTap provides { slot ->
+            selectedPokemonId=null;selectedBenchSlot=slot;vacantBenchOnly=true;workspace.showActions()
+        }) {
+            CompactBattleTable(state) { pokemon ->
+                selectedBenchSlot=null;vacantBenchOnly=false;selectedPokemonId = pokemon.instanceId
+                workspace.showActions()
+            }
         }
     }
     state.result?.let { result -> InfoCard("Partida encerrada • ${result.winner?.label ?: "Sem vencedor"}", result.reason) }
@@ -136,7 +142,7 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
             ActionButton("Solicitar decisão BOT Offline", legal.isNotEmpty() && !busy && pending == null, model::requestDecision)
         }
         pending?.takeUnless { session.botAutopilot }?.let { decision ->
-            BotActionCard(decision.action.instruction, decision.explanation.reason)
+            BotActionCard(physicalDecisionInstruction(decision,LocalAndroidBenchLayout.current), decision.explanation.reason)
             val needsCoin = decision.action.action is GameAction.Attack && SpecialCondition.CONFUSED in (state.bot.active?.conditions ?: emptySet())
             if (needsCoin) Text("🪙 A moeda da Confusão será sorteada pelo aplicativo ao confirmar.")
             ActionButton(if (needsCoin) "Jogar moeda e confirmar ação" else "Executei fisicamente • confirmar ação",
@@ -178,7 +184,7 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
         val origin = when (event.origin) {
             InformationOrigin.USER_REPORTED -> "Informado pelo usuário"; InformationOrigin.ENGINE_VERIFIED -> if (state.realRules) "Verificado pelo motor selecionado" else "Verificado pelo motor fictício"; InformationOrigin.UNKNOWN -> "Desconhecido"
         }
-        Text("${time.format(Date(event.timestampMillis))} · T${event.turn} · $origin\n${localized(event.description)}${event.correctionReason?.let { "\nMotivo: $it" }.orEmpty()}", style = MaterialTheme.typography.bodySmall)
+        Text("${historyHeading(state,event)} · $origin\n${localized(event.description)}${event.correctionReason?.let { "\nMotivo: $it" }.orEmpty()}", style = MaterialTheme.typography.bodySmall)
         HorizontalDivider()
     }
     }
@@ -207,13 +213,16 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
                     Text("Minha jogada", style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary)
                     Box(Modifier.weight(1f)) {
-                        DirectMatchActions(state, directHumanChoices, busy, selectedPokemonId,
-                            { selectedPokemonId = null },
+                        DirectMatchActions(state, if(vacantBenchOnly) directHumanChoices.filter{it.action is GameAction.ReportPlayBasic} else directHumanChoices, busy, selectedPokemonId,
+                            { selectedPokemonId = null; selectedBenchSlot=null;vacantBenchOnly=false },
+                            emptyBenchSlot=selectedBenchSlot,
+                            placementOnly=vacantBenchOnly,
+                            selectBenchSlot={selectedBenchSlot=it;selectedPokemonId=null},
                             showResolutionTools = needsResolution,
                             resolutionContent = { matchControls() }
                         ) { chosen ->
                             focus?.afterAction(state)
-                            model.apply(chosen.action)
+                            model.apply(chosen.action,selectedBenchSlot.takeIf{chosen.action is GameAction.ReportPlayBasic})
                         }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -286,7 +295,7 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
     confirmedAction?.let { action ->
         val needsCoin = action.action is GameAction.Attack && SpecialCondition.CONFUSED in (state.board(state.actingPlayer).active?.conditions ?: emptySet())
         AlertDialog(onDismissRequest = { confirmedAction = null }, title = { Text("Confirmar movimento físico") }, text = {
-            Column { Text(localized(action.instruction)); if (needsCoin) Text("🪙 O aplicativo sorteará a moeda de Confusão ao confirmar.") }
+            Column { Text(localized(physicalActionInstruction(state,action.action,action.instruction,LocalAndroidBenchLayout.current))); if (needsCoin) Text("🪙 O aplicativo sorteará a moeda de Confusão ao confirmar.") }
         },
         confirmButton = { TextButton(onClick = {
             model.apply(action.action); confirmedAction = null

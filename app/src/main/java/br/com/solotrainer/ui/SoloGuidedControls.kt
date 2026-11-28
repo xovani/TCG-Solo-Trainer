@@ -22,14 +22,14 @@ internal fun SoloGuidedDecisionControls(model: TrainerViewModel, session: Traini
     val available = candidates.filter { it.move != PhysicalMove.END }
     val labels = available.associate { proposal ->
         val target = proposal.targetId?.let { id -> pokemonTargetLabel(state, id, name,
-            alreadyNamed = proposal.cardId?.let(name).orEmpty(), includeSide = proposal.move != PhysicalMove.ENERGY) }
+            alreadyNamed = proposal.cardId?.let(name).orEmpty(), includeSide = proposal.move != PhysicalMove.ENERGY, layout = LocalAndroidBenchLayout.current) }
         proposal.id to (proposal.move.guidedLabel + " • " + listOfNotNull(proposal.cardId?.let { "${name(it)} (${it.setCode} ${it.number})" }, target,
             proposal.attackIndex?.let { "ataque ${it + 1}" }).joinToString(" • "))
     }
     SearchableChoice("Possibilidade física", available.map { ActionSearchOption(it.id, labels.getValue(it.id), listOf(it.instruction)) },
         selected, state, !busy, clear = { selected = null }) { selected = it }
     available.find { it.id == selected }?.let { proposal ->
-        SelectedActionDetails(proposal.instruction, proposal.cardId)
+        SelectedActionDetails(physicalTargetInstruction(state,proposal.targetId,proposal.instruction,LocalAndroidBenchLayout.current), proposal.cardId)
         Button(onClick = { approved = approved + proposal.id; checked = false }, enabled = !busy && proposal.id !in approved) {
             Text("Adicionar possibilidade conferida")
         }

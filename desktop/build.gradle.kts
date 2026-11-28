@@ -35,7 +35,7 @@ compose.desktop {
             modules("java.sql", "java.desktop", "java.logging", "java.xml", "jdk.unsupported", "jdk.crypto.ec")
             targetFormats(TargetFormat.Exe)
             packageName = "PokemonTCGSoloTrainerDesktop"
-            packageVersion = "0.2.19"
+            packageVersion = "0.2.22"
             windows {
                 perUserInstall=true
                 menuGroup="Pokemon TCG Solo Trainer"

@@ -60,7 +60,7 @@ fun main(args:Array<String>) {
     val uiSmoke=if("--ui-smoke" in args)DesktopUiSmoke.prepare() else null
     val testPage=args.firstOrNull{it.startsWith("--ui-page=")}?.substringAfter('=')?.takeIf{it in setOf("mesa","biblioteca","historico","audio")} ?: "mesa"
     application {
-        Window(onCloseRequest=::exitApplication,title="Pokémon TCG Solo Trainer Desktop · 0.2.19",
+        Window(onCloseRequest=::exitApplication,title="Pokémon TCG Solo Trainer Desktop · 0.2.21",
             state=rememberWindowState(width=1440.dp,height=940.dp)) {
             window.minimumSize=java.awt.Dimension(1050,700)
             MaterialTheme(colorScheme=darkColorScheme(primary=purple,background=black,surface=surface,onSurface=Color.White)) {
@@ -107,8 +107,8 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
     var audio by remember { mutableStateOf<DesktopAudio?>(null) }
     fun work(block:suspend ()->Unit) { scope.launch { mutex.withLock { busy=true;error=null;try { block() }catch(e:Exception) { if(e is CancellationException)throw e;error=e.message ?: "Não foi possível concluir a operação." }finally { busy=false } } } }
     fun change(operation:suspend (DesktopMatch,TrainingSession)->TrainingSession) {
-        val before=session ?: return;val model=match ?: return
-        work { val after=try{withContext(Dispatchers.IO) { operation(model,before) }}catch(e:Exception){session=withContext(Dispatchers.IO){model.reload(before.state.id)};sessions=withContext(Dispatchers.IO){store!!.sessions()};throw e};session=after;sessions=withContext(Dispatchers.IO){store!!.sessions()}
+        val model=match ?: return
+        work { val before=session ?: return@work;val after=try{withContext(Dispatchers.IO) { operation(model,before) }}catch(e:Exception){session=withContext(Dispatchers.IO){model.reload(before.state.id)};sessions=withContext(Dispatchers.IO){store!!.sessions()};throw e};session=after;sessions=withContext(Dispatchers.IO){store!!.sessions()}
             val message=after.botAcknowledgement?.takeIf{it!=before.botAcknowledgement}.orEmpty()
             audio?.update(page=="mesa" && after.state.result==null,if(before.state.result==null)after.state.result else null,model.text(message))
         }
@@ -122,15 +122,21 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
             if(database!=null)DesktopUiSmoke.ready.complete(Unit)
         }catch(e:Exception) { error="Falha ao abrir dados locais. Nenhum dado foi apagado: "+e.message }finally{busy=false}
     }
+    val closingSession by rememberUpdatedState(session)
+    val closingMatch by rememberUpdatedState(match)
     val closingStore by rememberUpdatedState(store)
     val closingAudio by rememberUpdatedState(audio)
-    DisposableEffect(Unit) { onDispose { closingAudio?.close();closingStore?.close() } }
+    DisposableEffect(Unit) { onDispose { closingSession?.let{s->runCatching{closingMatch?.clockVisible(s,false)}};closingAudio?.close();closingStore?.close() } }
     val model=match
+    val windowFocused=androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    LaunchedEffect(page,model,session?.state?.id,windowFocused) {
+        if(model!=null && session!=null)change{m,s->m.clockVisible(s,page=="mesa" && windowFocused)}
+    }
     LaunchedEffect(audio,page,session?.state?.id,session?.state?.result){audio?.setActive(page=="mesa" && session!=null && session?.state?.result==null)}
     var automaticAttempt by remember{mutableStateOf<String?>(null)}
-    LaunchedEffect(page,session,busy){
+    LaunchedEffect(page,session,busy,windowFocused){
         val current=session
-        if(page=="mesa" && !busy && model!=null && current!=null && model.shouldRun(current)) {
+        if(page=="mesa" && windowFocused && !busy && model!=null && current!=null && model.shouldRun(current)) {
             val key="${current.state.id}:${current.updatedAt}:${current.state.events.lastOrNull()?.id}:${current.pendingBotChoice?.actionId}"
             if(automaticAttempt!=key){automaticAttempt=key;change{m,s->m.runBotSegment(s)}}
         }
@@ -141,7 +147,9 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
             listOf("biblioteca" to "Meus decks","preparar" to "Nova partida","mesa" to "Mesa","historico" to "Partidas","audio" to "Áudio").forEach { (key,label) ->
                 TextButton(enabled=!busy && (key!="mesa" || session!=null),onClick={page=key}) { Text(label) }
             }
-            Spacer(Modifier.weight(1f));Text("Windows 0.2.19",color=purple)
+            Spacer(Modifier.weight(1f))
+            if(page=="mesa" && session!=null && model!=null)DesktopMatchClock(session!!,model)
+            Spacer(Modifier.weight(1f));Text("Windows 0.2.22",color=purple)
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
@@ -174,7 +182,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
                         Text(current.botDeckDisplayName)
                         OutlinedButton(enabled=!busy && current.undo.isNotEmpty(),onClick={change { m,s->m.undo(s) }}) {Text("Desfazer")}
                         OutlinedButton(enabled=!busy && current.state.result==null,onClick={change {m,s->m.randomEvent(s,false)}}){Text("Dado D6")}
-                        OutlinedButton(enabled=!busy && current.state.result==null,onClick={change {m,s->m.randomEvent(s,true)}}){Text("Jogar moeda")}
+                        OutlinedButton(enabled=!busy && current.state.result==null,onClick={change {m,s->m.randomEvent(s,true)}}){Text(if(current.state.effects.firstOrNull()?.kind=="coin")"Resolver moeda do efeito" else "Jogar moeda")}
                         OutlinedButton(enabled=!busy,onClick={work { val path=withContext(Dispatchers.IO){chooseFile(true,"stsession","Exportar partida — inclui zonas privadas do BOT")} ?: return@work;withContext(Dispatchers.IO){atomicExport(path,SessionTransfer.encode(current))} }}){Text("Exportar partida")}
                         OutlinedButton(enabled=!busy && current.state.result==null,onClick={finish=true}){Text("Finalizar partida")}
                         current.state.result?.let { Text("Partida encerrada: "+(when(it.winner){PlayerId.HUMAN->"vitória do jogador";PlayerId.BOT->"vitória do BOT";null->"sem vencedor"})+". "+it.reason,color=purple) }

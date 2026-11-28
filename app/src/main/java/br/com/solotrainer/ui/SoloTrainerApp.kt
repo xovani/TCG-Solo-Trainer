@@ -45,6 +45,8 @@ fun SoloTrainerApp(model: TrainerViewModel) {
     val decks by model.decks.collectAsStateWithLifecycle()
     val sessions by model.sessions.collectAsStateWithLifecycle()
     val active by model.active.collectAsStateWithLifecycle()
+    val benchLayouts by model.benchLayouts.collectAsStateWithLifecycle()
+    val benchLayout=remember(active?.state,benchLayouts){active?.state?.let(model::benchLayout)}
     val error by model.error.collectAsStateWithLifecycle()
     val busy by model.busy.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -92,7 +94,7 @@ fun SoloTrainerApp(model: TrainerViewModel) {
             result = active?.state?.result,
             inMatch = screen == Screen.MATCH
         )
-        CompositionLocalProvider(LocalArtworkProvider provides { id -> identities[catalogKey(id)]?.providerId }, LocalMatchScroll provides matchScroll, LocalCardNames provides { id: CardId -> identities[catalogKey(id)]?.text(CardLanguage.PORTUGUESE)?.name ?: CardCatalog.label(id) },
+        CompositionLocalProvider(LocalAndroidBenchLayout provides benchLayout, LocalArtworkProvider provides { id -> identities[catalogKey(id)]?.providerId }, LocalMatchScroll provides matchScroll, LocalCardNames provides { id: CardId -> identities[catalogKey(id)]?.text(CardLanguage.PORTUGUESE)?.name ?: CardCatalog.label(id) },
             LocalCardText provides localizer::text,
             LocalCardDetails provides { id: CardId -> identities[catalogKey(id)]?.text(CardLanguage.PORTUGUESE)?.lines.orEmpty().map(localizer::text) }) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { insets ->
@@ -102,7 +104,10 @@ fun SoloTrainerApp(model: TrainerViewModel) {
                 } else Column(Modifier.widthIn(max = if (screen == Screen.MATCH) 1200.dp else 840.dp).fillMaxWidth()
                     .testTag("screen-scroll").onGloballyPositioned { matchScroll.origin = it.positionInRoot().y }.verticalScroll(scrollState).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     if (screen != Screen.HOME && (screen != Screen.MATCH || active?.isRetiredGenerative == true)) TextButton(onClick = { model.navigate(Screen.HOME) }) { Text("Voltar ao início") }
-                    if (screen == Screen.MATCH && active != null && active?.isRetiredGenerative != true) MatchTitle(active!!) { model.navigate(Screen.HOME) } else Text(screen.title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("screen-title").semantics { heading() })
+                    if (screen == Screen.MATCH && active != null && active?.isRetiredGenerative != true) {
+                        MatchClockBinding(model,active!!.state.id)
+                        MatchTitle(active!!,{model.navigate(Screen.HOME)},clock={MatchClockDisplay(active!!){model.clockPreview(active!!)}})
+                    } else Text(screen.title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("screen-title").semantics { heading() })
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     when (screen) {

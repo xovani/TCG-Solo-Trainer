@@ -18,7 +18,7 @@ A entrega foi dedicada a Basic Box, Mega Rayquaza, Dhelmise (Esconde-Some) e Slo
 
 ## Teste real e instalação no tablet
 
-- Galaxy Tab S7 FE (SM-T735, Android 14), ADB `DEVICE_SERIAL`.
+- Galaxy Tab S7 FE (SM-T735, Android 14), ADB `[identificador local omitido]`.
 - Backup antes da instalação: `artifacts/device-backups/tablet-before-0215-20261113-234039.tar` (7.395.328 bytes, SHA-256 `33fce9850bf6358d04ec1c1a99e851448cedeaabd57125d66ea7784b57850aeb`), verificado por inspeção TAR; inclui bancos e DataStore.
 - `adb install -r` confirmou **Success**. Versão instalada confirmada pelo Package Manager: 0.20.15/código 46. Não houve limpeza de dados.
 - Primeiro comando de instrumentação imediatamente após reinstalar o APK de testes foi interrompido pelo processo de instalação Android; na nova execução, `FourDeckReadinessDeviceTest` passou **OK (1 test)** em 1,913 s. Valida os quatro decks, referências PT, suporte de 60 cartas, partidas virtuais iniciais com quatro sementes por deck, conservação e ações legais.

@@ -69,6 +69,29 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     val decks = combine(local.decks, identities, activeKnowledge) { list, refs, revisions ->
         list.filterNot(DeckLibrary::isRetired).map { KnowledgeCardResolver.resolve(it, refs, revisions) }
     }.flowOn(Dispatchers.Default).catch { report(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val matchClockRuntime=MatchClockRuntime()
+    private var matchClockVisible=false
+    private var clockNeedsSave=false
+    fun clockPreview(session:TrainingSession)=matchClockRuntime.preview(session)
+    fun setMatchClockVisible(visible:Boolean) {
+        matchClockVisible=visible
+        active.value?.let{matchClockRuntime.active(it,visible)}
+        if(visible && !busyState.value && active.value?.let{BotConduction.status(it)==BotConduction.Status.READY}==true) {
+            lastAutomaticAttempt=null;prepareAutomaticDecision()
+        }
+        if(!visible) {
+            clockNeedsSave=true
+            if(!busyState.value) work { flushMatchClock() }
+        }
+    }
+    private suspend fun flushMatchClock() {
+        clockNeedsSave=false
+        val current=active.value ?: return
+        val timed=matchClockRuntime.checkpoint(current,current)
+        local.save(timed);activeState.value=timed
+    }
+    val benchLayouts=local.benchLayouts
+    fun benchLayout(state:GameState)=local.benchLayout(state)
     val sessions = local.sessions.catch { report(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val input = MutableStateFlow("")
     val deckText = input.asStateFlow()
@@ -123,7 +146,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     }
     private fun prepareAutomaticDecision() = work {
         var session = active.value ?: return@work
-        if (currentScreen.value != Screen.MATCH || BotConduction.status(session) != BotConduction.Status.READY) return@work
+        if (currentScreen.value != Screen.MATCH || !matchClockVisible || BotConduction.status(session) != BotConduction.Status.READY) return@work
         try {
             val turn = session.state.id to session.state.turn.number
             if (automaticTurn != turn) { automaticTurn = turn; automaticSteps = 0 }
@@ -138,7 +161,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
                 if (combined.botAcknowledgement != null) return@work
                 session = active.value!!
             }
-            if (currentScreen.value != Screen.MATCH || BotConduction.status(session) != BotConduction.Status.READY) return@work
+            if (currentScreen.value != Screen.MATCH || !matchClockVisible || BotConduction.status(session) != BotConduction.Status.READY) return@work
             require(withContext(Dispatchers.Default) { engine.legalActions(session.state, PlayerId.BOT).isNotEmpty() }) {
                 "Condução pausada: não há jogada disponível. Confira as informações ou resoluções pendentes na mesa."
             }
@@ -173,7 +196,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         } else if (action is GameAction.RecordPeek) {
             return "BOT examinou uma carta privada. A identidade permanece oculta até que as regras exijam revelação."
         } else ""
-        val observations = PublicActionHistory.describe(session.state, after, action, session.state.cardLookup)
+        val observations = AndroidPublicActionHistory.describe(session.state, after, action, session.state.cardLookup,local.benchLayout(session.state),br.com.solotrainer.data.nextAndroidBenchLayout(session.state,after,local.benchLayout(session.state)))
         val description = when (action) {
             is GameAction.ResolveEffect -> "O BOT resolveu uma etapa do efeito da carta."
             GameAction.EndTurn -> "O BOT encerrou o turno."
@@ -220,6 +243,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     }
 
     fun navigate(screen: Screen) {
+        if(screen!=Screen.MATCH && currentScreen.value==Screen.MATCH)setMatchClockVisible(false)
         if (currentScreen.value != screen) lastAutomaticAttempt = null
         currentScreen.value = screen; errorState.value = null
     }
@@ -351,9 +375,13 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         }
         navigate(Screen.MATCH)
     }
-    fun apply(action: GameAction) = work {
+    fun apply(action: GameAction, benchSlot: Int? = null) = work {
         val session = active.value ?: error("Abra uma partida.")
         require(session.botAcknowledgement == null) { "Confirme Ciente antes da próxima ação." }
+        if(benchSlot!=null) {
+            require(action is GameAction.ReportPlayBasic && session.state.actingPlayer==PlayerId.HUMAN) { "Escolha um Pokémon Básico para a vaga." }
+            require(benchSlot in 0 until RulesSupport.benchLimit(session.state,PlayerId.HUMAN) && benchSlot !in local.benchLayout(session.state).human.values) { "A posição escolhida já está ocupada ou não está disponível." }
+        }
         val confused = action is GameAction.Attack &&
             SpecialCondition.CONFUSED in session.state.board(session.state.actingPlayer).active?.conditions.orEmpty()
         if (confused) {
@@ -363,7 +391,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
                 "Moeda virtual (Confusão): ${face.label}. Sorteada pelo aplicativo.")
             applyAndSave(session, (action as GameAction.Attack).copy(confusionHeads = face == CoinFace.HEADS),
                 session.state.copy(events = session.state.events + event))
-        } else applyAndSave(session, action)
+        } else applyAndSave(session, action, benchSlot=benchSlot)
     }
 
     /** Multiple physical draws/discards are validated in sequence and saved once for undo. */
@@ -408,18 +436,36 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
             is ApplyResult.PendingValidation -> error(result.reason)
         }
     }
-    private suspend fun applyAndSave(session: TrainingSession, action: GameAction, inputState: GameState = session.state, acknowledgeBot: Boolean = false) {
+    private suspend fun applyAndSave(session: TrainingSession, action: GameAction, inputState: GameState = session.state, acknowledgeBot: Boolean = false, benchSlot: Int? = null) {
         require(!session.isRetiredGenerative) { "Partida experimental disponível apenas como arquivo." }
         when (val result = withContext(Dispatchers.Default) { ConfirmedActionExecution.apply(engine, inputState, action) }) {
             is ApplyResult.Applied -> {
-                val committed = SessionSetup.commit(session, result.state, System.currentTimeMillis())
+                val executed=if(action is GameAction.ReportPlayBasic) {
+                    val beforeLayout=local.benchLayout(inputState)
+                    var afterLayout=br.com.solotrainer.data.nextAndroidBenchLayout(inputState,result.state,beforeLayout)
+                    if(benchSlot!=null) {
+                        val added=result.state.human.bench.single { p -> inputState.human.bench.none{it.instanceId==p.instanceId} }
+                        afterLayout=afterLayout.copy(human=afterLayout.human+(added.instanceId to benchSlot))
+                    }
+                    val compact=PublicActionHistory.describe(inputState,result.state,action,inputState.cardLookup)
+                    val physical=AndroidPublicActionHistory.describe(inputState,result.state,action,inputState.cardLookup,beforeLayout,afterLayout)
+                    result.state.copy(events=result.state.events.mapIndexed{index,event->
+                        if(index>=inputState.events.size && compact.isNotBlank() && event.description.endsWith(compact))
+                            event.copy(description=event.description.removeSuffix(compact)+physical) else event
+                    })
+                } else result.state
+                val committed = SessionSetup.commit(session, executed, System.currentTimeMillis())
                 val decision = decisionState.value
                 val saved = if (session.botVirtual && acknowledgeBot && decision != null)
                     withVirtualSummary(session, committed, publicBotMove(session, decision, committed.state),
                         forcePause = action is GameAction.Attack || action is GameAction.ResolveCheckup ||
                             committed.state.pendingManualEffect != null)
                 else committed
-                persist(saved)
+                val placement=benchSlot?.let { slot ->
+                    val added=saved.state.human.bench.single { p -> session.state.human.bench.none{it.instanceId==p.instanceId} }
+                    added.instanceId to slot
+                }
+                persist(saved,placement)
             }
             is ApplyResult.Rejected -> error(result.reason)
             is ApplyResult.PendingValidation -> error(result.reason)
@@ -541,6 +587,13 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         require(step?.kind == "coin" && session.botAcknowledgement == null) {
             "Não existe lançamento de moeda pendente."
         }
+        val native=withContext(Dispatchers.Default){engine.legalActions(session.state,session.state.actingPlayer).singleOrNull{
+            (it.action as? GameAction.ResolveEffect)?.option=="flip"
+        }}
+        if(native!=null){
+            applyAndSave(session,native.action)
+            return@work
+        }
         val face = guidedCoin.flip()
         val outcome = if (face == CoinFace.HEADS) "heads" else "tails"
         val description = when (step.sourceId?.substringAfter("nov:")?.substringBefore(':')) {
@@ -570,7 +623,10 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     }
 
     fun flipGuidedCoin() = flipCoin()
-    fun flipCoin() = work {
+    fun flipCoin() {
+        if(active.value?.state?.effects?.firstOrNull()?.kind=="coin")flipPendingEffectCoin() else recordFreeCoin()
+    }
+    private fun recordFreeCoin() = work {
         val session = active.value ?: error("Abra uma partida.")
         require(session.state.result == null) { "A partida já foi encerrada." }
         commitEvent(session, "Moeda virtual: ${guidedCoin.flip().label}. Sorteio livre; nenhum movimento ou efeito aplicado automaticamente.")
@@ -676,7 +732,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         require(corrected.handCount in 0..60)
         if (session.state.realRules) CardAccounting.correctedBoard(session.state, PlayerId.HUMAN, corrected)
         val description = "Correção assistida jogador: dano $damage, energias $energies, Prêmios $prizes, deck ${deckCount ?: "desconhecido"}, mão ${corrected.handCount}. Não verificada pelo motor."
-        val event = GameEvent(id(), session.state.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED, description, reason.trim())
+        val event = GameEvent(id(), session.state.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED, description, reason.trim(), actor=PlayerId.HUMAN)
         persist(SessionSetup.commit(session, session.state.copy(human = corrected, events = session.state.events + event), System.currentTimeMillis()))
     }
     fun correctTablePokemon(expected: GameState, player: PlayerId, instance: String, replacement: CardId, damage: Int, reason: String) = work {
@@ -686,7 +742,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         val changed = TableCorrection.replacePokemon(session.state, player, instance, replacement, damage)
         val previous = RulesSupport.inPlay(session.state.board(player)).single { it.instanceId == instance }.cardId
         val event = GameEvent(id(), session.state.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED,
-            "Correção assistida da mesa • ${player.label}: ${CardCatalog.label(previous)} → ${CardCatalog.label(replacement)}; dano $damage. Não é uma jogada ou efeito certificado.", reason.trim())
+            "Correção assistida da mesa • ${player.label}: ${CardCatalog.label(previous)} → ${CardCatalog.label(replacement)}; dano $damage. Não é uma jogada ou efeito certificado.", reason.trim(), actor=PlayerId.HUMAN)
         val corrected = SessionSetup.commit(session, changed.copy(events = session.state.events + event), System.currentTimeMillis())
         persist(corrected.copy(botAutopilotPaused = corrected.botAutopilot || corrected.botAutopilotPaused))
         lastAutomaticAttempt = null
@@ -698,7 +754,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         val pokemon = RulesSupport.inPlay(expected.board(player)).single { it.instanceId == instance }
         val changed = TableCorrection.removePokemon(expected, player, instance, destination)
         val event = GameEvent(id(), expected.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED,
-            "Correção assistida da mesa • ${player.label}: removido ${CardCatalog.label(pokemon.cardId)} da posição; Pokémon, pilha e anexos para ${destination.label}. Sem nocaute, Prêmio ou devolução automática de custos. Confira o movimento físico.", reason.trim())
+            "Correção assistida da mesa • ${player.label}: removido ${CardCatalog.label(pokemon.cardId)} da posição; Pokémon, pilha e anexos para ${destination.label}. Sem nocaute, Prêmio ou devolução automática de custos. Confira o movimento físico.", reason.trim(), actor=PlayerId.HUMAN)
         val corrected = SessionSetup.commit(session, changed.copy(events = expected.events + event), System.currentTimeMillis())
         persist(corrected.copy(botAutopilotPaused = corrected.botAutopilot || corrected.botAutopilotPaused))
         lastAutomaticAttempt = null
@@ -708,7 +764,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         val session = active.value ?: error("Abra uma partida.")
         require(session.state.result == null) { "Partida já encerrada." }
         val event = GameEvent(id(), session.state.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED,
-            "Encerramento assistido: ${winner.name}. Motivo: ${reason.trim()}", reason.trim())
+            "Encerramento assistido: ${winner.name}. Motivo: ${reason.trim()}", reason.trim(), actor=PlayerId.HUMAN)
         persist(SessionSetup.commit(session, session.state.copy(result = GameResult(winner, reason.trim()), events = session.state.events + event), System.currentTimeMillis()))
     }
     fun finishSession(sessionId: String, winner: PlayerId?, reason: String) = work {
@@ -723,19 +779,27 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         if (active.value?.state?.id == sessionId) { activeState.value = null; decisionState.value = null }
         navigate(Screen.HISTORY)
     }
-    private suspend fun commitEvent(session: TrainingSession, description: String, reason: String? = null, changed: GameState = session.state) {
-        val event = GameEvent(id(), session.state.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED, description, reason)
+    private suspend fun commitEvent(session: TrainingSession, description: String, reason: String? = null, changed: GameState = session.state, actor:PlayerId=session.state.actingPlayer) {
+        val event = GameEvent(id(), session.state.turn.number, System.currentTimeMillis(), InformationOrigin.USER_REPORTED, description, reason, actor=actor)
         persist(SessionSetup.commit(session, changed.copy(events = session.state.events + event), System.currentTimeMillis())
             .copy(botAcknowledgement = session.botAcknowledgement))
     }
-    private suspend fun persist(session: TrainingSession) { local.save(session); activeState.value = session; decisionState.value = null }
+    private suspend fun persist(session: TrainingSession, humanPlacement: Pair<String,Int>? = null) {
+        val before=active.value?.takeIf{it.state.id==session.state.id}
+        val timed=before?.let{matchClockRuntime.checkpoint(it,session)} ?: session
+        local.save(timed,humanPlacement);activeState.value=timed;decisionState.value=null
+        matchClockRuntime.active(timed,matchClockVisible)
+    }
     private fun work(block: suspend () -> Unit) {
         if (busyState.value) return
         busyState.value = true
         viewModelScope.launch {
             try { block(); errorState.value = null }
             catch (error: Exception) { report(error) }
-            finally { busyState.value = false }
+            finally {
+                if(clockNeedsSave)try {flushMatchClock()}catch(error:Exception){report(error)}
+                busyState.value = false
+            }
         }
     }
     private fun report(error: Throwable) {

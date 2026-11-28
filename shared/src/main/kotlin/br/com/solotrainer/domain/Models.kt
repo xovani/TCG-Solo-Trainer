@@ -130,6 +130,7 @@ data class GameEvent(
     val origin: InformationOrigin,
     val description: String,
     val correctionReason: String? = null,
+    val actor: PlayerId? = null,
 )
 @Serializable
 data class GameResult(val winner: PlayerId?, val reason: String, val abandoned: Boolean = false)

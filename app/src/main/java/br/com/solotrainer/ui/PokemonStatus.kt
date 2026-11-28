@@ -39,10 +39,10 @@ internal fun pokemonPublicStatuses(state:GameState,pokemon:PokemonInPlay):List<P
     }
 }.distinct()
 
-@Composable internal fun PokemonTableStatus(state:GameState,pokemon:PokemonInPlay) {
+@Composable internal fun PokemonTableStatus(state:GameState,pokemon:PokemonInPlay,showToolLabel:Boolean=true) {
     val names=LocalCardNames.current
     Column(Modifier.fillMaxWidth().testTag("pokemon-status-${pokemon.instanceId}"),verticalArrangement=Arrangement.spacedBy(1.dp)) {
-        pokemon.tool?.let{Text("🧰 ${names(it)}",color=MaterialTheme.colorScheme.primary,style=MaterialTheme.typography.labelSmall,
+        if(showToolLabel) pokemon.tool?.let{Text("🧰 ${names(it)}",color=MaterialTheme.colorScheme.primary,style=MaterialTheme.typography.labelSmall,
             modifier=Modifier.testTag("pokemon-tool-${pokemon.instanceId}"))}
         pokemonPublicStatuses(state,pokemon).map{it.label}.distinct().forEach{label->
             Text(label,color=MaterialTheme.colorScheme.primary,style=MaterialTheme.typography.labelSmall)

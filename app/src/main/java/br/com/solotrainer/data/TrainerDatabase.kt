@@ -8,6 +8,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
@@ -18,6 +19,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -26,6 +32,8 @@ import kotlinx.serialization.json.Json
 data class DeckRecord(@PrimaryKey val id: String, val payload: String)
 @Entity(tableName = "sessions")
 data class SessionRecord(@PrimaryKey val id: String, val payload: String, val updatedAt: Long)
+/** Query projection, not a new table/schema. Never put the full session in a CursorWindow. */
+data class SessionHeader(val id:String,val updatedAt:Long,val payloadBytes:Int)
 @Entity(tableName = "card_catalog")
 data class CatalogCacheRecord(@PrimaryKey val key: String, val payload: String, val updatedAt: Long)
 
@@ -48,9 +56,23 @@ interface TrainerDao {
     @Query("SELECT * FROM decks ORDER BY id") fun decks(): Flow<List<DeckRecord>>
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putDeck(record: DeckRecord)
     @Query("DELETE FROM decks WHERE id = :id") suspend fun deleteDeck(id: String)
-    @Query("SELECT * FROM sessions ORDER BY updatedAt DESC") fun sessions(): Flow<List<SessionRecord>>
+    @Query("SELECT id, updatedAt, length(CAST(payload AS BLOB)) AS payloadBytes FROM sessions ORDER BY updatedAt DESC") fun sessionHeaders(): Flow<List<SessionHeader>>
+    @Query("SELECT id, updatedAt, length(CAST(payload AS BLOB)) AS payloadBytes FROM sessions WHERE id = :id") suspend fun sessionHeader(id:String):SessionHeader?
+    @Query("SELECT substr(CAST(payload AS BLOB), :start, :size) FROM sessions WHERE id = :id") suspend fun sessionChunk(id:String,start:Int,size:Int):ByteArray?
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putSession(record: SessionRecord)
-    @Query("SELECT * FROM sessions WHERE id = :id") suspend fun session(id: String): SessionRecord?
+    @Transaction
+    suspend fun session(id:String):SessionRecord? {
+        val header=sessionHeader(id) ?: return null
+        val bytes=ByteArray(header.payloadBytes)
+        var offset=0
+        while(offset<bytes.size) {
+            val count=minOf(256*1024,bytes.size-offset)
+            val chunk=requireNotNull(sessionChunk(id,offset+1,count)) { "Partida indisponível durante a leitura." }
+            check(chunk.size==count) { "Registro da partida incompleto; dados preservados." }
+            chunk.copyInto(bytes,offset);offset+=count
+        }
+        return SessionRecord(header.id,bytes.toString(Charsets.UTF_8),header.updatedAt)
+    }
     @Query("DELETE FROM sessions WHERE id = :id") suspend fun deleteSession(id: String)
 }
 
@@ -87,14 +109,43 @@ abstract class TrainerDatabase : RoomDatabase() {
 /** Versioned Room schema; snapshots keep complete domain state and bounded undo together atomically. */
 class LocalTrainerRepository(private val dao: TrainerDao) {
     private val json = Json { ignoreUnknownKeys = true }
+    private val saveMutex=Mutex()
+    private val layoutState=MutableStateFlow<Map<String,Map<String,AndroidBenchLayout>>>(emptyMap())
+    val benchLayouts=layoutState.asStateFlow()
+    private fun decode(record:SessionRecord):TrainingSession {
+        val session=json.decodeFromString<TrainingSession>(record.payload)
+        val layouts=AndroidBenchPersistence.layouts(session,null,AndroidBenchPersistence.read(record.payload))
+        layoutState.update{all->all+(session.state.id to (all[session.state.id].orEmpty()+layouts).entries.toList().takeLast(93).associate{it.toPair()})}
+        return session
+    }
+    fun benchLayout(state:br.com.solotrainer.domain.GameState):AndroidBenchLayout = layoutState.value[state.id]?.get(AndroidBenchPersistence.key(state)) ?: AndroidBenchLayout.initial(state)
     val decks: Flow<List<Deck>> = dao.decks().map { records -> records.map { json.decodeFromString<Deck>(it.payload) } }
-    val sessions: Flow<List<TrainingSession>> = dao.sessions().map { records -> records.map { json.decodeFromString<TrainingSession>(it.payload) } }.flowOn(Dispatchers.Default)
+    val sessions: Flow<List<TrainingSession>> = dao.sessionHeaders().map { headers -> headers.mapNotNull { header -> dao.session(header.id)?.let(::decode) } }.flowOn(Dispatchers.Default)
     suspend fun save(deck: Deck) = dao.putDeck(DeckRecord(deck.id, json.encodeToString(deck)))
     suspend fun deleteDeck(id: String) = dao.deleteDeck(id)
-    suspend fun deleteSession(id: String) = dao.deleteSession(id)
-    suspend fun save(session: TrainingSession) {
-        val payload = withContext(Dispatchers.Default) { json.encodeToString(session) }
-        dao.putSession(SessionRecord(session.state.id, payload, session.updatedAt))
+    suspend fun deleteSession(id: String) { dao.deleteSession(id);layoutState.update{it-id} }
+    suspend fun save(session: TrainingSession, humanPlacement: Pair<String,Int>? = null) = saveMutex.withLock {
+        val old=dao.session(session.state.id)
+        val previous=old?.let{json.decodeFromString<TrainingSession>(it.payload)}
+        val layouts=withContext(Dispatchers.Default) {
+            val known=old?.let{AndroidBenchPersistence.layouts(previous!!,null,AndroidBenchPersistence.read(it.payload))}.orEmpty()
+            val result=AndroidBenchPersistence.layouts(session,previous,known)
+            if(humanPlacement==null) result else {
+                val before=requireNotNull(previous) { "Partida anterior indisponível." }
+                val (instance,slot)=humanPlacement
+                val oldLayout=known.getValue(AndroidBenchPersistence.key(before.state))
+                require(slot in 0 until br.com.solotrainer.domain.RulesSupport.benchLimit(before.state,br.com.solotrainer.domain.PlayerId.HUMAN) && slot !in oldLayout.human.values) { "A posição escolhida já está ocupada ou não está disponível." }
+                require(before.state.human.bench.none{it.instanceId==instance} && session.state.human.bench.any{it.instanceId==instance}) { "A colocação exige um novo Pokémon no Banco." }
+                val key=AndroidBenchPersistence.key(session.state)
+                val layout=result.getValue(key)
+                val changed=layout.copy(human=layout.human+(instance to slot))
+                require(changed.valid(session.state)) { "A posição escolhida ficou ocupada. Confira a mesa." }
+                result+(key to changed)
+            }
+        }
+        val payload=withContext(Dispatchers.Default){AndroidBenchPersistence.encode(session,layouts)}
+        dao.putSession(SessionRecord(session.state.id,payload,session.updatedAt))
+        layoutState.update{all->all+(session.state.id to (all[session.state.id].orEmpty()+layouts).entries.toList().takeLast(93).associate{it.toPair()})}
     }
-    suspend fun find(id: String): TrainingSession? = dao.session(id)?.let { withContext(Dispatchers.Default) { json.decodeFromString<TrainingSession>(it.payload) } }
+    suspend fun find(id: String): TrainingSession? = dao.session(id)?.let { withContext(Dispatchers.Default) { decode(it) } }
 }

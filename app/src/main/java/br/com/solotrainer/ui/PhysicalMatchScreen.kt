@@ -89,7 +89,7 @@ internal fun PhysicalMatchScreen(model: TrainerViewModel, session: TrainingSessi
                     ActionButton("Solicitar decisão BOT • prioridades", !busy, { actionFocus?.afterAction(state); model.requestPhysicalDecision() })
                     }
                 } else {
-                    BotActionCard(proposal.instruction, proposal.reason)
+                    BotActionCard(physicalTargetInstruction(state,proposal.targetId,proposal.instruction,LocalAndroidBenchLayout.current), proposal.reason)
                     proposal.cardId?.let { id -> (session.botDeck.entries + session.humanDeck.entries).firstOrNull { it.card.id == id }?.let { CardReference(it.copy(quantity = 1), identities, language) } }
                     Text(if (guided) "Execute a opção sorteada/conferida, sem refazer o sorteio para buscar outro resultado. Em buscas, use cartas realmente encontradas. Confira custos e efeitos contínuos." else "A pontuação orienta escolhas; não prova legalidade nem calcula todos os modificadores. Em buscas, use somente cartas realmente encontradas. Respeite custos, restrições e efeitos contínuos.")
                     Toggle("Conferi os requisitos e executei o movimento físico", checked) { checked = it }
@@ -117,7 +117,7 @@ internal fun PhysicalMatchScreen(model: TrainerViewModel, session: TrainingSessi
     Toggle("Histórico da mesa física", showHistory) { showHistory = it }
     if (showHistory) {
         if (state.events.size > historyLimit) TextButton(onClick = { historyLimit += 100 }) { Text("Mostrar registros anteriores") }
-        state.events.takeLast(historyLimit).forEach { Text(LocalCardText.current("T${it.turn} • ${it.description}"), style = MaterialTheme.typography.bodySmall) }
+        state.events.takeLast(historyLimit).forEach { Text("${historyHeading(state,it)}\n"+LocalCardText.current(it.description), style = MaterialTheme.typography.bodySmall) }
     }
     } })
     editing?.let { player -> PhysicalBoardDialog(state, player, identities, { editing = null }) { board, hand, reason ->
@@ -179,6 +179,8 @@ private fun PhysicalBoardDialog(state: GameState, player: PlayerId, identities: 
     confirm: (PlayerBoard, List<CardId>?, String) -> Unit) {
     val name = LocalCardNames.current
     var board by remember { mutableStateOf(state.board(player)) }
+    val editedState=state.withBoard(player,board)
+    val editedLayout=br.com.solotrainer.data.nextAndroidBenchLayout(state,editedState,effectiveBenchLayout(state,LocalAndroidBenchLayout.current))
     var hand by remember { mutableStateOf(state.botPrivateHand) }
     var prizes by remember { mutableStateOf(board.prizesRemaining.toString()) }
     var deck by remember { mutableStateOf(board.knownDeckCount?.toString().orEmpty()) }
@@ -208,13 +210,13 @@ private fun PhysicalBoardDialog(state: GameState, player: PlayerId, identities: 
                 TextButton(onClick = { board = board.copy(active = null) }) { Text("Remover Ativo • registrar destino abaixo") }
             }
             board.bench.forEachIndexed { i, p ->
-                Text("Banco ${i + 1}: ${name(p.cardId)} • dano ${p.damage}")
-                TextButton(onClick = { pokemonIndex = i }) { Text("Editar Banco ${i + 1}") }
+                Text("${editedLayout.position(editedState,player,p.instanceId)}: ${name(p.cardId)} • dano ${p.damage}")
+                TextButton(onClick = { pokemonIndex = i }) { Text("Editar ${editedLayout.position(editedState,player,p.instanceId)}") }
                 TextButton(onClick = {
                     val previous = board.active?.copy(conditions = emptySet(), blockedAttack = null, blockedAttackTurn = null)
                     board = board.swapActiveWithBench(p.instanceId, previous)
-                }) { Text("Promover Banco ${i + 1} • conferir troca física") }
-                TextButton(onClick = { board = board.copy(bench = board.bench.filterIndexed { index, _ -> index != i }) }) { Text("Remover Banco ${i + 1} • registrar destino abaixo") }
+                }) { Text("Promover ${editedLayout.position(editedState,player,p.instanceId)} • conferir troca física") }
+                TextButton(onClick = { board = board.copy(bench = board.bench.filterIndexed { index, _ -> index != i }) }) { Text("Remover ${editedLayout.position(editedState,player,p.instanceId)} • registrar destino abaixo") }
             }
             PhysicalCardPicker("Pokémon para o campo", cards.filter { it.referenceCategory(identities) == CardCategory.POKEMON }, addPokemon) { addPokemon = it }
             OutlinedButton(onClick = { board = board.copy(active = PokemonInPlay(UUID.randomUUID().toString(), addPokemon!!, state.turn.number)) }, enabled = addPokemon != null && board.active == null) { Text("Adicionar como Ativo") }

@@ -19,11 +19,12 @@ import androidx.compose.ui.unit.sp
 import br.com.solotrainer.domain.*
 
 @Composable
-internal fun PhysicalTablePanel(player: PlayerId, state: GameState, onPokemonTap: ((PokemonInPlay) -> Unit)? = null) {
+internal fun PhysicalTablePanel(player: PlayerId, state: GameState, onPokemonTap: ((PokemonInPlay) -> Unit)? = null, emptyTap:(() -> Unit)?=null) {
     val board = state.board(player)
+    val benchSlots=effectiveBenchLayout(state,LocalAndroidBenchLayout.current).slots(state,player)
     val names = LocalCardNames.current
     val localize = LocalCardText.current
-    val continuousEffects = boardEffectSummary(state, player, names)
+    val continuousEffects = boardEffectSummary(state, player, names,LocalAndroidBenchLayout.current)
     val stadiumDescription = stadiumEffectDescription(state, state.stadium?.cardId?.let(LocalCardDetails.current).orEmpty())
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -39,7 +40,7 @@ internal fun PhysicalTablePanel(player: PlayerId, state: GameState, onPokemonTap
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val cell = ((maxWidth - 24.dp) / 5).coerceAtLeast(78.dp)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    repeat(RulesSupport.benchLimit(state,player)) { index -> TablePokemon("${index + 1}", board.bench.getOrNull(index), state, Modifier.width(cell), onTap = onPokemonTap) }
+                    repeat(benchSlots.size) { index -> TablePokemon("${index + 1}", benchSlots.getOrNull(index), state, Modifier.width(cell), onTap = onPokemonTap, emptyTap=emptyBenchAction(player,state,index)) }
                 }
             }
             TableTrainerCards(player, state)
@@ -72,9 +73,9 @@ internal fun PhysicalTablePanel(player: PlayerId, state: GameState, onPokemonTap
 }
 
 @Composable
-private fun TablePokemon(position: String, pokemon: PokemonInPlay?, state: GameState, modifier: Modifier, active: Boolean = false, onTap: ((PokemonInPlay) -> Unit)? = null) {
+private fun TablePokemon(position: String, pokemon: PokemonInPlay?, state: GameState, modifier: Modifier, active: Boolean = false, onTap: ((PokemonInPlay) -> Unit)? = null, emptyTap:(() -> Unit)?=null) {
     val name = LocalCardNames.current
-    val tappable = if (pokemon != null && onTap != null) modifier.clickable { onTap(pokemon) } else modifier
+    val tappable = if (pokemon != null && onTap != null) modifier.clickable { onTap(pokemon) } else if(pokemon==null && emptyTap!=null) modifier.clickable(onClickLabel="Baixar Pokémon no Banco $position",onClick=emptyTap) else modifier
     OutlinedCard(tappable.heightIn(min = if (active) 92.dp else 110.dp)) {
         Column(Modifier.padding(if (active) 10.dp else 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (pokemon == null) Text("$position: vazio", style = MaterialTheme.typography.bodySmall)

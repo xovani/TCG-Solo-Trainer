@@ -196,7 +196,7 @@ object PhysicalTraining {
         require(botHand.size == 6 + botExtraDraws - botBench.size) { "Informe a mão restante do BOT após a preparação." }
         check(human, humanActive, humanBench, emptyList()); check(bot, botActive, botBench, botHand)
         val event = GameEvent("$id-setup", 1, now, InformationOrigin.USER_REPORTED,
-            "BOT por prioridades e D6 iniciado. Movimentos e efeitos físicos conferidos pelo usuário. Referências baixadas não certificam efeitos ou limites do deck. Mão humana desconhecida.")
+            "BOT por prioridades e D6 iniciado. Movimentos e efeitos físicos conferidos pelo usuário. Referências baixadas não certificam efeitos ou limites do deck. Mão humana desconhecida.", actor=PlayerId.HUMAN)
         return TrainingSession(GameState(id,
             PlayerBoard(PokemonInPlay("human-active", humanActive, 0), humanBench.mapIndexed { i, c -> PokemonInPlay("human-bench-$i", c, 0) },
                 knownDeckCount = 47 - humanExtraDraws, handCount = 6 + humanExtraDraws - humanBench.size),

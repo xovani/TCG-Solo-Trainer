@@ -117,7 +117,7 @@ object VirtualSessionSetup {
         val session = SessionSetup.create(id, human, bot, difficulty, first, humanActive, opening.active,
             hand, SessionSetup.checklist.indices.toSet(), now, humanExtraDraws, extra, humanBench, opening.bench, knowledge)
         val event = GameEvent("$id-virtual", 1, now, InformationOrigin.ENGINE_VERIFIED,
-            "BOT virtual preparado: ${opening.zones.mulligans} mulligan(s); $extra compra(s) de compensação do BOT. Baralho e seis Prêmios virtuais; nenhuma identidade oculta do jogador registrada.")
+            "BOT virtual preparado: ${opening.zones.mulligans} mulligan(s); $extra compra(s) de compensação do BOT. Baralho e seis Prêmios virtuais; nenhuma identidade oculta do jogador registrada.", actor=PlayerId.BOT)
         val state = session.state.copy(virtualBot = opening.zones.copy(deck = opening.zones.deck.drop(extra)),
             events = listOf(event))
         VirtualBot.validate(state)

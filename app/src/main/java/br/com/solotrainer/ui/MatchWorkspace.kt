@@ -29,6 +29,7 @@ internal val LocalMatchWorkspace = staticCompositionLocalOf<MatchWorkspaceState?
 /** Dedicated full-height match UI: only the table scrolls, actions are in a sheet, Ciente stays fixed. */
 @Composable
 internal fun MatchWorkspace(model: TrainerViewModel, session: TrainingSession, guidance: Boolean, busy: Boolean, back: () -> Unit) {
+    MatchClockBinding(model,session.state.id)
     val workspace = remember(session.state.id) { MatchWorkspaceState() }
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -44,9 +45,9 @@ internal fun MatchWorkspace(model: TrainerViewModel, session: TrainingSession, g
     }
     CompositionLocalProvider(LocalMatchWorkspace provides workspace, LocalMatchScroll provides MatchScroll(scroll)) {
         MatchWorkspaceFrame(header = { compact ->
-            MatchWorkspaceHeader(compact,"Turno ${state.turn.number} · ${if (state.actingPlayer == PlayerId.HUMAN) "Sua vez" else "BOT"} · ${session.difficulty.label}",back)
+            MatchWorkspaceHeader(compact,"Turno ${state.turn.number} · ${if (state.actingPlayer == PlayerId.HUMAN) "Sua vez" else "BOT"} · ${session.difficulty.label}",back, clock={MatchClockDisplay(session){model.clockPreview(session)}})
             }, table = {
-                Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp)) {
                     MatchScreen(model, session, guidance, busy)
                     Spacer(Modifier.height(8.dp))
                 }
@@ -73,7 +74,7 @@ internal fun MatchWorkspace(model: TrainerViewModel, session: TrainingSession, g
                             val pending = decision!!
                             if(!compact) Text("🤖 BOT — ação física", style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.primary)
-                            if(!compact) Text(pending.action.instruction, maxLines = 2, style = MaterialTheme.typography.bodySmall)
+                            if(!compact) Text(physicalDecisionInstruction(pending,LocalAndroidBenchLayout.current), maxLines = 2, style = MaterialTheme.typography.bodySmall)
                             val coin = pending.action.action is GameAction.Attack &&
                                 SpecialCondition.CONFUSED in state.bot.active?.conditions.orEmpty()
                             Row(Modifier.fillMaxWidth().then(if(compact) Modifier.horizontalScroll(rememberScrollState()) else Modifier), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
