@@ -33,18 +33,18 @@ Inclui **Hydrapple, Zoroark ex do N ? LAIC2026 e Greninja ex**, al?m de **Aleat?
 
 | Arquivo | Como usar |
 | --- | --- |
-| [Android 0.20.29 ? APK](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.29-windows-0.2.19/solo-trainer-0.20.29.apk) | Abra no Android 8 ou superior; preserve a instala??o e os dados ao atualizar. |
-| [Windows 0.2.19 ? instalador](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.29-windows-0.2.19/solo-trainer-desktop-0.2.19-installer.exe) | Execute o instalador completo. |
-| [Windows 0.2.19 ? ZIP port?til](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.29-windows-0.2.19/solo-trainer-desktop-0.2.19-windows.zip) | Extraia toda a pasta e abra PokemonTCGSoloTrainerDesktop.exe. |
-| [SHA256SUMS.txt](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.29-windows-0.2.19/SHA256SUMS.txt) | Checksums dos tr?s pacotes. |
+| [Android 0.20.37 — APK](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.37-windows-0.2.22/solo-trainer-0.20.37.apk) | Abra no Android 8 ou superior; para atualização, preserve a instalação e os dados. |
+| [Windows 0.2.22 — instalador](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.37-windows-0.2.22/solo-trainer-desktop-0.2.22-installer.exe) | Execute o instalador completo para instalar o aplicativo. |
+| [Windows 0.2.22 — portátil ZIP](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.37-windows-0.2.22/solo-trainer-desktop-0.2.22-windows.zip) | Extraia todo o ZIP e abra `PokemonTCGSoloTrainerDesktop.exe`. |
+| [SHA256SUMS.txt](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.37-windows-0.2.22/SHA256SUMS.txt) | Checksums dos três pacotes para conferência de integridade. |
 
-Os pacotes Windows incluem o runtime da aplica??o e a voz offline Piper/Faber; n?o exigem Python instalado. Mantenha a pasta inteira do port?til. N?o desinstale nem limpe os dados para for?ar uma atualiza??o por APK com outra assinatura.
+Os dois pacotes Windows incluem o runtime da aplicação e a narração offline Piper/Faber; não exigem Python instalado. Mantenha a pasta inteira do portátil. No Android, autorize a instalação do APK quando o sistema solicitar. Não desinstale nem limpe os dados para tentar atualizar uma versão com assinatura diferente.
 
-[Notas do release Android 0.20.29 + Windows 0.2.19](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.29-windows-0.2.19).
+Veja as notas e limitações em [Android 0.20.37 + Windows 0.2.22](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.37-windows-0.2.22).
 
 ## Como executar e compilar
 
-Este repositório distribui **código-fonte e recursos das cartas**, não os instaladores prontos. Comece pelo [guia de compilação](docs/COMPILAR.md). Você não precisa de token GitHub, Firebase ou conta do autor para executar o aplicativo.
+O repositório contém **código-fonte e recursos das cartas**; os instaladores e o portátil estão disponíveis no release indicado acima. Comece pelo [guia de compilação](docs/COMPILAR.md). Você não precisa de token GitHub, Firebase ou conta do autor para executar o aplicativo.
 
 1. Baixe em **Code → Download ZIP** e extraia a pasta, ou clone o repositório.
 2. Instale JDK 17. Para Android, prepare também Android SDK 35 e Build Tools 35.0.0.
