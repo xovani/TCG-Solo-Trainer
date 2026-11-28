@@ -52,3 +52,11 @@ internal fun SetupDeckDropdown(label: String, tag: String, decks: List<Deck>, se
     }
     if(decks.isEmpty()) Text("Nenhum deck cadastrado. Importe uma lista em Meus Decks.",style=MaterialTheme.typography.bodySmall)
 }
+
+@Composable internal fun SetupFormatOptions(selected:MatchFormat,enabled:Boolean,select:(MatchFormat)->Unit) {
+    Text("Formato",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        MatchFormat.entries.forEach{format->FilterChip(selected==format,{select(format)},enabled=enabled,
+            modifier=Modifier.weight(1f).testTag("setup-format-${format.name}"),label={Text(format.label)})}
+    }
+}

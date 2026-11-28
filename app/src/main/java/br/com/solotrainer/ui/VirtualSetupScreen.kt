@@ -9,11 +9,14 @@ import br.com.solotrainer.domain.*
 @Composable
 internal fun SetupScreen(model: TrainerViewModel, decks: List<Deck>, preferences: TrainerPreferences, busy: Boolean) {
     val form by model.setup.collectAsStateWithLifecycle()
+    val available=(listOfNotNull(form.seriesSource?.humanDeck,form.seriesSource?.botDeck)+decks).distinctBy{it.id}
     Text("Modo de partida", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    SetupModeOptions(form.trainingMode,!busy,model::selectTrainingMode)
-    DifficultyOptions(preferences.difficulty, model::setDifficulty)
-    if (form.trainingMode == TrainingMode.SOLO_GUIDED) SoloGuidedSetupScreen(model, decks, preferences, busy)
-    else AutonomousSetupScreen(model, decks, preferences, busy)
+    SetupModeOptions(form.trainingMode,!busy && form.seriesSource==null,model::selectTrainingMode)
+    SetupFormatOptions(form.matchFormat,!busy && form.seriesSource==null){model.updateSetup(form.copy(matchFormat=it))}
+    DifficultyOptions(form.seriesSource?.difficulty ?: preferences.difficulty) {if(form.seriesSource==null)model.setDifficulty(it)}
+    form.seriesSource?.let{Text("Próxima partida da MD3 · ${it.matchSeries!!.score}. Decks e dificuldade mantidos.") }
+    if (form.trainingMode == TrainingMode.SOLO_GUIDED) SoloGuidedSetupScreen(model, available, preferences, busy)
+    else AutonomousSetupScreen(model, available, preferences, busy)
 }
 
 @Composable
@@ -34,11 +37,11 @@ private fun AutonomousSetupScreen(model: TrainerViewModel, decks: List<Deck>, pr
     Text(if (virtual) "O BOT executa as jogadas no aplicativo e aguarda Ciente. Seu deck permanece físico e sua mão continua privada. Informe moedas e escolhas físicas quando a regra solicitar."
         else "O app administra o baralho, a mão e os Prêmios virtuais. Com a condução automática, basta executar a instrução pública e confirmar: a próxima jogada é preparada sem pedir outra decisão. Moedas e movimentos do jogador continuam sendo informados.")
     Text("Deck do jogador", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    SetupDeckDropdown("deck do jogador","setup-deck-human",decks.filterNot{it.demonstration},form.humanDeckId,!busy,CardCatalog::supports) { deck ->
+    SetupDeckDropdown("deck do jogador","setup-deck-human",decks.filterNot{it.demonstration},form.humanDeckId,!busy && form.seriesSource==null,CardCatalog::supports) { deck ->
         model.updateSetup(form.copy(humanDeckId=deck.id,humanActive=null,humanBench=emptyList(),checked=emptySet()))
     }
     Text("Deck do BOT", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    SetupDeckDropdown("deck do BOT","setup-deck-bot",decks.filterNot{it.demonstration},form.botDeckId,!busy && opening==null,CardCatalog::supports,randomSelect=model::selectRandomBot) { deck ->
+    SetupDeckDropdown("deck do BOT","setup-deck-bot",decks.filterNot{it.demonstration},form.botDeckId,!busy && opening==null && form.seriesSource==null,CardCatalog::supports,randomSelect=model::selectRandomBot) { deck ->
         model.updateSetup(form.copy(botDeckId=deck.id,virtualOpening=null,checked=emptySet(),humanExtraDraws=0))
     }
     bot?.takeUnless{random}?.let { deck -> val coverage=RulesCoverage.forDeck(deck)

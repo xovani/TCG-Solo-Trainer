@@ -14,7 +14,7 @@ import kotlinx.serialization.Serializable
     val remainingMillis get()=(limitMillis-elapsedMillis).coerceAtLeast(0)
     val estimated get()=turnSimulatedMillis>turnRealMillis
     fun valid()=turnNumber>0 && completedMillis in 0..365L*24*60*60*1000 && turnRealMillis in 0..365L*24*60*60*1000 && turnSimulatedMillis in 0..365L*24*60*60*1000 &&
-        limitMillis==50*60*1000L && elapsedMillis in 0..365L*24*60*60*1000 &&
+        limitMillis in listOf(30*60*1000L,50*60*1000L) && elapsedMillis in 0..365L*24*60*60*1000 &&
         (previousTurn==null || previousTurn.number>0 && previousTurn.millis>=0)
     companion object {
         fun start(s:GameState)=MatchClock(s.turn.number,s.turn.actor)
@@ -51,7 +51,7 @@ class MatchClockRuntime(private val nanos:()->Long=System::nanoTime) {
             val forward=next.state.turn.number>before.state.turn.number
             clock=MatchClock(next.state.turn.number,next.state.turn.actor,completedMillis=clock.elapsedMillis,
                 previousTurn=if(forward)TurnDuration(clock.turnNumber,clock.turnPlayer,clock.turnMillis,clock.estimated)
-                    else clock.previousTurn?.takeUnless{it.number==next.state.turn.number})
+                    else clock.previousTurn?.takeUnless{it.number==next.state.turn.number},limitMillis=clock.limitMillis)
         }
         return next.copy(matchClock=clock)
     }

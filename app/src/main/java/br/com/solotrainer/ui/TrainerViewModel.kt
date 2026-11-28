@@ -20,6 +20,8 @@ enum class Screen { HOME, SETUP, DECKS, MATCH, HISTORY, SETTINGS, RULES }
 data class ImportPreview(val result: DeckImportResult, val validation: DeckValidation)
 data class SetupForm(
     val trainingMode: TrainingMode = TrainingMode.AUTONOMOUS,
+    val matchFormat: MatchFormat = MatchFormat.MD1,
+    val seriesSource:TrainingSession?=null,
     val botActive: CardId? = null,
     val botBench: List<CardId> = emptyList(),
     val botHand: List<CardId> = emptyList(),
@@ -87,7 +89,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     private suspend fun flushMatchClock() {
         clockNeedsSave=false
         val current=active.value ?: return
-        val timed=matchClockRuntime.checkpoint(current,current)
+        val timed=MatchSeriesRules.reconcile(matchClockRuntime.checkpoint(current,current),System.currentTimeMillis())
         local.save(timed);activeState.value=timed
     }
     val benchLayouts=local.benchLayouts
@@ -301,8 +303,22 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     fun setMusicVolume(value: Int) = work { repository.setMusicVolume(value) }
     fun setCardLanguage(value: CardLanguage) = work { repository.setCardLanguage(value) }
     fun updateSetup(form: SetupForm) { setupState.value = form }
+    fun checkMatchTime() {
+        val session=active.value ?: return
+        if(!MatchSeriesRules.deadlineReached(session,matchClockRuntime.preview(session)))return
+        work {active.value?.let{persist(it)}}
+    }
+    fun newMatchPreparation() {if(setup.value.seriesSource!=null)setupState.value=SetupForm();navigate(Screen.SETUP)}
+    fun prepareNextSeriesGame() = work {
+        val source=active.value ?: error("Abra a série.")
+        require(MatchSeriesRules.canContinue(source)){"Série encerrada ou próxima partida já preparada."}
+        setupState.value=SetupForm(trainingMode=if(source.state.physicalBot!=null)TrainingMode.SOLO_GUIDED else if(source.botVirtual)TrainingMode.VIRTUAL else TrainingMode.AUTONOMOUS,
+            matchFormat=MatchFormat.MD3,seriesSource=source,humanDeckId=source.humanDeck.id,botDeckId=source.botDeck.id,
+            botAutopilot=source.botAutopilot,first=source.state.result?.winner?.opponent() ?: PlayerId.HUMAN)
+        navigate(Screen.SETUP)
+    }
     fun selectTrainingMode(mode: TrainingMode) {
-        if (!busy.value && setup.value.trainingMode != mode) setupState.value = SetupForm(trainingMode = mode)
+        if (!busy.value && setup.value.seriesSource==null && setup.value.trainingMode != mode) setupState.value = SetupForm(trainingMode = mode)
     }
     fun prepareVirtualBot() = work {prepareVirtualOpening(setup.value)}
     fun selectRandomBot() = work {
@@ -312,10 +328,10 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     }
     private suspend fun prepareVirtualOpening(form:SetupForm) {
         require(form.trainingMode != TrainingMode.SOLO_GUIDED)
-        val bot = if(form.botDeckId==RandomOpponent.OPTION_ID)RandomOpponent.choose(decks.value,java.security.SecureRandom().nextLong()) else decks.value.firstOrNull { it.id == form.botDeckId } ?: error("Selecione o deck do BOT.")
+        val bot = if(form.botDeckId==RandomOpponent.OPTION_ID)RandomOpponent.choose(decks.value,java.security.SecureRandom().nextLong()) else form.seriesSource?.botDeck ?: decks.value.firstOrNull { it.id == form.botDeckId } ?: error("Selecione o deck do BOT.")
         require(form.virtualOpening == null) { "A preparação já foi sorteada." }
         val revisions = knowledge?.current().orEmpty()
-        val selected = listOfNotNull(decks.value.firstOrNull { it.id == form.humanDeckId }, bot)
+        val selected = listOfNotNull(form.seriesSource?.humanDeck ?: decks.value.firstOrNull { it.id == form.humanDeckId }, bot)
             .map { KnowledgeCardResolver.resolve(it, identities.value, revisions) }
         val opening = withContext(Dispatchers.Default) {
             val snapshot = SessionEffectKnowledge.capture(selected, identities.value)
@@ -326,18 +342,19 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     fun startGame() = work {
         require(preferences.value.mode == BotMode.OFFLINE) { "BOT com IA indisponível: nenhum backend configurado." }
         val form = setup.value
-        val selectedHuman = decks.value.firstOrNull { it.id == form.humanDeckId } ?: error("Selecione o deck do jogador.")
-        val selectedBot = decks.value.firstOrNull { it.id == (if(form.botDeckId==RandomOpponent.OPTION_ID)form.preparedBotDeckId else form.botDeckId) } ?: error("Selecione o deck do BOT.")
+        val selectedHuman = form.seriesSource?.humanDeck ?: decks.value.firstOrNull { it.id == form.humanDeckId } ?: error("Selecione o deck do jogador.")
+        val selectedBot = form.seriesSource?.botDeck ?: decks.value.firstOrNull { it.id == (if(form.botDeckId==RandomOpponent.OPTION_ID)form.preparedBotDeckId else form.botDeckId) } ?: error("Selecione o deck do BOT.")
         val revisions = if (form.trainingMode != TrainingMode.SOLO_GUIDED) knowledge?.current().orEmpty() else emptyList()
         val human = KnowledgeCardResolver.resolve(selectedHuman, identities.value, revisions)
         val bot = KnowledgeCardResolver.resolve(selectedBot, identities.value, revisions)
         val now = System.currentTimeMillis()
         if (form.trainingMode == TrainingMode.SOLO_GUIDED) {
             val session = withContext(Dispatchers.Default) { SoloGuidedTraining.create(id(), human, bot, identities.value,
-                preferences.value.difficulty, form.first, form.humanActive ?: error("Informe seu Ativo."),
+                form.seriesSource?.difficulty ?: preferences.value.difficulty, form.first, form.humanActive ?: error("Informe seu Ativo."),
                 form.botActive ?: error("Informe o Ativo do BOT."), form.botHand, form.checked, now,
                 form.humanMulligans, form.botMulligans, form.humanExtraDraws, form.botExtraDraws, form.humanBench, form.botBench) }
-            local.save(session); activeState.value = session; decisionState.value = null
+            val prepared=if(form.seriesSource!=null)local.saveSeriesNext(form.seriesSource.state.id,session) else MatchSeriesRules.configure(session,form.matchFormat).also{local.save(it)}
+            activeState.value=prepared;decisionState.value=null
             setupState.value = SetupForm(trainingMode = TrainingMode.SOLO_GUIDED); navigate(Screen.MATCH)
             return@work
         }
@@ -346,14 +363,15 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
                 it.copy(id = entry.card.id, originalName = entry.card.originalName) == entry.card
             } ?: true }) { "O conhecimento mudou após a preparação. Volte à preparação e sorteie novamente antes de iniciar." }
         }
-        val session = withContext(Dispatchers.Default) { VirtualSessionSetup.create(id(), human, bot, preferences.value.difficulty, form.first,
+        val session = withContext(Dispatchers.Default) { VirtualSessionSetup.create(id(), human, bot, form.seriesSource?.difficulty ?: preferences.value.difficulty, form.first,
             form.humanActive ?: error("Informe o Ativo do jogador."), form.humanBench,
             form.virtualOpening ?: error("Prepare o baralho virtual do BOT."), form.checked, now, form.humanMulligans, form.humanExtraDraws,
             SessionEffectKnowledge.capture(listOf(human, bot), identities.value, form.virtualOpening?.knowledge)) }
         val configured = session.copy(botDeckHidden=form.botDeckId==RandomOpponent.OPTION_ID,botStrategy = BotStrategyConfig.forDeck(session.botDeck), botAutopilot = form.botAutopilot || form.trainingMode == TrainingMode.VIRTUAL, botVirtual = form.trainingMode == TrainingMode.VIRTUAL)
         val ready = configured.copy(state = withContext(Dispatchers.Default) { SelectedRulesEngine(System::currentTimeMillis, ::id).advanceVirtual(configured.state) })
         VirtualBot.validate(ready.state)
-        local.save(ready); activeState.value = ready; decisionState.value = null
+        val prepared=if(form.seriesSource!=null)local.saveSeriesNext(form.seriesSource.state.id,ready) else MatchSeriesRules.configure(ready,form.matchFormat).also{local.save(it)}
+        activeState.value=prepared;decisionState.value=null
         setupState.value = SetupForm(); navigate(Screen.MATCH)
     }
     /** Transfers use the same typed snapshot on Android and Desktop; never overwrite a conflict. */
@@ -378,6 +396,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     fun apply(action: GameAction, benchSlot: Int? = null) = work {
         val session = active.value ?: error("Abra uma partida.")
         require(session.botAcknowledgement == null) { "Confirme Ciente antes da próxima ação." }
+        if(MatchSeriesRules.deadlineReached(session,matchClockRuntime.preview(session))) {persist(session);return@work}
         if(benchSlot!=null) {
             require(action is GameAction.ReportPlayBasic && session.state.actingPlayer==PlayerId.HUMAN) { "Escolha um Pokémon Básico para a vaga." }
             require(benchSlot in 0 until RulesSupport.benchLimit(session.state,PlayerId.HUMAN) && benchSlot !in local.benchLayout(session.state).human.values) { "A posição escolhida já está ocupada ou não está disponível." }
@@ -555,6 +574,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     }
     fun undo() = work {
         val session = active.value ?: error("Abra uma partida.")
+        require(session.matchSeries?.nextSessionId==null){"A próxima partida da série já começou; o resultado anterior foi preservado."}
         persist(SessionSetup.undo(session, System.currentTimeMillis()).let {
             it.copy(botAutopilotPaused = it.botAutopilot || it.botAutopilotPaused)
         })
@@ -786,7 +806,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     }
     private suspend fun persist(session: TrainingSession, humanPlacement: Pair<String,Int>? = null) {
         val before=active.value?.takeIf{it.state.id==session.state.id}
-        val timed=before?.let{matchClockRuntime.checkpoint(it,session)} ?: session
+        val timed=MatchSeriesRules.reconcile(before?.let{matchClockRuntime.checkpoint(it,session)} ?: session,System.currentTimeMillis(),before?.state?.turn?.number ?: session.state.turn.number)
         local.save(timed,humanPlacement);activeState.value=timed;decisionState.value=null
         matchClockRuntime.active(timed,matchClockVisible)
     }

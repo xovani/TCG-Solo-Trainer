@@ -22,13 +22,14 @@ import kotlinx.coroutines.withContext
 }
 internal fun Difficulty.portuguese()=when(this){Difficulty.APPRENTICE->"Aprendiz";Difficulty.INTERMEDIATE->"Intermediário";Difficulty.COMPETITIVE->"Competitivo"}
 
-@Composable internal fun DesktopSetup(m:DesktopMatch,decks:List<Deck>,enabled:Boolean,
-    start:(Deck,Deck,Difficulty,PlayerId,CardId,List<CardId>,VirtualSessionSetup.Opening?,TrainingMode,Set<Int>,Int,Int,CardId?,List<CardId>,List<CardId>,Boolean)->Unit) {
-    var mode by remember {mutableStateOf(TrainingMode.AUTONOMOUS)}
-    var human by remember {mutableStateOf(decks.first())};var bot by remember {mutableStateOf(decks.first())}
+@Composable internal fun DesktopSetup(m:DesktopMatch,decks:List<Deck>,enabled:Boolean,continuation:TrainingSession?=null,
+    start:(Deck,Deck,Difficulty,PlayerId,CardId,List<CardId>,VirtualSessionSetup.Opening?,TrainingMode,Set<Int>,Int,Int,CardId?,List<CardId>,List<CardId>,Boolean,MatchFormat)->Unit) {
+    var mode by remember(continuation?.state?.id) {mutableStateOf(if(continuation?.state?.physicalBot!=null)TrainingMode.SOLO_GUIDED else if(continuation?.botVirtual==true)TrainingMode.VIRTUAL else TrainingMode.AUTONOMOUS)}
+    var format by remember(continuation?.state?.id){mutableStateOf(continuation?.matchSeries?.format ?: MatchFormat.MD1)}
+    var human by remember(continuation?.state?.id) {mutableStateOf(continuation?.humanDeck ?: decks.first())};var bot by remember(continuation?.state?.id) {mutableStateOf(continuation?.botDeck ?: decks.first())}
     val randomOption=remember{Deck(RandomOpponent.OPTION_ID,"Aleatório • surpresa",emptyList())}
     var randomBot by remember{mutableStateOf(false)}
-    var level by remember {mutableStateOf(Difficulty.INTERMEDIATE)};var first by remember {mutableStateOf(PlayerId.HUMAN)}
+    var level by remember(continuation?.state?.id) {mutableStateOf(continuation?.difficulty ?: Difficulty.INTERMEDIATE)};var first by remember(continuation?.state?.id) {mutableStateOf(continuation?.state?.result?.winner?.opponent() ?: PlayerId.HUMAN)}
     var active by remember(human){mutableStateOf<CardId?>(null)}
     var bench by remember(human){mutableStateOf<List<CardId>>(emptyList())}
     var botActive by remember(bot){mutableStateOf<CardId?>(null)};var botBench by remember(bot){mutableStateOf<List<CardId>>(emptyList())}
@@ -46,10 +47,13 @@ internal fun Difficulty.portuguese()=when(this){Difficulty.APPRENTICE->"Aprendiz
     Row(Modifier.fillMaxSize(),horizontalArrangement=Arrangement.spacedBy(20.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)) {
             Text("PREPARAR PARTIDA",style=MaterialTheme.typography.titleLarge)
-            Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){TrainingMode.entries.forEach{option->FilterChip(selected=mode==option,enabled=enabled,onClick={mode=option;if(option!=TrainingMode.VIRTUAL)randomBot=false},label={Text(option.label)})}}
-            Choice("Dificuldade",Difficulty.entries,level,enabled,{it.portuguese()}){level=it}
-            Choice("Seu deck",decks,human,enabled,{it.name}){human=it}
-            Choice("Deck do BOT",if(mode==TrainingMode.SOLO_GUIDED)decks else listOf(randomOption)+decks,if(randomBot)randomOption else bot,enabled && !preparing,{it.name}){choice->
+            Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){TrainingMode.entries.forEach{option->FilterChip(selected=mode==option,enabled=enabled && continuation==null,onClick={mode=option;if(option!=TrainingMode.VIRTUAL)randomBot=false},label={Text(option.label)})}}
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){MatchFormat.entries.forEach{option->
+                FilterChip(selected=format==option,enabled=enabled && continuation==null,onClick={format=option},label={Text(option.label)})}}
+            continuation?.let{Text("Próxima partida da MD3 · ${it.matchSeries!!.score}. Decks e dificuldade mantidos.")}
+            Choice("Dificuldade",Difficulty.entries,level,enabled && continuation==null,{it.portuguese()}){level=it}
+            Choice("Seu deck",decks,human,enabled && continuation==null,{it.name}){human=it}
+            Choice("Deck do BOT",if(mode==TrainingMode.SOLO_GUIDED)decks else listOf(randomOption)+decks,if(randomBot)randomOption else bot,enabled && !preparing && continuation==null,{it.name}){choice->
                 if(choice.id==RandomOpponent.OPTION_ID){
                     runCatching{RandomOpponent.choose(decks,kotlin.random.Random.nextLong(),m::ready)}.onSuccess{selected->
                         randomBot=true;mode=TrainingMode.VIRTUAL;bot=selected;opening=null;seed=kotlin.random.Random.nextLong()
@@ -89,7 +93,7 @@ internal fun Difficulty.portuguese()=when(this){Difficulty.APPRENTICE->"Aprendiz
             Button(enabled=enabled && !preparing && active!=null && ready && checked.size==checklist.size,onClick={
                 val hm=mulligans.toIntOrNull();val ex=extra.toIntOrNull()
                 if(mode!=TrainingMode.SOLO_GUIDED && (hm==null || ex==null))error="Informe quantidades inteiras de mulligans e compensação."
-                else start(human,bot,level,first,active!!,bench,opening,mode,checked,hm ?: 0,ex ?: 0,botActive,botHand,botBench,randomBot)
+                else start(human,bot,level,first,active!!,bench,opening,mode,checked,hm ?: 0,ex ?: 0,botActive,botHand,botBench,randomBot,format)
             },modifier=Modifier.fillMaxWidth()){Text("Iniciar partida")}
         }
     }

@@ -97,6 +97,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
     var store by remember { mutableStateOf<DesktopStore?>(null) }
     var match by remember { mutableStateOf<DesktopMatch?>(null) }
     var session by remember { mutableStateOf<TrainingSession?>(null) }
+    var seriesContinuation by remember {mutableStateOf<TrainingSession?>(null)}
     var sessions by remember { mutableStateOf<List<TrainingSession>>(emptyList()) }
     var custom by remember { mutableStateOf<List<Deck>>(emptyList()) }
     var busy by remember { mutableStateOf(true) };var error by remember { mutableStateOf<String?>(null) }
@@ -145,11 +146,11 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             Text("SOLO TRAINER",color=purple,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.titleLarge)
             listOf("biblioteca" to "Meus decks","preparar" to "Nova partida","mesa" to "Mesa","historico" to "Partidas","audio" to "Áudio").forEach { (key,label) ->
-                TextButton(enabled=!busy && (key!="mesa" || session!=null),onClick={page=key}) { Text(label) }
+                TextButton(enabled=!busy && (key!="mesa" || session!=null),onClick={if(key=="preparar")seriesContinuation=null;page=key}) { Text(label) }
             }
             Spacer(Modifier.weight(1f))
-            if(page=="mesa" && session!=null && model!=null)DesktopMatchClock(session!!,model)
-            Spacer(Modifier.weight(1f));Text("Windows 0.2.22",color=purple)
+            if(page=="mesa" && session!=null && model!=null)DesktopMatchClock(session!!,model){change{m,s->m.checkMatchTime(s)}}
+            Spacer(Modifier.weight(1f));Text("Windows 0.2.23",color=purple)
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
@@ -163,9 +164,9 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
                     custom=withContext(Dispatchers.IO){store!!.decks()}
                 }
             })
-            "preparar"->DesktopSetup(model,availableDecks(model.library.decks,custom),!busy) { human,bot,level,first,active,bench,opening,mode,checked,mulligans,extra,guidedActive,guidedHand,guidedBench,hidden ->
-                work { val created=withContext(Dispatchers.IO) { if(mode==TrainingMode.SOLO_GUIDED)model.createGuided(human,bot,level,first,active,requireNotNull(guidedActive),guidedHand,bench,guidedBench,checked) else model.create(human,bot,level,first,active,bench,requireNotNull(opening),mode,checked,mulligans,extra,hidden) }
-                    session=created;sessions=withContext(Dispatchers.IO){store!!.sessions()};page="mesa";audio?.update(true)
+            "preparar"->DesktopSetup(model,availableDecks(model.library.decks,custom),!busy,seriesContinuation) { human,bot,level,first,active,bench,opening,mode,checked,mulligans,extra,guidedActive,guidedHand,guidedBench,hidden,format ->
+                work { val created=withContext(Dispatchers.IO) { if(mode==TrainingMode.SOLO_GUIDED)model.createGuided(human,bot,level,first,active,requireNotNull(guidedActive),guidedHand,bench,guidedBench,checked,format,seriesContinuation) else model.create(human,bot,level,first,active,bench,requireNotNull(opening),mode,checked,mulligans,extra,hidden,format,seriesContinuation) }
+                    session=created;seriesContinuation=null;sessions=withContext(Dispatchers.IO){store!!.sessions()};page="mesa";audio?.update(true)
                 }
             }
             "mesa"->session?.let { current ->
@@ -186,6 +187,11 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
                         OutlinedButton(enabled=!busy,onClick={work { val path=withContext(Dispatchers.IO){chooseFile(true,"stsession","Exportar partida — inclui zonas privadas do BOT")} ?: return@work;withContext(Dispatchers.IO){atomicExport(path,SessionTransfer.encode(current))} }}){Text("Exportar partida")}
                         OutlinedButton(enabled=!busy && current.state.result==null,onClick={finish=true}){Text("Finalizar partida")}
                         current.state.result?.let { Text("Partida encerrada: "+(when(it.winner){PlayerId.HUMAN->"vitória do jogador";PlayerId.BOT->"vitória do BOT";null->"sem vencedor"})+". "+it.reason,color=purple) }
+                        if(current.state.result!=null && current.matchSeries!=null) {
+                            Text(MatchSeriesRules.resultLabel(current),color=purple)
+                            if(MatchSeriesRules.canContinue(current))Button(enabled=!busy,onClick={seriesContinuation=current;page="preparar"}){Text("Preparar próxima partida da MD3")}
+                            current.matchSeries?.nextSessionId?.let{id->Button(enabled=!busy,onClick={work{session=withContext(Dispatchers.IO){model.reload(id)}}}){Text("Abrir próxima partida da MD3")}}
+                        }
                     }
                     Column(Modifier.weight(1f).fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(6.dp)) {
                         TableBoard(current.state,PlayerId.BOT,model,compact,{selected=it},Modifier.weight(1f))

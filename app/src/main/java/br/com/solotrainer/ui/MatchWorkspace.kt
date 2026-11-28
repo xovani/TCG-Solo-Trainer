@@ -45,14 +45,17 @@ internal fun MatchWorkspace(model: TrainerViewModel, session: TrainingSession, g
     }
     CompositionLocalProvider(LocalMatchWorkspace provides workspace, LocalMatchScroll provides MatchScroll(scroll)) {
         MatchWorkspaceFrame(header = { compact ->
-            MatchWorkspaceHeader(compact,"Turno ${state.turn.number} · ${if (state.actingPlayer == PlayerId.HUMAN) "Sua vez" else "BOT"} · ${session.difficulty.label}",back, clock={MatchClockDisplay(session){model.clockPreview(session)}})
+            MatchWorkspaceHeader(compact,"Turno ${state.turn.number} · ${if (state.actingPlayer == PlayerId.HUMAN) "Sua vez" else "BOT"} · ${session.difficulty.label}",back, clock={MatchClockDisplay(session,model::checkMatchTime){model.clockPreview(session)}})
             }, table = {
                 Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp)) {
                     MatchScreen(model, session, guidance, busy)
                     Spacer(Modifier.height(8.dp))
                 }
             }
-            , controls = { compact ->
+            , controls = controls@ { compact ->
+                    if(state.result!=null && session.matchSeries!=null && session.botAcknowledgement==null) {
+                        SeriesEndControls(session,busy,model);return@controls
+                    }
                     session.botAcknowledgement?.let { message ->
                         if (!compact) {
                             Text("🤖 BOT — ${if (message.startsWith("Resumo")) "Resumo de jogadas" else "Ação realizada"}",

@@ -16,6 +16,8 @@ class DesktopMatch(private val store:DesktopStore,
     private val matchClockRuntime=MatchClockRuntime()
     private var clockVisible=false
     internal fun clockPreview(s:TrainingSession)=matchClockRuntime.preview(s)
+    internal fun clockDeadline(s:TrainingSession)=MatchSeriesRules.deadlineReached(s,matchClockRuntime.preview(s))
+    internal fun checkMatchTime(s:TrainingSession)=if(clockDeadline(s))update(s,s) else s
     internal fun clockVisible(s:TrainingSession,enabled:Boolean):TrainingSession {
         val timed=update(s,s)
         clockVisible=enabled;matchClockRuntime.active(timed,enabled)
@@ -40,16 +42,16 @@ class DesktopMatch(private val store:DesktopStore,
     fun ready(deck:Deck)=runCatching {val d=resolve(deck);SessionEffectKnowledge.capture(listOf(d),identities).lookup.supports(d)}.getOrDefault(false)
     fun opening(bot:Deck,seed:Long):VirtualSessionSetup.Opening {val d=resolve(bot);return VirtualSessionSetup.opening(d,seed,SessionEffectKnowledge.capture(listOf(d),identities))}
     fun create(human:Deck,bot:Deck,difficulty:Difficulty,first:PlayerId,active:CardId,bench:List<CardId>,
-        opening:VirtualSessionSetup.Opening,mode:TrainingMode,checked:Set<Int>,humanMulligans:Int=0,humanExtra:Int=0,hidden:Boolean=false):TrainingSession {
+        opening:VirtualSessionSetup.Opening,mode:TrainingMode,checked:Set<Int>,humanMulligans:Int=0,humanExtra:Int=0,hidden:Boolean=false,format:MatchFormat=MatchFormat.MD1,seriesSource:TrainingSession?=null):TrainingSession {
         require(mode!=TrainingMode.SOLO_GUIDED)
         val knowledge=SessionEffectKnowledge.capture(listOf(resolve(human),resolve(bot)),identities,opening.knowledge)
         val s=VirtualSessionSetup.create(UUID.randomUUID().toString(),resolve(human),resolve(bot),difficulty,first,active,bench,opening,checked,clock(),humanMulligans,humanExtra,knowledge)
             .copy(botDeckHidden=hidden,botVirtual=mode==TrainingMode.VIRTUAL,botAutopilot=true,botStrategy=BotStrategyConfig.forDeck(bot))
-        return persist(s.copy(state=engine.advanceVirtual(s.state)))
+        return persist(MatchSeriesRules.configure(s.copy(state=engine.advanceVirtual(s.state)),format),seriesSource)
     }
     fun createGuided(human:Deck,bot:Deck,difficulty:Difficulty,first:PlayerId,humanActive:CardId,botActive:CardId,
-        hand:List<CardId>,humanBench:List<CardId>,botBench:List<CardId>,checked:Set<Int>):TrainingSession = persist(
-        SoloGuidedTraining.create(UUID.randomUUID().toString(),human,bot,identities,difficulty,first,humanActive,botActive,hand,checked,clock(),0,0,0,0,humanBench,botBench))
+        hand:List<CardId>,humanBench:List<CardId>,botBench:List<CardId>,checked:Set<Int>,format:MatchFormat=MatchFormat.MD1,seriesSource:TrainingSession?=null):TrainingSession = persist(MatchSeriesRules.configure(
+        SoloGuidedTraining.create(UUID.randomUUID().toString(),human,bot,identities,difficulty,first,humanActive,botActive,hand,checked,clock(),0,0,0,0,humanBench,botBench),format),seriesSource)
     fun actions(s:TrainingSession):List<LegalAction> {
         val state=s.state
         if(state.result!=null || state.physicalBot!=null || s.botAcknowledgement!=null)return emptyList()
@@ -96,6 +98,7 @@ class DesktopMatch(private val store:DesktopStore,
         return s to action
     }
     fun executeHuman(s:TrainingSession,actionId:String):TrainingSession {
+        if(clockDeadline(s))return update(s,s)
         require((s.state.actingPlayer==PlayerId.HUMAN || s.state.effects.firstOrNull()?.kind=="training-reveal-hand") && s.botAcknowledgement==null)
         val legal=(actions(s)+humanReports(s)).singleOrNull { it.id==actionId } ?: error("A ação mudou; selecione novamente.")
         val (input,action)=coin(s.state,legal.action)
@@ -157,6 +160,7 @@ class DesktopMatch(private val store:DesktopStore,
         return update(s,s.copy(pendingBotChoice=PendingBotChoice(explanation.actionId,explanation),updatedAt=clock()))
     }
     fun confirm(s:TrainingSession,acknowledge:Boolean=s.botVirtual,narrate:Boolean=false):TrainingSession {
+        if(clockDeadline(s))return update(s,s)
         require(s.botAcknowledgement==null && s.state.actingPlayer==PlayerId.BOT)
         val pending=requireNotNull(s.pendingBotChoice)
         val selected=actions(s).singleOrNull { it.id==pending.actionId } ?: error("Decisão desatualizada.")
@@ -186,6 +190,7 @@ class DesktopMatch(private val store:DesktopStore,
         return text(listOf(title,public).filter{it.isNotBlank()}.distinct().joinToString("\n"))
     }
     suspend fun runBotSegment(initial:TrainingSession,maxActions:Int=128):TrainingSession {
+        if(clockDeadline(initial))return update(initial,initial)
         require(maxActions in 1..256 && shouldRun(initial)){"Condução automática indisponível neste estado."}
         var current=initial
         var count=0
@@ -227,7 +232,10 @@ class DesktopMatch(private val store:DesktopStore,
         }
     }
     fun acknowledge(s:TrainingSession):TrainingSession { require(s.botAcknowledgement!=null);return update(s,s.copy(botAcknowledgement=null,updatedAt=clock())) }
-    fun undo(s:TrainingSession)=update(s,SessionSetup.undo(s,clock()),s.undo.lastOrNull()?.let(::benchLayout))
+    fun undo(s:TrainingSession):TrainingSession {
+        require(s.matchSeries?.nextSessionId==null){"A próxima partida da série já começou; o resultado anterior foi preservado."}
+        return update(s,SessionSetup.undo(s,clock()),s.undo.lastOrNull()?.let(::benchLayout))
+    }
     fun finish(s:TrainingSession,winner:PlayerId?=null)=update(s,SessionLifecycle.finish(s,winner,"Encerramento solicitado no Desktop.",clock()))
     fun randomEvent(s:TrainingSession,coin:Boolean):TrainingSession {
         require(s.state.result==null)
@@ -258,7 +266,7 @@ class DesktopMatch(private val store:DesktopStore,
     }
     fun commit(s:TrainingSession,state:GameState):TrainingSession=update(s,SessionSetup.commit(s,state,clock()))
     private fun update(previous:TrainingSession,next:TrainingSession,restoredLayout:DesktopBenchLayout?=null):TrainingSession {
-        val timed=matchClockRuntime.checkpoint(previous,next)
+        val timed=MatchSeriesRules.reconcile(matchClockRuntime.checkpoint(previous,next),clock(),previous.state.turn.number)
         val before=benchLayout(previous.state)
         val after=restoredLayout ?: nextBenchLayout(previous.state,next.state,before)
         store.transaction {
@@ -269,8 +277,14 @@ class DesktopMatch(private val store:DesktopStore,
         matchClockRuntime.active(timed,clockVisible)
         return timed
     }
-    fun persist(s:TrainingSession):TrainingSession {
-        store.transaction{store.save(s);benchPositions.write(s.state,benchLayout(s.state))}
-        return s
+    fun persist(s:TrainingSession,seriesSource:TrainingSession?=null):TrainingSession {
+        if(seriesSource==null){store.transaction{store.save(s);benchPositions.write(s.state,benchLayout(s.state))};return s}
+        return store.transaction {
+            val source=store.sessions().firstOrNull{it.state.id==seriesSource.state.id} ?: error("Série não encontrada.")
+            val next=MatchSeriesRules.next(source,s)
+            require(store.sessions().none{it.state.id==next.state.id})
+            store.saveNext(source,source.copy(matchSeries=source.matchSeries!!.copy(nextSessionId=next.state.id)))
+            store.save(next);benchPositions.write(next.state,DesktopBenchLayout.initial(next.state));next
+        }
     }
 }

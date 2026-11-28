@@ -106,7 +106,8 @@ fun SoloTrainerApp(model: TrainerViewModel) {
                     if (screen != Screen.HOME && (screen != Screen.MATCH || active?.isRetiredGenerative == true)) TextButton(onClick = { model.navigate(Screen.HOME) }) { Text("Voltar ao início") }
                     if (screen == Screen.MATCH && active != null && active?.isRetiredGenerative != true) {
                         MatchClockBinding(model,active!!.state.id)
-                        MatchTitle(active!!,{model.navigate(Screen.HOME)},clock={MatchClockDisplay(active!!){model.clockPreview(active!!)}})
+                        MatchTitle(active!!,{model.navigate(Screen.HOME)},clock={MatchClockDisplay(active!!,model::checkMatchTime){model.clockPreview(active!!)}})
+                        if(active!!.state.result!=null && active!!.matchSeries!=null)SeriesEndControls(active!!,busy,model)
                     } else Text(screen.title, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("screen-title").semantics { heading() })
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                     error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -116,7 +117,7 @@ fun SoloTrainerApp(model: TrainerViewModel) {
                             InfoCard("Sua próxima batalha começa aqui", "Escolha BOT Autônomo para representar os movimentos na mesa, BOT Virtual para acompanhar o campo na tela com pausas Ciente, ou Solo Guiado para dois decks físicos com prioridades, dado e moeda.")
                             val progress = PhysicalProgress.summarize(sessions, preferences.difficulty)
                             if (progress.completed > 0) Text("Treinos neste nível: ${progress.wins} vitória(s), ${progress.losses} derrota(s), ${progress.draws} empate(s). ${progress.advice}")
-                            ActionButton("Nova partida", !busy) { model.navigate(Screen.SETUP) }
+                            ActionButton("Nova partida", !busy) { model.newMatchPreparation() }
                             val latest = sessions.firstOrNull { it.state.result == null }
                             ActionButton("Continuar partida", latest != null && !busy) { latest?.let { model.openSession(it.state.id) } }
                             listOf(Screen.DECKS, Screen.HISTORY, Screen.SETTINGS, Screen.RULES).forEach { destination ->

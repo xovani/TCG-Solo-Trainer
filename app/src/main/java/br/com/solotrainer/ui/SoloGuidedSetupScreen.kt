@@ -13,7 +13,7 @@ internal fun SoloGuidedSetupScreen(model: TrainerViewModel, decks: List<Deck>, p
     val human = decks.firstOrNull { it.id == form.humanDeckId }
     val bot = decks.firstOrNull { it.id == form.botDeckId }
     InfoCard("Solo Guiado • dois decks físicos", "Use os decks cadastrados completos, sem separar tipos de carta. Você embaralha, compra e mantém mãos e Prêmios na mesa. O app orienta as decisões com prioridades, D6 e cara/coroa; custos e efeitos são conferidos nas cartas.")
-    Text(when (preferences.difficulty) {
+    Text(when (form.seriesSource?.difficulty ?: preferences.difficulty) {
         Difficulty.APPRENTICE -> "Aprendiz: desenvolvimento simples e sorteio entre opções conferidas."
         Difficulty.INTERMEDIATE -> "Intermediário: entre vantagens claras, prioriza preparação e possíveis nocautes pelo dano impresso."
         Difficulty.COMPETITIVE -> "Competitivo: entre vantagens claras, considera também Prêmios e preservação. É uma prioridade caseira, sem planejamento automático dos efeitos físicos."
@@ -21,11 +21,11 @@ internal fun SoloGuidedSetupScreen(model: TrainerViewModel, decks: List<Deck>, p
     if (preferences.mode != BotMode.OFFLINE) ActionButton("Usar BOT estratégico local") { model.setMode(BotMode.OFFLINE) }
     Toggle("Assistência pedagógica", preferences.guidance, model::setGuidance)
     Text("Deck do jogador", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    SetupDeckDropdown("deck do jogador","setup-deck-human",decks.filterNot{it.demonstration},form.humanDeckId,!busy,{SoloGuidedTraining.ready(it,identities)}) { deck ->
+    SetupDeckDropdown("deck do jogador","setup-deck-human",decks.filterNot{it.demonstration},form.humanDeckId,!busy && form.seriesSource==null,{SoloGuidedTraining.ready(it,identities)}) { deck ->
         model.updateSetup(form.copy(humanDeckId=deck.id,humanActive=null,humanBench=emptyList(),checked=emptySet()))
     }
     Text("Deck do BOT", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    SetupDeckDropdown("deck do BOT","setup-deck-bot",decks.filterNot{it.demonstration},form.botDeckId,!busy,{SoloGuidedTraining.ready(it,identities)}) { deck ->
+    SetupDeckDropdown("deck do BOT","setup-deck-bot",decks.filterNot{it.demonstration},form.botDeckId,!busy && form.seriesSource==null,{SoloGuidedTraining.ready(it,identities)}) { deck ->
         model.updateSetup(form.copy(botDeckId=deck.id,botActive=null,botBench=emptyList(),botHand=emptyList(),checked=emptySet()))
     }
     Text("Cartas precisam estar identificadas no catálogo offline. Efeitos sem automação podem ser resolvidos fisicamente neste modo; nenhum efeito é inventado ou certificado pelo app.")

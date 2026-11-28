@@ -73,6 +73,12 @@ interface TrainerDao {
         }
         return SessionRecord(header.id,bytes.toString(Charsets.UTF_8),header.updatedAt)
     }
+    @Transaction
+    suspend fun putSeriesNext(expectedPayload:String,previous:SessionRecord,next:SessionRecord) {
+        require(session(previous.id)?.payload==expectedPayload){"A série mudou. Reabra antes de continuar."}
+        require(session(next.id)==null){"A próxima partida já existe."}
+        putSession(previous);putSession(next)
+    }
     @Query("DELETE FROM sessions WHERE id = :id") suspend fun deleteSession(id: String)
 }
 
@@ -146,6 +152,18 @@ class LocalTrainerRepository(private val dao: TrainerDao) {
         val payload=withContext(Dispatchers.Default){AndroidBenchPersistence.encode(session,layouts)}
         dao.putSession(SessionRecord(session.state.id,payload,session.updatedAt))
         layoutState.update{all->all+(session.state.id to (all[session.state.id].orEmpty()+layouts).entries.toList().takeLast(93).associate{it.toPair()})}
+    }
+    suspend fun saveSeriesNext(sourceId:String,fresh:TrainingSession):TrainingSession = saveMutex.withLock {
+        val raw=requireNotNull(dao.session(sourceId)){"Série não encontrada."}
+        val source=json.decodeFromString<TrainingSession>(raw.payload)
+        val next=br.com.solotrainer.domain.MatchSeriesRules.next(source,fresh)
+        val linked=source.copy(matchSeries=source.matchSeries!!.copy(nextSessionId=next.state.id))
+        val priorLayouts=AndroidBenchPersistence.layouts(source,null,AndroidBenchPersistence.read(raw.payload))
+        val newLayouts=AndroidBenchPersistence.layouts(next,null,emptyMap())
+        val oldRecord=SessionRecord(linked.state.id,AndroidBenchPersistence.encode(linked,priorLayouts),linked.updatedAt)
+        val newRecord=SessionRecord(next.state.id,AndroidBenchPersistence.encode(next,newLayouts),next.updatedAt)
+        dao.putSeriesNext(raw.payload,oldRecord,newRecord)
+        decode(oldRecord);decode(newRecord)
     }
     suspend fun find(id: String): TrainingSession? = dao.session(id)?.let { withContext(Dispatchers.Default) { decode(it) } }
 }
