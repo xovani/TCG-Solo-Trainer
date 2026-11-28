@@ -1,6 +1,7 @@
 package br.com.solotrainer.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -36,13 +37,15 @@ internal fun DirectMatchActions(
         }
     }
     var group by remember(state.id, targetPokemonId) { mutableStateOf("Todas") }
+    var trainerGroup by remember(state.id,targetPokemonId){mutableStateOf("Todas")}
     var details by remember(state, targetPokemonId) { mutableStateOf<String?>(null) }
     val groups = (candidates.map { directCategory(it.action, state) } +
         if (showResolutionTools) listOf("Resolver") else emptyList()).distinct()
     val active = group.takeIf { it == "Todas" || it in groups }
         ?: groups.singleOrNull() ?: "Todas"
     val visible = candidates.filter {
-        active == "Todas" || directCategory(it.action, state) == active
+        (active == "Todas" || directCategory(it.action, state) == active) &&
+            (active!="Treinador" || trainerGroup=="Todas" || directTrainerGroup(state,it.action)==trainerGroup)
     }
     val showExtra = showResolutionTools && (active == "Resolver" || active == "Todas" ||
         active == "Habilidade" && state.effects.firstOrNull()?.kind in setOf(
@@ -66,12 +69,19 @@ internal fun DirectMatchActions(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (wide) 14.dp else 6.dp)) {
                 Column(Modifier.width(if (wide) 176.dp else if (narrow) 94.dp else 108.dp).fillMaxHeight().verticalScroll(rememberScrollState()).testTag("fixed-action-categories"), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     (listOf("Todas") + groups).forEach { label ->
-                        FilterChip(active == label, { group = label; details = null },
+                        FilterChip(active == label, { group = label; trainerGroup="Todas"; details = null },
                             label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                             modifier = Modifier.fillMaxWidth().testTag("direct-group-" + label), enabled = !busy)
                     }
                 }
                 Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if(active=="Treinador")Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                        (listOf("Todas","Item","Apoiador","Estádios","Ferramentas")+
+                            if(candidates.any{directTrainerGroup(state,it.action)=="Outros"})listOf("Outros") else emptyList()).forEach{label->
+                            FilterChip(selected=trainerGroup==label,onClick={trainerGroup=label;details=null},enabled=!busy,
+                                label={Text(label,style=MaterialTheme.typography.labelSmall)},modifier=Modifier.testTag("direct-trainer-$label"))
+                        }
+                    }
                     Text(visible.size.toString() + " ações", style = MaterialTheme.typography.labelMedium)
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).testTag("action-right-scroll"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (showExtra) {
@@ -103,6 +113,16 @@ internal fun DirectMatchActions(
                 TextButton(onClick = { details = null }, modifier = Modifier.testTag("action-details-close")) { Text("Fechar") }
             })
     }
+}
+
+internal fun directTrainerGroup(state:GameState,action:GameAction):String? = when(action) {
+    GameAction.UseStadium->"Estádios"
+    is GameAction.PlayTrainer->state.cardLookup.find(action.cardId)?.let{card->
+        when(card.trainerKind ?: if(card.supporter)"Supporter" else "Item") {
+            "Item"->"Item";"Supporter"->"Apoiador";"Stadium"->"Estádios";"Tool"->"Ferramentas";else->"Outros"
+        }
+    } ?: "Outros"
+    else->null
 }
 
 internal fun directCategory(action: GameAction, state: GameState? = null): String = when (action) {

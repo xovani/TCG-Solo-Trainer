@@ -20,10 +20,13 @@ object RulesCoverage {
         "startling-drop", "metal-bridge", "supreme-overlord", "protective-bell",
         "power-saver", "charging-up", "biting-spree", "sneaky-bite", "repelling-veil",
         "psychic-draw-2", "psychic-draw-3", "run-away-draw", "fairy-zone", "ace-nullifier", "trade", "adrena-brain", "subjugating-chains", "last-ditch-catch", "cynthia-search", "evolution-guidance", "lustrous-assist", "recon", "spiny-skull")
+    private val leagueEffects=LeagueDeckEffects.trainerCapabilities
+    private val leagueAbilities=LeagueDeckEffects.abilityCapabilities
+    private val leagueAttacks=LeagueDeckEffects.attackCapabilities
     fun implemented(card: CardDefinition): Boolean = card.validated &&
-        (card.effect == null || card.effect in trainerEffects) &&
-        (card.ability == null || card.ability in abilities) &&
-        card.attacks.all { (it.effect == null || it.effect in attackEffects) && (it.program == null || it.program.attackValid()) } &&
+        (card.effect == null || card.effect in trainerEffects+leagueEffects) &&
+        (card.ability == null || card.ability in abilities+leagueAbilities) &&
+        card.attacks.all { (it.effect == null || it.effect in attackEffects+leagueAttacks) && (it.program == null || it.program.attackValid()) } &&
         (card.ability != "auto-ability" || card.abilityProgram?.abilityValid() == true) &&
         (card.effect != "auto-program" || card.automaticRule?.let { it.compiler == AutomaticRules.VERSION && it.program?.trainerValid() == true } == true)
     data class Report(val total: Int, val implemented: Int, val pending: List<CardId>, val ready: Boolean)

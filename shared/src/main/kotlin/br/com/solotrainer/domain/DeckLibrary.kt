@@ -12,6 +12,7 @@ data class DeckLibraryContents(val manifest: DeckLibraryManifest, val references
 
 /** Validated distribution data. Reading it never installs global rules or consults the network. */
 object DeckLibrary {
+    fun isRetired(deck:Deck)=deck.id=="preset-lucario-hariyama-v1"
     const val MANIFEST = "presets/deck-library.json"
     private val json = Json { ignoreUnknownKeys = true }
     fun load(read: (String) -> String): DeckLibraryContents {

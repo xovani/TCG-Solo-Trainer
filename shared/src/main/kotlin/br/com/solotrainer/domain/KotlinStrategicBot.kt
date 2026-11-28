@@ -113,7 +113,7 @@ class KotlinStrategicBot private constructor(
             botDeckEntries = entries, ruleset = v.ruleset, humanHandCountKnown = true,
             itemLocks = v.itemLocks, attackShields = v.attackShields, benchToActiveTurn = v.benchToActiveTurn, prizeGains = v.prizeGains,
             stadium = v.stadium, powerBonus = v.powerBonus, usedAbilities = v.usedAbilities, lastKnockoutTurn = v.lastKnockoutTurn, ironDefense = v.ironDefense,
-            lastRocketKnockoutTurn = v.lastRocketKnockoutTurn, effectKnowledge = v.effectKnowledge)
+            lastRocketKnockoutTurn = v.lastRocketKnockoutTurn, effectKnowledge = v.effectKnowledge,attackReductions=v.attackReductions,repeatAttackPokemon=v.repeatAttackPokemon)
     }
 
     private fun simulate(engine: SelectedRulesEngine, state: GameState, action: GameAction): GameState? =

@@ -2,6 +2,13 @@ package br.com.solotrainer.domain
 
 object EffectDescriptions {
     fun trainer(code: String): String = when (code) {
+        "league-colress" -> "Procure uma carta de Estádio e uma de Energia no baralho, revele, coloque na mão e embaralhe."
+        "league-cyclone" -> "Devolva um de seus Pokémon e todas as cartas ligadas a ele à mão."
+        "league-n-castle" -> "Os Pokémon do N dos dois jogadores não têm custo de recuo."
+        "league-vitality" -> "Permite evoluir Pokémon de Planta para Pokémon de Planta no turno em que entraram em jogo, exceto no primeiro turno."
+        "league-grand-tree" -> "Uma vez por turno, procure um Estágio 1 para evoluir um Básico e, se desejar, um Estágio 2 para evoluí-lo novamente; embaralhe. Não pode usar em Básico colocado neste turno nem no primeiro turno."
+        "league-bubbly" -> "Fornece uma Energia Água. Em Pokémon de Água, remove e previne Condições Especiais enquanto estiver ligada."
+        "league-ignition" -> "Fornece uma Energia Incolor; em Pokémon de Evolução, fornece três. Descarte no final do turno de quem a possui."
         "thick-scale" -> "O Pokémon {N} ao qual esta carta está ligada recebe 50 pontos de dano a menos de ataques dos Pokémon {G}, {R}, {W} ou {L} do seu oponente (depois de aplicar Fraqueza e Resistência)."
         "emma" -> "Seu oponente revela a mão dele e você compra uma carta para cada Pokémon que você encontrar lá."
         "prism-tower" -> "Uma vez durante o turno de cada jogador, aquele jogador poderá descartar 2 cartas da própria mão para comprar uma carta."
@@ -84,6 +91,18 @@ object EffectDescriptions {
         else -> "Conclua os movimentos físicos indicados."
     }
     fun attack(code: String?): String = when (code) {
+        "league-growl" -> "Durante o próximo turno adversário, os ataques do Pokémon Defensor causam 20 de dano a menos, antes de Fraqueza e Resistência."
+        "league-sleep" -> "O Pokémon Ativo adversário fica Adormecido."
+        "league-draw-one" -> "Compre uma carta."
+        "league-search-three" -> "Procure até três Pokémon no baralho, revele, coloque na mão e embaralhe."
+        "league-celebi-search" -> "Procure até três Pokémon de Planta e cartas de Estádio, em qualquer combinação, coloque na mão e embaralhe."
+        "league-duskull" -> "Coloque até três Duskull do descarte no Banco, respeitando os espaços disponíveis."
+        "league-jetting" -> "Depois do dano ao Ativo, cause 50 de dano a um Pokémon do Banco adversário, sem Fraqueza e Resistência."
+        "league-nebula" -> "O dano ignora Fraqueza, Resistência e efeitos no Pokémon Ativo adversário."
+        "league-mirage" -> "Descarte duas Energias deste Pokémon. Cause 120 de dano a dois Pokémon adversários diferentes, sem Fraqueza ou Resistência no Banco."
+        "league-hand50" -> "50 de dano para cada carta na mão do adversário."
+        "league-syrup" -> "30 de dano mais 30 para cada Energia de Planta ligada aos seus Pokémon."
+        "league-wave" -> "20 de dano para cada Pokémon do seu Banco."
         "ignore-resistance" -> "O dano deste ataque não é afetado por Resistência."
         "settle-score" -> "Este ataque causa 60 pontos de dano a mais para cada carta de Prêmio que seu oponente pegou durante o último turno dele."
         "bench-charge" -> "Se este Pokémon foi movido do seu Banco para o Campo Ativo neste turno, este ataque causará 90 pontos de dano a mais."

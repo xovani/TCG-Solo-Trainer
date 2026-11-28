@@ -3,6 +3,7 @@ package br.com.solotrainer.domain
 /** Explicit continuations for the two user decks; no interpretation of downloaded prose. */
 class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: () -> String, private val catalog: CardLookup = LiveCardLookup) {
     constructor(engine: SelectedRulesEngine, nextId: () -> String) : this(engine, nextId, LiveCardLookup)
+    val league = LeagueDeckEffects(this,catalog,nextId)
     val november = NovemberEffects(this, catalog, nextId)
     val four = FourDeckEffects(this, catalog, nextId)
     private val training = TrainingDeckEffects(catalog)
@@ -20,6 +21,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
         "tarragon" -> c.category == CardCategory.POKEMON && c.type == EnergyType.FIGHTING || c.category == CardCategory.ENERGY && c.copyLimit == 60 && c.energyType == EnergyType.FIGHTING
         "stage-1" -> c.category == CardCategory.POKEMON && c.stage == 1
         "stage-2" -> c.category == CardCategory.POKEMON && c.stage == 2
+        "league-grass-or-stadium" -> c.type == EnergyType.GRASS && c.category == CardCategory.POKEMON || c.trainerKind == "Stadium"
         "any-energy" -> c.category == CardCategory.ENERGY
         "pokemon-ex" -> c.category == CardCategory.POKEMON && c.identityName.endsWith(" ex")
         "lana-recover" -> c.category == CardCategory.POKEMON && c.prizeValue == 1 || c.copyLimit == 60 && c.energyType != null
@@ -115,7 +117,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
             "gong", "arven", "lillie" -> deck > 0 || code == "lillie" && hand > 1
             "power" -> true
             "turo" -> RulesSupport.inPlay(b).isNotEmpty()
-            else -> four.trainerAllowed(s, c) ?: november.allowed(s, c) ?: false
+            else -> league.trainerAllowed(s,p,code) ?: four.trainerAllowed(s, c) ?: november.allowed(s, c) ?: false
         }
         if (!allowed) return emptyList()
         val targets = if (kind(c) == "Tool") RulesSupport.inPlay(b).filter { it.tool == null }.map { it.instanceId } else listOf(null)
@@ -139,7 +141,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
             "customers" -> pokemon == s.board(p).active && (s.board(p).knownDeckCount ?: 0) > 0
             "xatu" -> s.board(p).bench.isNotEmpty() && hasHand(s, p, "energy-type:PSYCHIC")
             "charging-up" -> hasDiscard(s, p, "energy")
-            else -> four.abilityAllowed(s,p,pokemon) ?: november.abilityAllowed(s, p, pokemon) ?: false
+            else -> league.abilityAllowed(s,p,pokemon) ?: four.abilityAllowed(s,p,pokemon) ?: november.abilityAllowed(s, p, pokemon) ?: false
         }
         if (!valid) null else LegalAction("ability:${pokemon.instanceId}", GameAction.UseAbility(pokemon.instanceId),
             "Use ${abilityName(ability)} de ${catalog.label(pokemon.cardId)}. Confirme os custos e escolhas físicas.")
@@ -152,7 +154,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
         if (s.turn.number == 1 || SpecialCondition.ASLEEP in active.conditions || SpecialCondition.PARALYZED in active.conditions || s.otherBoard(p).active == null) return emptyList()
         if (card(active.cardId).ability == "power-saver" && RulesSupport.inPlay(s.board(p)).count { RulesSupport.rocket(it.cardId, catalog) } < 4) return emptyList()
         return attacks(s, active).flatMap { attack ->
-            if (RulesSupport.attackBlocked(s, active, attack) || !RulesSupport.pays(active.energies, cost(s, active, attack), catalog)) return@flatMap emptyList()
+            if (RulesSupport.attackBlocked(s, active, attack) || !RulesSupport.pays(s,p,active,cost(s,active,attack))) return@flatMap emptyList()
             val targets = if (attack.effect=="snipe-ex-210")s.otherBoard(p).bench.filter { card(it.cardId).identityName.endsWith(" ex") }.map { it.instanceId }
                 else if (attack.effect in setOf("snipe", "energy-snipe")) RulesSupport.inPlay(s.otherBoard(p)).map { it.instanceId } else listOf(null)
             val swaps = if (attack.switchSelf && s.board(p).bench.isNotEmpty()) listOf<String?>(null) + s.board(p).bench.map { it.instanceId } else listOf(null)
@@ -273,7 +275,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
             "turo" -> listOf(step("return"))
             "candy" -> listOf(step("candy"))
             "power" -> { s = s.copy(powerBonus = s.powerBonus + 30); emptyList() }
-            else -> four.trainerSteps(s,c.effect!!) ?: november.trainerSteps(s,c.effect!!)
+            else -> league.trainerSteps(s,c.effect!!) ?: four.trainerSteps(s,c.effect!!) ?: november.trainerSteps(s,c.effect!!)
                 ?: error("Efeito não implementado: ${c.effect}")
         }
         return enqueue(s, steps)
@@ -294,7 +296,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
             "xatu" -> listOf(EffectStep("attach-hand", p, filter = "energy-type:PSYCHIC", destination = "bench"), EffectStep("draw", p, 2))
             "recon", "customers" -> listOf(EffectStep(if (p == PlayerId.BOT) "peek" else "human-top", p,
                 count = minOf(if (ability == "recon") 2 else 6, s.board(p).knownDeckCount!!), filter = if (ability == "recon") "any" else "Supporter", sourceId = ability))
-            else -> four.abilitySteps(s,pokemon) ?: november.abilitySteps(s, pokemon) ?: error("Habilidade não disponível")
+            else -> league.abilitySteps(s,pokemon) ?: four.abilitySteps(s,pokemon) ?: november.abilitySteps(s, pokemon) ?: error("Habilidade não disponível")
         }
         return enqueue(four.useAbilityMark(s,pokemon), steps)
     }
@@ -327,8 +329,9 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
         val attack = copiedAttack ?: attacks(state, active).first { it.id == a.attackId }
         var s = state
         if (SpecialCondition.CONFUSED in active.conditions && a.confusionHeads == false) {
-            return map(s, p) { if (it.instanceId == active.instanceId) it.copy(damage = it.damage + 30) else it }.copy(betweenTurns = true, checkupPending = true)
+            return map(s, p) { if (it.instanceId == active.instanceId) it.copy(damage = it.damage + 30) else it }.copy(betweenTurns = true, checkupPending = true, repeatAttackPokemon = null)
         }
+        league.attackOverride(state,attack)?.let{return normalize(it)}
         four.attackOverride(state,a,attack)?.let { return normalize(it) }
         if (attack.effect == "powerful-hand") {
             val target = s.otherBoard(p).active!!
@@ -396,13 +399,16 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
                 }
                 emptyList()
             }
-            else -> four.attackSteps(s,attack) ?: november.attackSteps(s, attack) ?: emptyList()
+            else -> league.attackSteps(s,attack) ?: four.attackSteps(s,attack) ?: november.attackSteps(s, attack) ?: emptyList()
         }
-        return enqueue(s.copy(betweenTurns = true, checkupPending = true), effects)
+        val festival=card(active.cardId).ability=="league-festival" && RulesSupport.abilityEnabled(state,active) &&
+            state.stadium?.let{card(it.cardId).identityName}=="Festival Grounds" && state.repeatAttackPokemon==null
+        return enqueue(s.copy(betweenTurns = !festival, checkupPending = !festival,repeatAttackPokemon=if(festival)active.instanceId else null), effects)
     }
 
     fun choices(s: GameState): List<LegalAction> {
         val step = s.effects.firstOrNull() ?: return emptyList()
+        if (league.handles(step)) return league.choices(s)
         if (four.handles(step)) return four.choices(s)
         if (november.handles(step)) return november.choices(s)
         if (training.handles(step)) return training.choices(s)
@@ -458,6 +464,7 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
     }
 
     fun resolve(state: GameState, a: GameAction.ResolveEffect): GameState {
+        if(state.effects.firstOrNull()?.let(league::handles)==true)return normalize(league.resolve(state,a))
         val step = state.effects.first(); val p = step.player
         if (four.handles(step)) return normalize(four.resolve(state,a))
         if (november.handles(step)) return normalize(november.resolve(state, a))
@@ -561,9 +568,11 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
     }
 
     fun normalize(state: GameState): GameState {
-        var s = state
+        var s = league.enforce(state)
         while (s.effects.isNotEmpty()) {
             val step = s.effects.first(); val p = step.player; val b = s.board(p); val rest = s.effects.drop(1)
+            val autoLeague=league.automatic(s)
+            if(autoLeague!=null){s=league.enforce(autoLeague);continue}
             val autoFour = four.automatic(s)
             if(autoFour != null) {s = autoFour;continue}
             val automatic = november.automatic(s)
@@ -616,8 +625,8 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
                     // Empty public destinations/choices have no effect; hidden searches may fail explicitly.
                     val choices = choices(s)
                     if (choices.none { (it.action as GameAction.ResolveEffect).option != "finish" }) {
-                        if ((four.handles(step) || november.handles(step) || dialga.handles(step) || rocket.handles(step) || training.handles(step)) && choices.isNotEmpty()) {
-                            s = if(four.handles(step))four.resolve(s,choices.first().action as GameAction.ResolveEffect)
+                        if ((league.handles(step) || four.handles(step) || november.handles(step) || dialga.handles(step) || rocket.handles(step) || training.handles(step)) && choices.isNotEmpty()) {
+                            s = if(league.handles(step))league.resolve(s,choices.first().action as GameAction.ResolveEffect) else if(four.handles(step))four.resolve(s,choices.first().action as GameAction.ResolveEffect)
                                 else if (november.handles(step)) november.resolve(s, choices.first().action as GameAction.ResolveEffect) else if (training.handles(step)) training.resolve(s, choices.first().action as GameAction.ResolveEffect, this) else if (rocket.handles(step)) rocket.resolve(s, choices.first().action as GameAction.ResolveEffect)
                                 else dialga.resolve(s, choices.first().action as GameAction.ResolveEffect)
                             continue
@@ -630,7 +639,8 @@ class DeckEffects(private val engine: SelectedRulesEngine, private val nextId: (
         }
         return s
     }
-    fun endTools(state: GameState): GameState {
+    fun endTools(input: GameState): GameState {
+        val state=LeagueDeckEffects.endEnergy(input)
         val p = state.turn.actor; val removed = RulesSupport.inPlay(state.board(p)).mapNotNull { it.tool }.filter { card(it).effect in setOf("tm-evolution", "tm-devolution") }
         val cleared = map(state, p) { if (it.tool?.let(::card)?.effect in setOf("tm-evolution", "tm-devolution")) it.copy(tool = null) else it }
         return cleared.withBoard(p, cleared.board(p).copy(discard = cleared.board(p).discard + removed))

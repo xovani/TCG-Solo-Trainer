@@ -37,6 +37,7 @@ object RulesSupport {
         (if (pokemon.tool?.let { definition(state,it)?.effect } == "hero-cape") 100 else 0) -
         if (definition(state, pokemon.cardId)!!.stage == 2 && state.stadium?.let { definition(state, it.cardId)?.effect } == "gravity") 30 else 0
     fun retreatCost(state: GameState, pokemon: PokemonInPlay): Int {
+        if(state.stadium?.let{definition(state,it.cardId)?.effect}=="league-n-castle" && definition(state,pokemon.cardId)?.identityName?.startsWith("N's ")==true)return 0
         val player = PlayerId.entries.firstOrNull { pokemon in inPlay(state.board(it)) }
         if (player != null && definition(state,pokemon.cardId)?.basic == true &&
             inPlay(state.board(player)).any { definition(state,it.cardId)?.ability == "skyliner" && abilityEnabled(state,it) }) return 0
@@ -84,6 +85,19 @@ object RulesSupport {
                 }
             }
     }
+    fun energyContribution(s:GameState,owner:PlayerId,pokemon:PokemonInPlay,energy:AttachedEnergy):Int = when {
+        rocketEnergy(energy.cardId,s.cardLookup)->2
+        s.cardLookup.find(energy.cardId)?.effect=="league-ignition" && (definition(s,pokemon.cardId)?.stage ?: 0)>0->3
+        s.cardLookup.find(energy.cardId)?.let{it.copyLimit==60 && it.energyType==EnergyType.GRASS}==true &&
+            inPlay(s.board(owner)).any{definition(s,it.cardId)?.ability=="league-wild-growth" && abilityEnabled(s,it)}->2
+        else->1
+    }
+    fun effectiveEnergyUnits(s:GameState,owner:PlayerId,pokemon:PokemonInPlay,energies:List<AttachedEnergy> = pokemon.energies)=energies.sumOf{energyContribution(s,owner,pokemon,it)}
+    fun pays(s:GameState,owner:PlayerId,pokemon:PokemonInPlay,cost:List<EnergyType>):Boolean = pays(
+        pokemon.energies.flatMap{e->List(if(rocketEnergy(e.cardId,s.cardLookup))1 else energyContribution(s,owner,pokemon,e)){e}},cost,s.cardLookup)
+    fun grassUnits(s:GameState,owner:PlayerId)=inPlay(s.board(owner)).sumOf{pokemon->pokemon.energies.sumOf{e->
+        if(energyType(e,s.cardLookup)==EnergyType.GRASS)energyContribution(s,owner,pokemon,e)
+        else if(s.cardLookup.find(e.cardId)?.effect=="legacy-energy")1 else 0}}
     fun pays(energies: List<AttachedEnergy>, cost: List<EnergyType>, catalog: CardLookup = LiveCardLookup): Boolean {
         if (energyUnits(energies, catalog) < cost.size) return false
         val remaining = energies.filterNot { rocketEnergy(it.cardId, catalog) ||
@@ -123,6 +137,9 @@ object RulesSupport {
         val active = state.board(actor).active!!
         val defender = state.cardLookup.find(target.cardId)!!
         var amount = when (attack.effect) {
+            "league-hand50" -> 50*(if(actor.opponent()==PlayerId.BOT)state.botPrivateHand.size else state.human.handCount)
+            "league-syrup" -> base+30*grassUnits(state,actor)
+            "league-wave" -> 20*state.board(actor).bench.size
             "powerful-hand" -> 0 // Counters are an effect, never attack damage.
             "full-moon-rondo" -> base + (state.board(actor).bench.size + state.otherBoard(actor).bench.size) * 20
             "bonus-vs-ex-90" -> base + if (defender.identityName.endsWith(" ex")) 90 else 0
@@ -150,20 +167,24 @@ object RulesSupport {
             "mirror-metal" -> base + if (defender.type == EnergyType.METAL && target == state.otherBoard(actor).active) 30 else 0
             else -> base
         }
+        val attackReduction=state.attackReductions["${active.instanceId}:${state.turn.number}"] ?: 0
+        val ignoresDefender=attack.effect in setOf("shred","league-nebula")
         val benched = target != state.otherBoard(actor).active
-        if (attack.effect != "shred" && state.attackShields[target.instanceId] == state.turn.number) return 0
-        if (benched && defender.tera || attack.effect != "shred" && target.basicProtectionTurn == state.turn.number && attacker.basic) return 0
+        if (!ignoresDefender && state.attackShields[target.instanceId] == state.turn.number) return 0
+        if (benched && defender.tera || !ignoresDefender && target.basicProtectionTurn == state.turn.number && attacker.basic) return 0
         if (!benched) {
             if (attacker.ability == "supreme-overlord" && amount > 0) amount += 30 * (6 - state.otherBoard(actor).prizesRemaining)
             if (amount > 0 && attacker.type == EnergyType.FIGHTING) amount += state.powerBonus
             if (amount > 0 && active.tool?.let { state.cardLookup.find(it)?.effect } == "maximum-belt" && defender.identityName.endsWith(" ex")) amount += 50
             if (amount > 0 && "black-belt" in state.usedAbilities && defender.identityName.endsWith(" ex")) amount += 40
             if (amount > 0 && active.tool?.let { state.cardLookup.find(it)?.effect } == "binding-mochi" && SpecialCondition.POISONED in active.conditions) amount += 40
+            amount=(amount-attackReduction).coerceAtLeast(0)
             val weakness = if (defender.type == EnergyType.DRAGON && inPlay(state.board(actor)).any { state.cardLookup.find(it.cardId)?.ability == "fairy-zone" && abilityEnabled(state, it) })
                 defender.copy(weakness = EnergyType.PSYCHIC, weaknessMultiplier = 2) else defender
-            if (attack.effect != "cosmic") amount = damage(attack.copy(damage = amount), attacker, if (attack.effect == "ignore-resistance") weakness.copy(resistance = null) else weakness)
+            if (attack.effect !in setOf("cosmic","league-nebula")) amount = damage(attack.copy(damage = amount), attacker, if (attack.effect == "ignore-resistance") weakness.copy(resistance = null) else weakness)
         }
-        if (attack.effect == "shred") return amount.coerceAtLeast(0)
+        if (benched) amount=(amount-attackReduction).coerceAtLeast(0)
+        if (ignoresDefender) return amount.coerceAtLeast(0)
         // Damage reductions also protect the Bench; counters and recoil never call this function.
         amount -= inPlay(state.otherBoard(actor)).count { state.cardLookup.find(it.cardId)?.ability == "protective-bell" } * 10
         if (defender.type == EnergyType.METAL) {
@@ -198,7 +219,8 @@ object RulesSupport {
         return quantity - known.count { same(it, id) }
     }
     fun canEvolve(state: GameState, pokemon: PokemonInPlay, card: CardDefinition): Boolean =
-        state.turn.number > 2 && pokemon.enteredOnTurn < state.turn.number && pokemon.lastEvolvedOnTurn != state.turn.number &&
+        state.turn.number > 2 && (pokemon.enteredOnTurn < state.turn.number && pokemon.lastEvolvedOnTurn != state.turn.number ||
+            state.stadium?.let{definition(state,it.cardId)?.effect}=="league-vitality" && card.type==EnergyType.GRASS && definition(state,pokemon.cardId)?.type==EnergyType.GRASS) &&
             card.evolvesFrom != null && card.evolvesFrom == state.cardLookup.find(pokemon.cardId)?.identityName
     fun conditionName(condition: SpecialCondition): String = when (condition) {
         SpecialCondition.ASLEEP -> "Adormecido"; SpecialCondition.BURNED -> "Queimado"; SpecialCondition.CONFUSED -> "Confuso"

@@ -17,12 +17,14 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
             LegalAction("promote:${p.instanceId}", GameAction.Promote(p.instanceId), "Promova ${catalog.label(p.cardId)} a Ativo.")
         }
         if (state.betweenTurns || state.turn.drawPending || state.pendingEffectDraws > 0) return emptyList()
+        if(state.repeatAttackPokemon!=null)return effects.attackActions(state,actor)+LegalAction("end",GameAction.EndTurn,"Encerrar sem o segundo ataque.")
         val actions = mutableListOf<LegalAction>()
         actions += effects.abilities(state, actor)
         actions += effects.four.handAbilityActions(state, actor)
         RulesSupport.inPlay(board).filter { catalog.find(it.cardId)?.effect == "skull-fossil" }.forEach {
             actions += LegalAction("discard-fossil:${it.instanceId}", GameAction.ResolveEffect(it.cardId,it.instanceId,"discard-fossil"),"Descarte o Fóssil e seus anexos, sem nocaute nem Prêmio.")
         }
+        if(effects.league.stadiumAllowed(state))actions+=LegalAction("stadium:league",GameAction.UseStadium,"Use a Árvore Grandiosa para evoluir pelo deck.")
         if (effects.four.stadiumAllowed(state)) actions += LegalAction("stadium:four",GameAction.UseStadium,
             "Use a Academia à Noite; escolha a carta da mão que irá para o topo do deck.")
         if (effects.november.stadiumAllowed(state)) actions += LegalAction("stadium:november",GameAction.UseStadium,"Use ${catalog.label(state.stadium!!.cardId)}; respeite custos e limite de uso.")
@@ -41,8 +43,8 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
         val active = board.active
         val card = catalog.find(active.cardId) ?: return emptyList()
         if (SpecialCondition.ASLEEP !in active.conditions && SpecialCondition.PARALYZED !in active.conditions) {
-            if (catalog.find(active.cardId)?.effect != "skull-fossil" && !state.turn.retreated && active.retreatBlockedTurn != state.turn.number && RulesSupport.energyUnits(active.energies, catalog) >= effects.retreat(state, active)) {
-                payments(active.energies, effects.retreat(state, active)).forEach { payment -> board.bench.forEach { target ->
+            if (catalog.find(active.cardId)?.effect != "skull-fossil" && !state.turn.retreated && active.retreatBlockedTurn != state.turn.number && RulesSupport.effectiveEnergyUnits(state,actor,active) >= effects.retreat(state, active)) {
+                payments(state,actor,active,effects.retreat(state,active)).forEach { payment -> board.bench.forEach { target ->
                     actions += LegalAction("retreat:${target.instanceId}:${payment.joinToString { it.instanceId }}",
                         GameAction.Retreat(target.instanceId, payment.map { it.instanceId }),
                         "Recue para ${catalog.label(target.cardId)}; descarte ${payment.joinToString { catalog.label(it.cardId) }.ifBlank { "nenhuma Energia" }}.")
@@ -57,6 +59,7 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
     /** Conditional declarations for the human UI, never inputs to the BOT policy. */
     fun reportedHumanActions(state: GameState): List<LegalAction> {
         if (scoped(state)) return bound(state).reportedHumanActions(state)
+        if(state.repeatAttackPokemon!=null)return emptyList()
         if (blocked(state) || !state.humanHandCountKnown || state.effects.isNotEmpty() || state.human.handCount == 0 || state.actingPlayer != PlayerId.HUMAN || state.betweenTurns || state.prizesDue > 0 || state.turn.drawPending || state.pendingEffectDraws > 0 || state.human.active == null) return emptyList()
         val result = mutableListOf<LegalAction>()
         result += effects.four.handAbilityActions(state, PlayerId.HUMAN)
@@ -113,7 +116,7 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
     private fun applyInternal(state: GameState, action: GameAction): ApplyResult {
         val applied = applyTransition(state, action)
         if (applied !is ApplyResult.Applied) return applied
-        val observed = effects.four.afterAction(state,effects.november.afterAction(state, applied.state, action),action)
+        val observed = effects.league.afterAction(state,effects.four.afterAction(state,effects.november.afterAction(state, applied.state, action),action),action)
         val normalized = effects.normalize(observed)
         val finalState = if (normalized.effects.isEmpty()) {
             val knocked=knockouts(normalized)
@@ -280,7 +283,8 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
                 description = "Fóssil descartado por escolha, sem nocaute ou Prêmio."
             }
             GameAction.UseStadium -> {
-                if (effects.four.stadiumAllowed(state)) {
+                if(effects.league.stadiumAllowed(state)){next=effects.normalize(effects.league.stadiumSteps(state));description="Árvore Grandiosa: resolva a evolução pelo deck."}
+                else if (effects.four.stadiumAllowed(state)) {
                     next = effects.normalize(effects.four.stadiumSteps(state))
                     description = "Academia à Noite ativada: escolha uma carta da mão para o topo do deck."
                 } else if (effects.november.stadiumAllowed(state)) {
@@ -332,13 +336,14 @@ class SelectedRulesEngine private constructor(private val clock: () -> Long, pri
             retreatBlockedTurn = null, basicProtectionTurn = null)
         return state.withBoard(actor, board.swapActiveWithBench(replacement.instanceId, old))
     }
-    private fun payments(energies: List<AttachedEnergy>, cost: Int): List<List<AttachedEnergy>> {
+    private fun payments(state:GameState,owner:PlayerId,pokemon:PokemonInPlay,cost:Int):List<List<AttachedEnergy>> {
+        val energies=pokemon.energies
         if (cost == 0) return listOf(emptyList())
         val groups = energies.groupBy { it.cardId }
         var combinations = listOf(emptyList<AttachedEnergy>())
         groups.values.forEach { group -> combinations = combinations.flatMap { chosen -> (0..minOf(group.size, cost - chosen.size)).map { chosen + group.take(it) } } }
-        return combinations.filter { payment -> RulesSupport.energyUnits(payment, catalog) >= cost &&
-            payment.all { removed -> RulesSupport.energyUnits(payment - removed, catalog) < cost } }
+        return combinations.filter { payment -> RulesSupport.effectiveEnergyUnits(state,owner,pokemon,payment) >= cost &&
+            payment.all { removed -> RulesSupport.effectiveEnergyUnits(state,owner,pokemon,payment-removed) < cost } }
     }
     fun knockouts(state: GameState, duringTurn: Boolean = true): GameState {
         var next = state

@@ -39,12 +39,6 @@
       "marker": "preset:zoroark-n-v1"
     },
     {
-      "id": "preset-lucario-hariyama-v1",
-      "name": "Lucario Hariyama",
-      "asset": "presets/lucario-hariyama.txt",
-      "marker": "preset:lucario-hariyama-v1"
-    },
-    {
       "id": "preset-dragapult-dudunsparce-v1",
       "name": "Dragapult Dudunsparce",
       "asset": "presets/dragapult-dudunsparce.txt",
@@ -103,6 +97,24 @@
       "name": "Mewtwo da Equipe Rocket — Gustavo",
       "asset": "presets/mewtwo-rocket-gustavo.txt",
       "marker": "preset:mewtwo-rocket-gustavo-v1"
+    },
+    {
+      "id": "preset-hydrapple-v1",
+      "name": "Hydrapple",
+      "asset": "presets/hydrapple.txt",
+      "marker": "preset:hydrapple-v1"
+    },
+    {
+      "id": "preset-zoroark-n-laic2026-v1",
+      "name": "Zoroark ex do N — LAIC2026",
+      "asset": "presets/zoroark-n-laic2026.txt",
+      "marker": "preset:zoroark-n-laic2026-v1"
+    },
+    {
+      "id": "preset-greninja-ex-v1",
+      "name": "Greninja ex",
+      "asset": "presets/greninja-ex.txt",
+      "marker": "preset:greninja-ex-v1"
     }
   ]
 }

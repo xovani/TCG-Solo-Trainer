@@ -94,16 +94,16 @@ private fun TablePokemon(position: String, pokemon: PokemonInPlay?, state: GameS
                     Text("Ações", fontSize = if (active) 12.sp else 10.sp)
                 }
                 if(active && pokemon.tool != null) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.weight(1f)) { CardArtwork(pokemon.cardId,true) }
+                    Box(Modifier.weight(1f)) { CardArtwork(pokemon.cardId,true,pokemon=pokemon,state=state) }
                     AttachedToolArtwork(pokemon,position,Modifier.width(80.dp))
                 } else {
-                    CardArtwork(pokemon.cardId,active)
+                    CardArtwork(pokemon.cardId,active,pokemon=pokemon,state=state)
                     if(pokemon.tool != null) AttachedToolArtwork(pokemon,"Banco $position",Modifier.fillMaxWidth())
                 }
                 val hp = RulesSupport.definition(state, pokemon.cardId)?.hp
                 Text("Dano ${pokemon.damage}/${if (state.realRules) RulesSupport.effectiveHp(state, pokemon) else hp ?: "?"}", fontSize = 12.sp)
                 Text("Energias ${pokemon.energies.size} · Recuo ${if (state.realRules) RulesSupport.retreatCost(state, pokemon) else RulesSupport.definition(state, pokemon.cardId)?.retreatCost ?: "?"}", fontSize = 11.sp, lineHeight = 14.sp)
-                if (pokemon.conditions.isNotEmpty()) Text(pokemon.conditions.joinToString { RulesSupport.conditionName(it) }, fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+                PokemonTableStatus(state,pokemon)
             }
         }
     }

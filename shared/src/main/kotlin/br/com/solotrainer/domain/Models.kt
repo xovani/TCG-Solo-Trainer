@@ -175,6 +175,8 @@ data class GameState(
     val legacyPrizeUsed: Set<PlayerId> = emptySet(),
     /** Public presentation only, restored with the same state snapshot on undo. */
     val publicTrainerPlays: List<PublicItemPlay> = emptyList(),
+    val attackReductions: Map<String,Int> = emptyMap(),
+    val repeatAttackPokemon: String? = null,
 )
 
 @Serializable
@@ -244,6 +246,8 @@ data class BotView(
     val attackShields: Map<String, Int> = emptyMap(),
     val benchToActiveTurn: Map<String, Int> = emptyMap(),
     val prizeGains: Map<String, Int> = emptyMap(),
+    val attackReductions: Map<String,Int> = emptyMap(),
+    val repeatAttackPokemon: String? = null,
 )
 object BotViewProjector {
     fun project(state: GameState): BotView = BotView(
@@ -253,7 +257,7 @@ object BotViewProjector {
         state.effectKnowledge?.forBot(RulesSupport.knownCards(state.human) + RulesSupport.knownCards(state.bot) +
             state.botPrivateHand + listOfNotNull(state.stadium?.cardId, state.stadium?.otherHalf) +
             state.effects.firstOrNull()?.takeIf { it.kind in setOf("training-eri", "training-thieving", "nov-swatter", "nov-emma") }?.chosen.orEmpty()),
-        state.itemLocks.toMap(), state.attackShields.toMap(), state.benchToActiveTurn.toMap(), state.prizeGains.toMap(),
+        state.itemLocks.toMap(), state.attackShields.toMap(), state.benchToActiveTurn.toMap(), state.prizeGains.toMap(), state.attackReductions.toMap(),state.repeatAttackPokemon,
     )
 }
 interface BotDecisionPolicy {

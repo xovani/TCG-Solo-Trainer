@@ -31,7 +31,7 @@ object CardCatalog {
             CardCategory.ENERGY, 60, validated = true, energyType = type,
             source = "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/prize_pack_series_5_web_cardlist_en.pdf")
     }
-    val realCards = (realPokemon + trainers + energies + ExpandedCatalog.cards + DialgaCatalog.cards + RocketCatalog.cards + TrainingDeckCatalog.cards + NovemberCatalog.cards + TwoNewDeckCatalog.cards + RemainingDeckCatalog.cards + RocketGustavoCatalog.cards).distinctBy { key(it.id) }
+    val realCards = (realPokemon + trainers + energies + ExpandedCatalog.cards + DialgaCatalog.cards + RocketCatalog.cards + TrainingDeckCatalog.cards + NovemberCatalog.cards + TwoNewDeckCatalog.cards + RemainingDeckCatalog.cards + RocketGustavoCatalog.cards + LeagueDeckCatalog.cards).distinctBy { key(it.id) }
     val referenceList: String get() = (realPokemon + trainers).joinToString("\n") { "4 ${it.originalName} ${it.id.setCode} ${it.id.number}" } +
         "\n" + energies.joinToString("\n") { "16 ${it.originalName} ${it.id.setCode} ${it.id.number}" }
     private data class AutomaticCatalog(val cards: List<CardDefinition>, val names: Map<String, Set<String>>)
@@ -57,7 +57,7 @@ object CardCatalog {
         }
         val symbol = mapOf(EnergyType.GRASS to "G", EnergyType.FIRE to "R", EnergyType.WATER to "W", EnergyType.LIGHTNING to "L", EnergyType.PSYCHIC to "P", EnergyType.FIGHTING to "F", EnergyType.DARKNESS to "D", EnergyType.METAL to "M", EnergyType.FAIRY to "Y")[card.energyType]
         val energyAliases = if (card.automaticRule != null && symbol != null) setOf("Basic {$symbol} Energy", "Basic ${card.identityName}") else emptySet()
-        return (aliases + energyAliases + card.identityName + ExpandedCatalog.aliases[catalogKey(card.id)].orEmpty() + DialgaCatalog.aliases[catalogKey(card.id)].orEmpty() + RocketCatalog.aliases[catalogKey(card.id)].orEmpty() + (TrainingDeckCatalog.aliases + NovemberCatalog.aliases + TwoNewDeckCatalog.aliases + RemainingDeckCatalog.aliases + RocketGustavoCatalog.aliases)[catalogKey(card.id)].orEmpty() + automaticCatalog.names[catalogKey(card.id)].orEmpty()).any { it.replace('’', '\'').equals(card.originalName.replace('’', '\''), true) }
+        return (aliases + energyAliases + card.identityName + ExpandedCatalog.aliases[catalogKey(card.id)].orEmpty() + DialgaCatalog.aliases[catalogKey(card.id)].orEmpty() + RocketCatalog.aliases[catalogKey(card.id)].orEmpty() + (TrainingDeckCatalog.aliases + NovemberCatalog.aliases + TwoNewDeckCatalog.aliases + RemainingDeckCatalog.aliases + RocketGustavoCatalog.aliases + LeagueDeckCatalog.aliases)[catalogKey(card.id)].orEmpty() + automaticCatalog.names[catalogKey(card.id)].orEmpty()).any { it.replace('’', '\'').equals(card.originalName.replace('’', '\''), true) }
     }
     fun resolve(card: CardDefinition): CardDefinition = find(card.id)?.takeIf { it.id.setCode != "DEMO" }
         ?.copy(id = card.id, originalName = card.originalName) ?: if (card.additionalRule != null && RulesCoverage.implemented(card)) card else card.copy(validated = false)

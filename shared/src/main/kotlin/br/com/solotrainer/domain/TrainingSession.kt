@@ -26,6 +26,7 @@ data class TrainingSession(
     val botTurnNarration: List<String> = emptyList(),
     val botStepByStep: Boolean = false,
     val botVoiceNarration: Boolean = true,
+    val botDeckHidden: Boolean = false,
     // Preserve historical experimental payloads without loading a model or its classes.
     @SerialName("gemma") val retiredGenerativeState: JsonElement? = null,
     @SerialName("gemmaUndo") val retiredGenerativeUndo: JsonElement? = null,

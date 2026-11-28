@@ -141,7 +141,7 @@ fun SoloTrainerApp(model: TrainerViewModel) {
                             if (sessions.isEmpty()) Text("Nenhuma partida registrada.")
                             sessions.forEach { session ->
                                 Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text("${session.humanDeck.name} × ${session.botDeck.name}")
+                                    Text("${session.humanDeck.name} × ${session.botDeckDisplayName}")
                                     Text(when { session.botVirtual -> "BOT Virtual"; session.state.ruleset == SoloGuidedTraining.RULESET -> "Solo Guiado"; session.state.virtualBot != null -> "BOT Autônomo"; else -> "Partida anterior" }, color = MaterialTheme.colorScheme.primary)
                                     Text("${session.difficulty.label} · turno ${session.state.turn.number} · ${session.state.result?.let { "Encerrada: ${it.reason}" } ?: "Em andamento"}")
                                     TextButton(onClick = { model.openSession(session.state.id) }, enabled = !busy) { Text("Abrir estado e histórico") }

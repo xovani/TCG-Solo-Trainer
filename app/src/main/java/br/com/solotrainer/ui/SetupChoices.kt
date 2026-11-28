@@ -30,15 +30,16 @@ internal fun SetupFirstPlayerOptions(selected: PlayerId, enabled: Boolean, selec
 
 @Composable
 internal fun SetupDeckDropdown(label: String, tag: String, decks: List<Deck>, selectedId: String?, enabled: Boolean,
-    eligible: (Deck) -> Boolean, select: (Deck) -> Unit) {
+    eligible: (Deck) -> Boolean, randomSelect:(()->Unit)?=null, select: (Deck) -> Unit) {
     var expanded by remember(label) { mutableStateOf(false) }
     val selected=decks.firstOrNull{it.id==selectedId}
     Box(Modifier.fillMaxWidth()) {
         OutlinedButton(onClick={expanded=true},enabled=enabled && decks.isNotEmpty(),
             modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag(tag)) {
-            Text(selected?.let{"${it.name} (${it.total}/60) ▾"} ?: "Selecionar $label ▾")
+            Text(if(selectedId==RandomOpponent.OPTION_ID)"Aleatório • surpresa ▾" else selected?.let{"${it.name} (${it.total}/60) ▾"} ?: "Selecionar $label ▾")
         }
         DropdownMenu(expanded && enabled,{expanded=false},modifier=Modifier.heightIn(max=360.dp).widthIn(min=240.dp,max=600.dp)) {
+            if(randomSelect!=null)DropdownMenuItem(text={Text("Aleatório • preparar adversário surpresa")},onClick={expanded=false;randomSelect()},modifier=Modifier.testTag("$tag-random"))
             decks.forEach { deck ->
                 val available=eligible(deck)
                 DropdownMenuItem(text={Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {

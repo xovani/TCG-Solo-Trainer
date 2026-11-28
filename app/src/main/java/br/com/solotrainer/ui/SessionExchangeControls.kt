@@ -38,8 +38,8 @@ internal fun SessionExchangeControls(model:TrainerViewModel,sessions:List<Traini
         Text("O arquivo inclui as zonas privadas do BOT. Use para transferir seu treino; não o consulte durante a partida.",style=MaterialTheme.typography.bodySmall)
         OutlinedButton(enabled=!busy && !working,onClick={open.launch(arrayOf("*/*"))}){Text("Importar partida (.stsession)")}
         Box {
-            OutlinedButton(enabled=!busy && !working && sessions.isNotEmpty(),onClick={menu=true}){Text(sessions.firstOrNull{it.state.id==selected}?.let{it.humanDeck.name+" × "+it.botDeck.name} ?: "Selecionar partida para exportar")}
-            DropdownMenu(expanded=menu,onDismissRequest={menu=false}){sessions.forEach{s->DropdownMenuItem(text={Text(s.humanDeck.name+" × "+s.botDeck.name+" • turno "+s.state.turn.number)},onClick={selected=s.state.id;menu=false})}}
+            OutlinedButton(enabled=!busy && !working && sessions.isNotEmpty(),onClick={menu=true}){Text(sessions.firstOrNull{it.state.id==selected}?.let{it.humanDeck.name+" × "+it.botDeckDisplayName} ?: "Selecionar partida para exportar")}
+            DropdownMenu(expanded=menu,onDismissRequest={menu=false}){sessions.forEach{s->DropdownMenuItem(text={Text(s.humanDeck.name+" × "+s.botDeckDisplayName+" • turno "+s.state.turn.number)},onClick={selected=s.state.id;menu=false})}}
         }
         Button(enabled=!busy && !working && selected!=null,onClick={
             val session=sessions.firstOrNull{it.state.id==selected} ?: return@Button
@@ -48,7 +48,7 @@ internal fun SessionExchangeControls(model:TrainerViewModel,sessions:List<Traini
         if(working)LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
     }
-    preview?.let{s->AlertDialog(onDismissRequest={preview=null},title={Text("Importar partida?")},text={Text(s.humanDeck.name+" × "+s.botDeck.name+"\nTurno ${s.state.turn.number}. Uma revisão diferente de partida existente será rejeitada; nenhum histórico será substituído.")},confirmButton={Button(enabled=!busy,onClick={model.importPortableSession(s);preview=null}){Text("Confirmar importação")}},dismissButton={TextButton(onClick={preview=null}){Text("Cancelar")}})}
+    preview?.let{s->AlertDialog(onDismissRequest={preview=null},title={Text("Importar partida?")},text={Text(s.humanDeck.name+" × "+s.botDeckDisplayName+"\nTurno ${s.state.turn.number}. Uma revisão diferente de partida existente será rejeitada; nenhum histórico será substituído.")},confirmButton={Button(enabled=!busy,onClick={model.importPortableSession(s);preview=null}){Text("Confirmar importação")}},dismissButton={TextButton(onClick={preview=null}){Text("Cancelar")}})}
 }
 private fun java.io.InputStream.readBytesLimited(limit:Int):ByteArray {
     val out=java.io.ByteArrayOutputStream();val buffer=ByteArray(8192)

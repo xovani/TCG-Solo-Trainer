@@ -60,7 +60,7 @@ fun main(args:Array<String>) {
     val uiSmoke=if("--ui-smoke" in args)DesktopUiSmoke.prepare() else null
     val testPage=args.firstOrNull{it.startsWith("--ui-page=")}?.substringAfter('=')?.takeIf{it in setOf("mesa","biblioteca","historico","audio")} ?: "mesa"
     application {
-        Window(onCloseRequest=::exitApplication,title="Pokémon TCG Solo Trainer Desktop · 0.2.18",
+        Window(onCloseRequest=::exitApplication,title="Pokémon TCG Solo Trainer Desktop · 0.2.19",
             state=rememberWindowState(width=1440.dp,height=940.dp)) {
             window.minimumSize=java.awt.Dimension(1050,700)
             MaterialTheme(colorScheme=darkColorScheme(primary=purple,background=black,surface=surface,onSurface=Color.White)) {
@@ -141,7 +141,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
             listOf("biblioteca" to "Meus decks","preparar" to "Nova partida","mesa" to "Mesa","historico" to "Partidas","audio" to "Áudio").forEach { (key,label) ->
                 TextButton(enabled=!busy && (key!="mesa" || session!=null),onClick={page=key}) { Text(label) }
             }
-            Spacer(Modifier.weight(1f));Text("Windows 0.2.18",color=purple)
+            Spacer(Modifier.weight(1f));Text("Windows 0.2.19",color=purple)
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
@@ -155,8 +155,8 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
                     custom=withContext(Dispatchers.IO){store!!.decks()}
                 }
             })
-            "preparar"->DesktopSetup(model,availableDecks(model.library.decks,custom),!busy) { human,bot,level,first,active,bench,opening,mode,checked,mulligans,extra,guidedActive,guidedHand,guidedBench ->
-                work { val created=withContext(Dispatchers.IO) { if(mode==TrainingMode.SOLO_GUIDED)model.createGuided(human,bot,level,first,active,requireNotNull(guidedActive),guidedHand,bench,guidedBench,checked) else model.create(human,bot,level,first,active,bench,requireNotNull(opening),mode,checked,mulligans,extra) }
+            "preparar"->DesktopSetup(model,availableDecks(model.library.decks,custom),!busy) { human,bot,level,first,active,bench,opening,mode,checked,mulligans,extra,guidedActive,guidedHand,guidedBench,hidden ->
+                work { val created=withContext(Dispatchers.IO) { if(mode==TrainingMode.SOLO_GUIDED)model.createGuided(human,bot,level,first,active,requireNotNull(guidedActive),guidedHand,bench,guidedBench,checked) else model.create(human,bot,level,first,active,bench,requireNotNull(opening),mode,checked,mulligans,extra,hidden) }
                     session=created;sessions=withContext(Dispatchers.IO){store!!.sessions()};page="mesa";audio?.update(true)
                 }
             }
@@ -171,7 +171,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
                         Text("Seu deck",color=purple,fontWeight=FontWeight.Bold)
                         Text(current.humanDeck.name)
                         Text("Deck do BOT",color=purple,fontWeight=FontWeight.Bold)
-                        Text(current.botDeck.name)
+                        Text(current.botDeckDisplayName)
                         OutlinedButton(enabled=!busy && current.undo.isNotEmpty(),onClick={change { m,s->m.undo(s) }}) {Text("Desfazer")}
                         OutlinedButton(enabled=!busy && current.state.result==null,onClick={change {m,s->m.randomEvent(s,false)}}){Text("Dado D6")}
                         OutlinedButton(enabled=!busy && current.state.result==null,onClick={change {m,s->m.randomEvent(s,true)}}){Text("Jogar moeda")}
@@ -203,7 +203,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
                 LazyColumn(verticalArrangement=Arrangement.spacedBy(8.dp)) { items(sessions,key={it.state.id}) { saved ->
                     Surface(color=surface,shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth()) {
                         Row(Modifier.padding(12.dp),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)){Text(saved.humanDeck.name+" × "+saved.botDeck.name,fontWeight=FontWeight.Bold);Text("Turno ${saved.state.turn.number} • "+if(saved.state.result!=null)"Encerrada" else "Em andamento",color=purple)}
+                            Column(Modifier.weight(1f)){Text(saved.humanDeck.name+" × "+saved.botDeckDisplayName,fontWeight=FontWeight.Bold);Text("Turno ${saved.state.turn.number} • "+if(saved.state.result!=null)"Encerrada" else "Em andamento",color=purple)}
                             Button(enabled=!busy,onClick={session=saved;page="mesa"}){Text("Abrir")}
                             OutlinedButton(enabled=!busy,onClick={delete=saved}){Text("Excluir")}
                         }
@@ -215,9 +215,9 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
         }
     }
     if(finish)AlertDialog(onDismissRequest={finish=false},title={Text("Finalizar esta partida?")},text={Text("O histórico será preservado. Você poderá desfazer o encerramento.")},confirmButton={Button(onClick={finish=false;change {m,s->m.finish(s)}}){Text("Finalizar")}},dismissButton={TextButton(onClick={finish=false}){Text("Cancelar")}})
-    importPreview?.let { (raw,preview)->AlertDialog(onDismissRequest={importPreview=null},title={Text("Importar partida")},text={Text(preview.humanDeck.name+" × "+preview.botDeck.name+"\nTurno "+preview.state.turn.number+". Partidas existentes não serão substituídas silenciosamente.")},confirmButton={Button(enabled=!busy,onClick={work { withContext(Dispatchers.IO){store!!.importSession(raw)};sessions=withContext(Dispatchers.IO){store!!.sessions()};importPreview=null }}){Text("Confirmar importação")}},dismissButton={TextButton(onClick={importPreview=null}){Text("Cancelar")}}) }
+    importPreview?.let { (raw,preview)->AlertDialog(onDismissRequest={importPreview=null},title={Text("Importar partida")},text={Text(preview.humanDeck.name+" × "+preview.botDeckDisplayName+"\nTurno "+preview.state.turn.number+". Partidas existentes não serão substituídas silenciosamente.")},confirmButton={Button(enabled=!busy,onClick={work { withContext(Dispatchers.IO){store!!.importSession(raw)};sessions=withContext(Dispatchers.IO){store!!.sessions()};importPreview=null }}){Text("Confirmar importação")}},dismissButton={TextButton(onClick={importPreview=null}){Text("Cancelar")}}) }
     selected?.let { id->if(model!=null)CardDetailsPopup(model,id){selected=null} }
-    delete?.let { target->AlertDialog(onDismissRequest={delete=null},title={Text("Excluir esta partida?")},text={Text(target.humanDeck.name+" × "+target.botDeck.name+"\nA partida e seu histórico serão removidos. Decks, efeitos e outras partidas serão preservados.")},confirmButton={Button(enabled=!busy,onClick={work { withContext(Dispatchers.IO){store!!.deleteSession(target)};sessions=withContext(Dispatchers.IO){store!!.sessions()};if(session?.state?.id==target.state.id){session=null;page="historico"};delete=null }}){Text("Excluir partida")}},dismissButton={TextButton(onClick={delete=null}){Text("Cancelar")}}) }
+    delete?.let { target->AlertDialog(onDismissRequest={delete=null},title={Text("Excluir esta partida?")},text={Text(target.humanDeck.name+" × "+target.botDeckDisplayName+"\nA partida e seu histórico serão removidos. Decks, efeitos e outras partidas serão preservados.")},confirmButton={Button(enabled=!busy,onClick={work { withContext(Dispatchers.IO){store!!.deleteSession(target)};sessions=withContext(Dispatchers.IO){store!!.sessions()};if(session?.state?.id==target.state.id){session=null;page="historico"};delete=null }}){Text("Excluir partida")}},dismissButton={TextButton(onClick={delete=null}){Text("Cancelar")}}) }
 
 }
 

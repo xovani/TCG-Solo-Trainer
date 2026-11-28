@@ -1,4 +1,64 @@
 {
+  "30C:66": {
+    "id": {
+      "setCode": "30C",
+      "number": "66"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/30C-66.webp",
+    "url": "https://assets.tcgdex.net/pt/me/30th/066/high.webp",
+    "bytes": 74664
+  },
+  "ASC:109": {
+    "id": {
+      "setCode": "ASC",
+      "number": "109"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-109.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/109/high.webp",
+    "bytes": 80172
+  },
+  "ASC:110": {
+    "id": {
+      "setCode": "ASC",
+      "number": "110"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-110.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/110/high.webp",
+    "bytes": 97924
+  },
+  "ASC:121": {
+    "id": {
+      "setCode": "ASC",
+      "number": "121"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-121.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/121/high.webp",
+    "bytes": 132076
+  },
+  "ASC:122": {
+    "id": {
+      "setCode": "ASC",
+      "number": "122"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-122.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/122/high.webp",
+    "bytes": 90792
+  },
+  "ASC:142": {
+    "id": {
+      "setCode": "ASC",
+      "number": "142"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-142.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/142/high.webp",
+    "bytes": 95750
+  },
   "ASC:147": {
     "id": {
       "setCode": "ASC",
@@ -19,6 +79,96 @@
     "url": "https://assets.tcgdex.net/pt/me/me02.5/148/high.webp",
     "bytes": 93174
   },
+  "ASC:150": {
+    "id": {
+      "setCode": "ASC",
+      "number": "150"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-150.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/150/high.webp",
+    "bytes": 58418
+  },
+  "ASC:151": {
+    "id": {
+      "setCode": "ASC",
+      "number": "151"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-151.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/151/high.webp",
+    "bytes": 101962
+  },
+  "ASC:153": {
+    "id": {
+      "setCode": "ASC",
+      "number": "153"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-153.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/153/high.webp",
+    "bytes": 92356
+  },
+  "ASC:154": {
+    "id": {
+      "setCode": "ASC",
+      "number": "154"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-154.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/154/high.webp",
+    "bytes": 92188
+  },
+  "ASC:155": {
+    "id": {
+      "setCode": "ASC",
+      "number": "155"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-155.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/155/high.webp",
+    "bytes": 108872
+  },
+  "ASC:158": {
+    "id": {
+      "setCode": "ASC",
+      "number": "158"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-158.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/158/high.webp",
+    "bytes": 64852
+  },
+  "ASC:159": {
+    "id": {
+      "setCode": "ASC",
+      "number": "159"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-159.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/159/high.webp",
+    "bytes": 87340
+  },
+  "ASC:16": {
+    "id": {
+      "setCode": "ASC",
+      "number": "16"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-16.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/016/high.webp",
+    "bytes": 85314
+  },
+  "ASC:181": {
+    "id": {
+      "setCode": "ASC",
+      "number": "181"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-181.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/181/high.webp",
+    "bytes": 39276
+  },
   "ASC:184": {
     "id": {
       "setCode": "ASC",
@@ -28,6 +178,16 @@
     "asset": "card-images/pt/ASC-184.webp",
     "url": "https://assets.tcgdex.net/pt/me/me02.5/184/high.webp",
     "bytes": 53418
+  },
+  "ASC:196": {
+    "id": {
+      "setCode": "ASC",
+      "number": "196"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-196.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/196/high.webp",
+    "bytes": 40060
   },
   "ASC:200": {
     "id": {
@@ -39,6 +199,16 @@
     "url": "https://assets.tcgdex.net/pt/me/me02.5/200/high.webp",
     "bytes": 54334
   },
+  "ASC:211": {
+    "id": {
+      "setCode": "ASC",
+      "number": "211"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-211.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/211/high.webp",
+    "bytes": 56014
+  },
   "ASC:215": {
     "id": {
       "setCode": "ASC",
@@ -48,6 +218,46 @@
     "asset": "card-images/pt/ASC-215.webp",
     "url": "https://assets.tcgdex.net/pt/me/me02.5/215/high.webp",
     "bytes": 67730
+  },
+  "ASC:46": {
+    "id": {
+      "setCode": "ASC",
+      "number": "46"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-46.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/046/high.webp",
+    "bytes": 80350
+  },
+  "ASC:47": {
+    "id": {
+      "setCode": "ASC",
+      "number": "47"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-47.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/047/high.webp",
+    "bytes": 89748
+  },
+  "ASC:8": {
+    "id": {
+      "setCode": "ASC",
+      "number": "8"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/ASC-8.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02.5/008/high.webp",
+    "bytes": 94178
+  },
+  "BLK:53": {
+    "id": {
+      "setCode": "BLK",
+      "number": "53"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/BLK-53.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10.5b/053/high.webp",
+    "bytes": 120568
   },
   "BLK:64": {
     "id": {
@@ -68,6 +278,36 @@
     "asset": "card-images/pt/BLK-79.webp",
     "url": "https://assets.tcgdex.net/pt/sv/sv10.5b/079/high.webp",
     "bytes": 38364
+  },
+  "CRI:20": {
+    "id": {
+      "setCode": "CRI",
+      "number": "20"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-20.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/020/high.webp",
+    "bytes": 87728
+  },
+  "CRI:21": {
+    "id": {
+      "setCode": "CRI",
+      "number": "21"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-21.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/021/high.webp",
+    "bytes": 105274
+  },
+  "CRI:61": {
+    "id": {
+      "setCode": "CRI",
+      "number": "61"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-61.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/061/high.webp",
+    "bytes": 90348
   },
   "CRI:62": {
     "id": {
@@ -99,6 +339,16 @@
     "url": "https://assets.tcgdex.net/pt/me/me04/076/high.webp",
     "bytes": 59818
   },
+  "CRI:77": {
+    "id": {
+      "setCode": "CRI",
+      "number": "77"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-77.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/077/high.webp",
+    "bytes": 51822
+  },
   "CRI:79": {
     "id": {
       "setCode": "CRI",
@@ -108,6 +358,96 @@
     "asset": "card-images/pt/CRI-79.webp",
     "url": "https://assets.tcgdex.net/pt/me/me04/079/high.webp",
     "bytes": 44292
+  },
+  "CRI:80": {
+    "id": {
+      "setCode": "CRI",
+      "number": "80"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-80.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/080/high.webp",
+    "bytes": 44806
+  },
+  "CRI:82": {
+    "id": {
+      "setCode": "CRI",
+      "number": "82"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-82.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/082/high.webp",
+    "bytes": 52412
+  },
+  "CRI:84": {
+    "id": {
+      "setCode": "CRI",
+      "number": "84"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/CRI-84.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me04/084/high.webp",
+    "bytes": 55078
+  },
+  "DLR:84": {
+    "id": {
+      "setCode": "DLR",
+      "number": "84"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DLR-84.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me06/084/high.webp",
+    "bytes": 107850
+  },
+  "DLR:88": {
+    "id": {
+      "setCode": "DLR",
+      "number": "88"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DLR-88.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me06/088/high.webp",
+    "bytes": 90524
+  },
+  "DLR:90": {
+    "id": {
+      "setCode": "DLR",
+      "number": "90"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DLR-90.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me06/090/high.webp",
+    "bytes": 55046
+  },
+  "DLR:94": {
+    "id": {
+      "setCode": "DLR",
+      "number": "94"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DLR-94.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me06/094/high.webp",
+    "bytes": 136870
+  },
+  "DLR:95": {
+    "id": {
+      "setCode": "DLR",
+      "number": "95"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DLR-95.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me06/095/high.webp",
+    "bytes": 124986
+  },
+  "DRI:102": {
+    "id": {
+      "setCode": "DRI",
+      "number": "102"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-102.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/102/high.webp",
+    "bytes": 79700
   },
   "DRI:120": {
     "id": {
@@ -138,6 +478,26 @@
     "asset": "card-images/pt/DRI-122.webp",
     "url": "https://assets.tcgdex.net/pt/sv/sv10/122/high.webp",
     "bytes": 100972
+  },
+  "DRI:163": {
+    "id": {
+      "setCode": "DRI",
+      "number": "163"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-163.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/163/high.webp",
+    "bytes": 72800
+  },
+  "DRI:168": {
+    "id": {
+      "setCode": "DRI",
+      "number": "168"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-168.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/168/high.webp",
+    "bytes": 50014
   },
   "DRI:170": {
     "id": {
@@ -209,6 +569,16 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv10/178/high.webp",
     "bytes": 58306
   },
+  "DRI:180": {
+    "id": {
+      "setCode": "DRI",
+      "number": "180"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-180.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/180/high.webp",
+    "bytes": 55010
+  },
   "DRI:182": {
     "id": {
       "setCode": "DRI",
@@ -239,6 +609,16 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv10/020/high.webp",
     "bytes": 88834
   },
+  "DRI:39": {
+    "id": {
+      "setCode": "DRI",
+      "number": "39"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-39.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/039/high.webp",
+    "bytes": 95888
+  },
   "DRI:51": {
     "id": {
       "setCode": "DRI",
@@ -248,6 +628,16 @@
     "asset": "card-images/pt/DRI-51.webp",
     "url": "https://assets.tcgdex.net/pt/sv/sv10/051/high.webp",
     "bytes": 108008
+  },
+  "DRI:78": {
+    "id": {
+      "setCode": "DRI",
+      "number": "78"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-78.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/078/high.webp",
+    "bytes": 82804
   },
   "DRI:81": {
     "id": {
@@ -269,6 +659,46 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv10/087/high.webp",
     "bytes": 77616
   },
+  "DRI:93": {
+    "id": {
+      "setCode": "DRI",
+      "number": "93"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/DRI-93.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10/093/high.webp",
+    "bytes": 96386
+  },
+  "JTG:116": {
+    "id": {
+      "setCode": "JTG",
+      "number": "116"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-116.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/116/high.webp",
+    "bytes": 89902
+  },
+  "JTG:120": {
+    "id": {
+      "setCode": "JTG",
+      "number": "120"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-120.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/JTG/JTG_120_R_PT_SM.png",
+    "bytes": 61811
+  },
+  "JTG:143": {
+    "id": {
+      "setCode": "JTG",
+      "number": "143"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-143.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/143/high.webp",
+    "bytes": 68976
+  },
   "JTG:146": {
     "id": {
       "setCode": "JTG",
@@ -289,6 +719,241 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv09/149/high.webp",
     "bytes": 52496
   },
+  "JTG:152": {
+    "id": {
+      "setCode": "JTG",
+      "number": "152"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-152.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/152/high.webp",
+    "bytes": 69852
+  },
+  "JTG:153": {
+    "id": {
+      "setCode": "JTG",
+      "number": "153"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-153.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/153/high.webp",
+    "bytes": 40436
+  },
+  "JTG:56": {
+    "id": {
+      "setCode": "JTG",
+      "number": "56"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-56.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/056/high.webp",
+    "bytes": 77894
+  },
+  "JTG:80": {
+    "id": {
+      "setCode": "JTG",
+      "number": "80"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-80.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/080/high.webp",
+    "bytes": 105204
+  },
+  "JTG:96": {
+    "id": {
+      "setCode": "JTG",
+      "number": "96"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-96.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/096/high.webp",
+    "bytes": 106452
+  },
+  "JTG:97": {
+    "id": {
+      "setCode": "JTG",
+      "number": "97"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-97.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/097/high.webp",
+    "bytes": 92538
+  },
+  "JTG:98": {
+    "id": {
+      "setCode": "JTG",
+      "number": "98"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/JTG-98.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv09/098/high.webp",
+    "bytes": 99082
+  },
+  "MEE:1": {
+    "id": {
+      "setCode": "MEE",
+      "number": "1"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEE-1.png",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_001_R_PT_LG.png",
+    "bytes": 96920
+  },
+  "MEE:10": {
+    "id": {
+      "setCode": "MEE",
+      "number": "10"
+    },
+    "language": "pt",
+    "metadataError": "HTTP Error 404: Not Found",
+    "asset": "card-images/pt/MEE-10.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_010_R_PT_SM.png",
+    "bytes": 41533
+  },
+  "MEE:11": {
+    "id": {
+      "setCode": "MEE",
+      "number": "11"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEE-11.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_011_R_PT_SM.png",
+    "bytes": 34845
+  },
+  "MEE:13": {
+    "id": {
+      "setCode": "MEE",
+      "number": "13"
+    },
+    "language": "pt",
+    "metadataError": "HTTP Error 404: Not Found",
+    "asset": "card-images/pt/MEE-13.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_013_R_PT_SM.png",
+    "bytes": 35716
+  },
+  "MEE:14": {
+    "id": {
+      "setCode": "MEE",
+      "number": "14"
+    },
+    "language": "pt",
+    "metadataError": "HTTP Error 404: Not Found",
+    "asset": "card-images/pt/MEE-14.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_014_R_PT_SM.png",
+    "bytes": 32527
+  },
+  "MEE:15": {
+    "id": {
+      "setCode": "MEE",
+      "number": "15"
+    },
+    "language": "pt",
+    "metadataError": "HTTP Error 404: Not Found",
+    "asset": "card-images/pt/MEE-15.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_015_R_PT_SM.png",
+    "bytes": 34159
+  },
+  "MEE:2": {
+    "id": {
+      "setCode": "MEE",
+      "number": "2"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEE-2.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_002_R_PT_SM.png",
+    "bytes": 43425
+  },
+  "MEE:3": {
+    "id": {
+      "setCode": "MEE",
+      "number": "3"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEE-3.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_003_R_PT_SM.png",
+    "bytes": 46728
+  },
+  "MEE:4": {
+    "id": {
+      "setCode": "MEE",
+      "number": "4"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEE-4.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_004_R_PT_SM.png",
+    "bytes": 43646
+  },
+  "MEE:6": {
+    "id": {
+      "setCode": "MEE",
+      "number": "6"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEE-6.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_006_R_PT_SM.png",
+    "bytes": 41040
+  },
+  "MEE:9": {
+    "id": {
+      "setCode": "MEE",
+      "number": "9"
+    },
+    "language": "pt",
+    "metadataError": "HTTP Error 404: Not Found",
+    "asset": "card-images/pt/MEE-9.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_009_R_PT_SM.png",
+    "bytes": 39820
+  },
+  "MEG:10": {
+    "id": {
+      "setCode": "MEG",
+      "number": "10"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-10.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/010/high.webp",
+    "bytes": 92296
+  },
+  "MEG:101": {
+    "id": {
+      "setCode": "MEG",
+      "number": "101"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-101.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/101/high.webp",
+    "bytes": 106972
+  },
+  "MEG:104": {
+    "id": {
+      "setCode": "MEG",
+      "number": "104"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-104.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/104/high.webp",
+    "bytes": 99274
+  },
+  "MEG:114": {
+    "id": {
+      "setCode": "MEG",
+      "number": "114"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-114.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/114/high.webp",
+    "bytes": 51466
+  },
+  "MEG:115": {
+    "id": {
+      "setCode": "MEG",
+      "number": "115"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-115.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/115/high.webp",
+    "bytes": 46798
+  },
   "MEG:116": {
     "id": {
       "setCode": "MEG",
@@ -298,6 +963,16 @@
     "asset": "card-images/pt/MEG-116.webp",
     "url": "https://assets.tcgdex.net/pt/me/me01/116/high.webp",
     "bytes": 54684
+  },
+  "MEG:117": {
+    "id": {
+      "setCode": "MEG",
+      "number": "117"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-117.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/117/high.webp",
+    "bytes": 64382
   },
   "MEG:118": {
     "id": {
@@ -319,6 +994,16 @@
     "url": "https://assets.tcgdex.net/pt/me/me01/119/high.webp",
     "bytes": 62330
   },
+  "MEG:12": {
+    "id": {
+      "setCode": "MEG",
+      "number": "12"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-12.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/012/high.webp",
+    "bytes": 73232
+  },
   "MEG:124": {
     "id": {
       "setCode": "MEG",
@@ -339,6 +1024,16 @@
     "url": "https://assets.tcgdex.net/pt/me/me01/125/high.webp",
     "bytes": 53730
   },
+  "MEG:127": {
+    "id": {
+      "setCode": "MEG",
+      "number": "127"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-127.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/127/high.webp",
+    "bytes": 63056
+  },
   "MEG:130": {
     "id": {
       "setCode": "MEG",
@@ -358,6 +1053,46 @@
     "asset": "card-images/pt/MEG-131.webp",
     "url": "https://assets.tcgdex.net/pt/me/me01/131/high.webp",
     "bytes": 45158
+  },
+  "MEG:173": {
+    "id": {
+      "setCode": "MEG",
+      "number": "173"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-173.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/173/high.webp",
+    "bytes": 50102
+  },
+  "MEG:54": {
+    "id": {
+      "setCode": "MEG",
+      "number": "54"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-54.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/054/high.webp",
+    "bytes": 69170
+  },
+  "MEG:55": {
+    "id": {
+      "setCode": "MEG",
+      "number": "55"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-55.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/055/high.webp",
+    "bytes": 91176
+  },
+  "MEG:56": {
+    "id": {
+      "setCode": "MEG",
+      "number": "56"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-56.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/056/high.webp",
+    "bytes": 99458
   },
   "MEG:72": {
     "id": {
@@ -418,6 +1153,26 @@
     "asset": "card-images/pt/MEG-77.webp",
     "url": "https://assets.tcgdex.net/pt/me/me01/077/high.webp",
     "bytes": 91670
+  },
+  "MEG:81": {
+    "id": {
+      "setCode": "MEG",
+      "number": "81"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-81.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/081/high.webp",
+    "bytes": 102842
+  },
+  "MEG:9": {
+    "id": {
+      "setCode": "MEG",
+      "number": "9"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/MEG-9.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me01/009/high.webp",
+    "bytes": 74582
   },
   "MEG:95": {
     "id": {
@@ -539,6 +1294,106 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv04/072/high.webp",
     "bytes": 87406
   },
+  "PBL:33": {
+    "id": {
+      "setCode": "PBL",
+      "number": "33"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-33.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/033/high.webp",
+    "bytes": 83230
+  },
+  "PBL:34": {
+    "id": {
+      "setCode": "PBL",
+      "number": "34"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-34.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/034/high.webp",
+    "bytes": 97598
+  },
+  "PBL:39": {
+    "id": {
+      "setCode": "PBL",
+      "number": "39"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-39.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/039/high.webp",
+    "bytes": 81076
+  },
+  "PBL:42": {
+    "id": {
+      "setCode": "PBL",
+      "number": "42"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-42.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/042/high.webp",
+    "bytes": 64772
+  },
+  "PBL:43": {
+    "id": {
+      "setCode": "PBL",
+      "number": "43"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-43.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/043/high.webp",
+    "bytes": 79748
+  },
+  "PBL:44": {
+    "id": {
+      "setCode": "PBL",
+      "number": "44"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-44.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/044/high.webp",
+    "bytes": 85618
+  },
+  "PBL:46": {
+    "id": {
+      "setCode": "PBL",
+      "number": "46"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-46.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/046/high.webp",
+    "bytes": 84920
+  },
+  "PBL:47": {
+    "id": {
+      "setCode": "PBL",
+      "number": "47"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-47.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/047/high.webp",
+    "bytes": 91078
+  },
+  "PBL:5": {
+    "id": {
+      "setCode": "PBL",
+      "number": "5"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-5.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/005/high.webp",
+    "bytes": 87118
+  },
+  "PBL:6": {
+    "id": {
+      "setCode": "PBL",
+      "number": "6"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-6.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/006/high.webp",
+    "bytes": 104640
+  },
   "PBL:60": {
     "id": {
       "setCode": "PBL",
@@ -559,6 +1414,16 @@
     "url": "https://assets.tcgdex.net/pt/me/me05/063/high.webp",
     "bytes": 75052
   },
+  "PBL:73": {
+    "id": {
+      "setCode": "PBL",
+      "number": "73"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PBL-73.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me05/073/high.webp",
+    "bytes": 95176
+  },
   "PBL:78": {
     "id": {
       "setCode": "PBL",
@@ -568,6 +1433,16 @@
     "asset": "card-images/pt/PBL-78.webp",
     "url": "https://assets.tcgdex.net/pt/me/me05/078/high.webp",
     "bytes": 73628
+  },
+  "PFL:14": {
+    "id": {
+      "setCode": "PFL",
+      "number": "14"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PFL-14.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02/014/high.webp",
+    "bytes": 104946
   },
   "PFL:72": {
     "id": {
@@ -609,6 +1484,66 @@
     "url": "https://assets.tcgdex.net/pt/me/me02/075/high.webp",
     "bytes": 81488
   },
+  "PFL:85": {
+    "id": {
+      "setCode": "PFL",
+      "number": "85"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PFL-85.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02/085/high.webp",
+    "bytes": 79820
+  },
+  "PFL:87": {
+    "id": {
+      "setCode": "PFL",
+      "number": "87"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PFL-87.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02/087/high.webp",
+    "bytes": 57810
+  },
+  "PFL:92": {
+    "id": {
+      "setCode": "PFL",
+      "number": "92"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PFL-92.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02/092/high.webp",
+    "bytes": 60142
+  },
+  "PFL:94": {
+    "id": {
+      "setCode": "PFL",
+      "number": "94"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PFL-94.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me02/094/high.webp",
+    "bytes": 45300
+  },
+  "POR:20": {
+    "id": {
+      "setCode": "POR",
+      "number": "20"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-20.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/020/high.webp",
+    "bytes": 74650
+  },
+  "POR:21": {
+    "id": {
+      "setCode": "POR",
+      "number": "21"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-21.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/021/high.webp",
+    "bytes": 98270
+  },
   "POR:59": {
     "id": {
       "setCode": "POR",
@@ -618,6 +1553,26 @@
     "asset": "card-images/pt/POR-59.webp",
     "url": "https://assets.tcgdex.net/pt/me/me03/059/high.webp",
     "bytes": 88852
+  },
+  "POR:62": {
+    "id": {
+      "setCode": "POR",
+      "number": "62"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-62.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/062/high.webp",
+    "bytes": 86832
+  },
+  "POR:71": {
+    "id": {
+      "setCode": "POR",
+      "number": "71"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-71.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/071/high.webp",
+    "bytes": 62136
   },
   "POR:72": {
     "id": {
@@ -629,6 +1584,16 @@
     "url": "https://assets.tcgdex.net/pt/me/me03/072/high.webp",
     "bytes": 49158
   },
+  "POR:73": {
+    "id": {
+      "setCode": "POR",
+      "number": "73"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-73.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/073/high.webp",
+    "bytes": 51674
+  },
   "POR:76": {
     "id": {
       "setCode": "POR",
@@ -639,6 +1604,36 @@
     "url": "https://assets.tcgdex.net/pt/me/me03/076/high.webp",
     "bytes": 61664
   },
+  "POR:77": {
+    "id": {
+      "setCode": "POR",
+      "number": "77"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-77.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/077/high.webp",
+    "bytes": 85408
+  },
+  "POR:79": {
+    "id": {
+      "setCode": "POR",
+      "number": "79"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-79.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/079/high.webp",
+    "bytes": 67366
+  },
+  "POR:81": {
+    "id": {
+      "setCode": "POR",
+      "number": "81"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-81.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/081/high.webp",
+    "bytes": 49340
+  },
   "POR:83": {
     "id": {
       "setCode": "POR",
@@ -648,6 +1643,136 @@
     "asset": "card-images/pt/POR-83.webp",
     "url": "https://assets.tcgdex.net/pt/me/me03/083/high.webp",
     "bytes": 35000
+  },
+  "POR:84": {
+    "id": {
+      "setCode": "POR",
+      "number": "84"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-84.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/084/high.webp",
+    "bytes": 70348
+  },
+  "POR:85": {
+    "id": {
+      "setCode": "POR",
+      "number": "85"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-85.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/085/high.webp",
+    "bytes": 59688
+  },
+  "POR:88": {
+    "id": {
+      "setCode": "POR",
+      "number": "88"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/POR-88.webp",
+    "url": "https://assets.tcgdex.net/pt/me/me03/088/high.webp",
+    "bytes": 59320
+  },
+  "PRE:102": {
+    "id": {
+      "setCode": "PRE",
+      "number": "102"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-102.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/102/high.webp",
+    "bytes": 69790
+  },
+  "PRE:111": {
+    "id": {
+      "setCode": "PRE",
+      "number": "111"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-111.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/111/high.webp",
+    "bytes": 57484
+  },
+  "PRE:112": {
+    "id": {
+      "setCode": "PRE",
+      "number": "112"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-112.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/112/high.webp",
+    "bytes": 72062
+  },
+  "PRE:117": {
+    "id": {
+      "setCode": "PRE",
+      "number": "117"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-117.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/117/high.webp",
+    "bytes": 71664
+  },
+  "PRE:35": {
+    "id": {
+      "setCode": "PRE",
+      "number": "35"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-35.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/035/high.webp",
+    "bytes": 92528
+  },
+  "PRE:36": {
+    "id": {
+      "setCode": "PRE",
+      "number": "36"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-36.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/036/high.webp",
+    "bytes": 98142
+  },
+  "PRE:37": {
+    "id": {
+      "setCode": "PRE",
+      "number": "37"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-37.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/037/high.webp",
+    "bytes": 100386
+  },
+  "PRE:47": {
+    "id": {
+      "setCode": "PRE",
+      "number": "47"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-47.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/047/high.webp",
+    "bytes": 87044
+  },
+  "PRE:48": {
+    "id": {
+      "setCode": "PRE",
+      "number": "48"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-48.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/048/high.webp",
+    "bytes": 89272
+  },
+  "PRE:55": {
+    "id": {
+      "setCode": "PRE",
+      "number": "55"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-55.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/055/high.webp",
+    "bytes": 120670
   },
   "PRE:67": {
     "id": {
@@ -679,6 +1804,96 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv08.5/070/high.webp",
     "bytes": 78966
   },
+  "PRE:95": {
+    "id": {
+      "setCode": "PRE",
+      "number": "95"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/PRE-95.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/095/high.webp",
+    "bytes": 51576
+  },
+  "SCR:12": {
+    "id": {
+      "setCode": "SCR",
+      "number": "12"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-12.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/012/high.webp",
+    "bytes": 56326
+  },
+  "SCR:131": {
+    "id": {
+      "setCode": "SCR",
+      "number": "131"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-131.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/131/high.webp",
+    "bytes": 71482
+  },
+  "SCR:133": {
+    "id": {
+      "setCode": "SCR",
+      "number": "133"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-133.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/133/high.webp",
+    "bytes": 57650
+  },
+  "SCR:136": {
+    "id": {
+      "setCode": "SCR",
+      "number": "136"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-136.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/136/high.webp",
+    "bytes": 109450
+  },
+  "SCR:139": {
+    "id": {
+      "setCode": "SCR",
+      "number": "139"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-139.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/139/high.webp",
+    "bytes": 58860
+  },
+  "SCR:14": {
+    "id": {
+      "setCode": "SCR",
+      "number": "14"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-14.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/014/high.webp",
+    "bytes": 102966
+  },
+  "SCR:57": {
+    "id": {
+      "setCode": "SCR",
+      "number": "57"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-57.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/057/high.webp",
+    "bytes": 59084
+  },
+  "SCR:58": {
+    "id": {
+      "setCode": "SCR",
+      "number": "58"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SCR-58.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv07/058/high.webp",
+    "bytes": 81758
+  },
   "SFA:38": {
     "id": {
       "setCode": "SFA",
@@ -689,6 +1904,56 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv06.5/038/high.webp",
     "bytes": 86602
   },
+  "SFA:39": {
+    "id": {
+      "setCode": "SFA",
+      "number": "39"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SFA-39.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/039/high.webp",
+    "bytes": 97468
+  },
+  "SFA:40": {
+    "id": {
+      "setCode": "SFA",
+      "number": "40"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SFA-40.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/040/high.webp",
+    "bytes": 82244
+  },
+  "SFA:47": {
+    "id": {
+      "setCode": "SFA",
+      "number": "47"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SFA-47.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/047/high.webp",
+    "bytes": 80416
+  },
+  "SFA:54": {
+    "id": {
+      "setCode": "SFA",
+      "number": "54"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SFA-54.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/054/high.webp",
+    "bytes": 61038
+  },
+  "SFA:57": {
+    "id": {
+      "setCode": "SFA",
+      "number": "57"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SFA-57.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/057/high.webp",
+    "bytes": 55988
+  },
   "SFA:61": {
     "id": {
       "setCode": "SFA",
@@ -698,6 +1963,16 @@
     "asset": "card-images/pt/SFA-61.webp",
     "url": "https://assets.tcgdex.net/pt/sv/sv06.5/061/high.webp",
     "bytes": 35830
+  },
+  "SSP:170": {
+    "id": {
+      "setCode": "SSP",
+      "number": "170"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SSP-170.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08/170/high.webp",
+    "bytes": 54578
   },
   "SSP:171": {
     "id": {
@@ -749,6 +2024,36 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv08/187/high.webp",
     "bytes": 49276
   },
+  "SSP:191": {
+    "id": {
+      "setCode": "SSP",
+      "number": "191"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SSP-191.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08/191/high.webp",
+    "bytes": 60812
+  },
+  "SSP:56": {
+    "id": {
+      "setCode": "SSP",
+      "number": "56"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SSP-56.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08/056/high.webp",
+    "bytes": 81170
+  },
+  "SSP:76": {
+    "id": {
+      "setCode": "SSP",
+      "number": "76"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SSP-76.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv08/076/high.webp",
+    "bytes": 66446
+  },
   "SVE:13": {
     "id": {
       "setCode": "SVE",
@@ -758,6 +2063,16 @@
     "asset": "card-images/pt/SVE-13.webp",
     "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/SVE/SVE_013_R_PT_SM.png",
     "bytes": 45436
+  },
+  "SVE:14": {
+    "id": {
+      "setCode": "SVE",
+      "number": "14"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SVE-14.webp",
+    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/SVE/SVE_014_R_PT_SM.png",
+    "bytes": 42495
   },
   "SVE:15": {
     "id": {
@@ -839,6 +2154,16 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv01/173/high.webp",
     "bytes": 41792
   },
+  "SVI:176": {
+    "id": {
+      "setCode": "SVI",
+      "number": "176"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SVI-176.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv01/176/high.webp",
+    "bytes": 51538
+  },
   "SVI:191": {
     "id": {
       "setCode": "SVI",
@@ -869,6 +2194,36 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv01/196/high.webp",
     "bytes": 41830
   },
+  "SVI:198": {
+    "id": {
+      "setCode": "SVI",
+      "number": "198"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/SVI-198.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv01/198/high.webp",
+    "bytes": 54496
+  },
+  "TEF:128": {
+    "id": {
+      "setCode": "TEF",
+      "number": "128"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-128.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/128/high.webp",
+    "bytes": 70862
+  },
+  "TEF:129": {
+    "id": {
+      "setCode": "TEF",
+      "number": "129"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-129.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/129/high.webp",
+    "bytes": 70682
+  },
   "TEF:144": {
     "id": {
       "setCode": "TEF",
@@ -878,6 +2233,36 @@
     "asset": "card-images/pt/TEF-144.webp",
     "url": "https://assets.tcgdex.net/pt/sv/sv05/144/high.webp",
     "bytes": 48868
+  },
+  "TEF:145": {
+    "id": {
+      "setCode": "TEF",
+      "number": "145"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-145.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/145/high.webp",
+    "bytes": 74468
+  },
+  "TEF:146": {
+    "id": {
+      "setCode": "TEF",
+      "number": "146"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-146.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/146/high.webp",
+    "bytes": 57912
+  },
+  "TEF:147": {
+    "id": {
+      "setCode": "TEF",
+      "number": "147"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-147.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/147/high.webp",
+    "bytes": 71552
   },
   "TEF:148": {
     "id": {
@@ -889,6 +2274,26 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv05/148/high.webp",
     "bytes": 69212
   },
+  "TEF:152": {
+    "id": {
+      "setCode": "TEF",
+      "number": "152"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-152.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/152/high.webp",
+    "bytes": 53038
+  },
+  "TEF:154": {
+    "id": {
+      "setCode": "TEF",
+      "number": "154"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-154.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/154/high.webp",
+    "bytes": 65272
+  },
   "TEF:159": {
     "id": {
       "setCode": "TEF",
@@ -898,6 +2303,36 @@
     "asset": "card-images/pt/TEF-159.webp",
     "url": "https://assets.tcgdex.net/pt/sv/sv05/159/high.webp",
     "bytes": 49392
+  },
+  "TEF:160": {
+    "id": {
+      "setCode": "TEF",
+      "number": "160"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-160.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/160/high.webp",
+    "bytes": 61548
+  },
+  "TEF:25": {
+    "id": {
+      "setCode": "TEF",
+      "number": "25"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TEF-25.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv05/025/high.webp",
+    "bytes": 104686
+  },
+  "TWM:106": {
+    "id": {
+      "setCode": "TWM",
+      "number": "106"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/TWM-106.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/106/high.webp",
+    "bytes": 119666
   },
   "TWM:128": {
     "id": {
@@ -949,385 +2384,15 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv06/141/high.webp",
     "bytes": 93508
   },
-  "TWM:163": {
+  "TWM:143": {
     "id": {
       "setCode": "TWM",
-      "number": "163"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TWM-163.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06/163/high.webp",
-    "bytes": 66618
-  },
-  "TWM:165": {
-    "id": {
-      "setCode": "TWM",
-      "number": "165"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TWM-165.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06/165/high.webp",
-    "bytes": 72132
-  },
-  "WHT:69": {
-    "id": {
-      "setCode": "WHT",
-      "number": "69"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/WHT-69.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10.5w/069/high.webp",
-    "bytes": 85720
-  },
-  "ASC:142": {
-    "id": {
-      "setCode": "ASC",
-      "number": "142"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-142.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/142/high.webp",
-    "bytes": 95750
-  },
-  "ASC:155": {
-    "id": {
-      "setCode": "ASC",
-      "number": "155"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-155.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/155/high.webp",
-    "bytes": 108872
-  },
-  "ASC:181": {
-    "id": {
-      "setCode": "ASC",
-      "number": "181"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-181.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/181/high.webp",
-    "bytes": 39276
-  },
-  "ASC:196": {
-    "id": {
-      "setCode": "ASC",
-      "number": "196"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-196.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/196/high.webp",
-    "bytes": 40060
-  },
-  "CRI:82": {
-    "id": {
-      "setCode": "CRI",
-      "number": "82"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/CRI-82.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me04/082/high.webp",
-    "bytes": 52412
-  },
-  "DRI:168": {
-    "id": {
-      "setCode": "DRI",
-      "number": "168"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DRI-168.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/168/high.webp",
-    "bytes": 50014
-  },
-  "DRI:180": {
-    "id": {
-      "setCode": "DRI",
-      "number": "180"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DRI-180.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/180/high.webp",
-    "bytes": 55010
-  },
-  "JTG:116": {
-    "id": {
-      "setCode": "JTG",
-      "number": "116"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-116.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/116/high.webp",
-    "bytes": 89902
-  },
-  "JTG:120": {
-    "id": {
-      "setCode": "JTG",
-      "number": "120"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-120.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/JTG/JTG_120_R_PT_SM.png",
-    "bytes": 61811
-  },
-  "JTG:143": {
-    "id": {
-      "setCode": "JTG",
       "number": "143"
     },
     "language": "pt",
-    "asset": "card-images/pt/JTG-143.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/143/high.webp",
-    "bytes": 68976
-  },
-  "JTG:153": {
-    "id": {
-      "setCode": "JTG",
-      "number": "153"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-153.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/153/high.webp",
-    "bytes": 40436
-  },
-  "JTG:56": {
-    "id": {
-      "setCode": "JTG",
-      "number": "56"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-56.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/056/high.webp",
-    "bytes": 77894
-  },
-  "JTG:96": {
-    "id": {
-      "setCode": "JTG",
-      "number": "96"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-96.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/096/high.webp",
-    "bytes": 106452
-  },
-  "JTG:97": {
-    "id": {
-      "setCode": "JTG",
-      "number": "97"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-97.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/097/high.webp",
-    "bytes": 92538
-  },
-  "JTG:98": {
-    "id": {
-      "setCode": "JTG",
-      "number": "98"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-98.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/098/high.webp",
-    "bytes": 99082
-  },
-  "MEG:114": {
-    "id": {
-      "setCode": "MEG",
-      "number": "114"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-114.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/114/high.webp",
-    "bytes": 51466
-  },
-  "MEG:132": {
-    "id": {
-      "setCode": "MEG",
-      "number": "132"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-132.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/132/high.webp",
-    "bytes": 61698
-  },
-  "MEG:54": {
-    "id": {
-      "setCode": "MEG",
-      "number": "54"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-54.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/054/high.webp",
-    "bytes": 69170
-  },
-  "MEG:55": {
-    "id": {
-      "setCode": "MEG",
-      "number": "55"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-55.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/055/high.webp",
-    "bytes": 91176
-  },
-  "MEG:56": {
-    "id": {
-      "setCode": "MEG",
-      "number": "56"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-56.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/056/high.webp",
-    "bytes": 99458
-  },
-  "PFL:85": {
-    "id": {
-      "setCode": "PFL",
-      "number": "85"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PFL-85.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02/085/high.webp",
-    "bytes": 79820
-  },
-  "PFL:87": {
-    "id": {
-      "setCode": "PFL",
-      "number": "87"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PFL-87.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02/087/high.webp",
-    "bytes": 57810
-  },
-  "PFL:92": {
-    "id": {
-      "setCode": "PFL",
-      "number": "92"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PFL-92.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02/092/high.webp",
-    "bytes": 60142
-  },
-  "PFL:94": {
-    "id": {
-      "setCode": "PFL",
-      "number": "94"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PFL-94.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02/094/high.webp",
-    "bytes": 45300
-  },
-  "POR:62": {
-    "id": {
-      "setCode": "POR",
-      "number": "62"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-62.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/062/high.webp",
-    "bytes": 86832
-  },
-  "POR:81": {
-    "id": {
-      "setCode": "POR",
-      "number": "81"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-81.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/081/high.webp",
-    "bytes": 49340
-  },
-  "POR:88": {
-    "id": {
-      "setCode": "POR",
-      "number": "88"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-88.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/088/high.webp",
-    "bytes": 59320
-  },
-  "PRE:112": {
-    "id": {
-      "setCode": "PRE",
-      "number": "112"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PRE-112.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/112/high.webp",
-    "bytes": 72062
-  },
-  "PRE:95": {
-    "id": {
-      "setCode": "PRE",
-      "number": "95"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PRE-95.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/095/high.webp",
-    "bytes": 51576
-  },
-  "SFA:39": {
-    "id": {
-      "setCode": "SFA",
-      "number": "39"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SFA-39.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/039/high.webp",
-    "bytes": 97468
-  },
-  "SFA:40": {
-    "id": {
-      "setCode": "SFA",
-      "number": "40"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SFA-40.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/040/high.webp",
-    "bytes": 82244
-  },
-  "SSP:170": {
-    "id": {
-      "setCode": "SSP",
-      "number": "170"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SSP-170.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08/170/high.webp",
-    "bytes": 54578
-  },
-  "SSP:191": {
-    "id": {
-      "setCode": "SSP",
-      "number": "191"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SSP-191.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08/191/high.webp",
-    "bytes": 60812
-  },
-  "TEF:129": {
-    "id": {
-      "setCode": "TEF",
-      "number": "129"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-129.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/129/high.webp",
-    "bytes": 70682
-  },
-  "TEF:146": {
-    "id": {
-      "setCode": "TEF",
-      "number": "146"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-146.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/146/high.webp",
-    "bytes": 57912
+    "asset": "card-images/pt/TWM-143.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/143/high.webp",
+    "bytes": 61964
   },
   "TWM:155": {
     "id": {
@@ -1349,900 +2414,35 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv06/158/high.webp",
     "bytes": 52622
   },
-  "TWM:95": {
+  "TWM:162": {
     "id": {
       "setCode": "TWM",
-      "number": "95"
+      "number": "162"
     },
     "language": "pt",
-    "asset": "card-images/pt/TWM-95.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06/095/high.webp",
-    "bytes": 76842
+    "asset": "card-images/pt/TWM-162.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/162/high.webp",
+    "bytes": 56016
   },
-  "WHT:84": {
+  "TWM:163": {
     "id": {
-      "setCode": "WHT",
-      "number": "84"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/WHT-84.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10.5w/084/high.webp",
-    "bytes": 57742
-  },
-  "MEE:13": {
-    "id": {
-      "setCode": "MEE",
-      "number": "13"
-    },
-    "language": "pt",
-    "metadataError": "HTTP Error 404: Not Found",
-    "asset": "card-images/pt/MEE-13.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_013_R_PT_SM.png",
-    "bytes": 35716
-  },
-  "MEE:14": {
-    "id": {
-      "setCode": "MEE",
-      "number": "14"
-    },
-    "language": "pt",
-    "metadataError": "HTTP Error 404: Not Found",
-    "asset": "card-images/pt/MEE-14.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_014_R_PT_SM.png",
-    "bytes": 32527
-  },
-  "MEE:15": {
-    "id": {
-      "setCode": "MEE",
-      "number": "15"
-    },
-    "language": "pt",
-    "metadataError": "HTTP Error 404: Not Found",
-    "asset": "card-images/pt/MEE-15.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_015_R_PT_SM.png",
-    "bytes": 34159
-  },
-  "ASC:109": {
-    "id": {
-      "setCode": "ASC",
-      "number": "109"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-109.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/109/high.webp",
-    "bytes": 80172
-  },
-  "ASC:110": {
-    "id": {
-      "setCode": "ASC",
-      "number": "110"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-110.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/110/high.webp",
-    "bytes": 97924
-  },
-  "ASC:122": {
-    "id": {
-      "setCode": "ASC",
-      "number": "122"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-122.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/122/high.webp",
-    "bytes": 90792
-  },
-  "ASC:150": {
-    "id": {
-      "setCode": "ASC",
-      "number": "150"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-150.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/150/high.webp",
-    "bytes": 58418
-  },
-  "ASC:151": {
-    "id": {
-      "setCode": "ASC",
-      "number": "151"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-151.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/151/high.webp",
-    "bytes": 101962
-  },
-  "ASC:153": {
-    "id": {
-      "setCode": "ASC",
-      "number": "153"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-153.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/153/high.webp",
-    "bytes": 92356
-  },
-  "ASC:154": {
-    "id": {
-      "setCode": "ASC",
-      "number": "154"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-154.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/154/high.webp",
-    "bytes": 92188
-  },
-  "ASC:158": {
-    "id": {
-      "setCode": "ASC",
-      "number": "158"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-158.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/158/high.webp",
-    "bytes": 64852
-  },
-  "ASC:159": {
-    "id": {
-      "setCode": "ASC",
-      "number": "159"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-159.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/159/high.webp",
-    "bytes": 87340
-  },
-  "ASC:16": {
-    "id": {
-      "setCode": "ASC",
-      "number": "16"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-16.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/016/high.webp",
-    "bytes": 85314
-  },
-  "ASC:211": {
-    "id": {
-      "setCode": "ASC",
-      "number": "211"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-211.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/211/high.webp",
-    "bytes": 56014
-  },
-  "BLK:53": {
-    "id": {
-      "setCode": "BLK",
-      "number": "53"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/BLK-53.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10.5b/053/high.webp",
-    "bytes": 120568
-  },
-  "CRI:77": {
-    "id": {
-      "setCode": "CRI",
-      "number": "77"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/CRI-77.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me04/077/high.webp",
-    "bytes": 51822
-  },
-  "CRI:80": {
-    "id": {
-      "setCode": "CRI",
-      "number": "80"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/CRI-80.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me04/080/high.webp",
-    "bytes": 44806
-  },
-  "DRI:102": {
-    "id": {
-      "setCode": "DRI",
-      "number": "102"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DRI-102.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/102/high.webp",
-    "bytes": 79700
-  },
-  "DRI:163": {
-    "id": {
-      "setCode": "DRI",
+      "setCode": "TWM",
       "number": "163"
     },
     "language": "pt",
-    "asset": "card-images/pt/DRI-163.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/163/high.webp",
-    "bytes": 72800
+    "asset": "card-images/pt/TWM-163.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/163/high.webp",
+    "bytes": 66618
   },
-  "DRI:93": {
-    "id": {
-      "setCode": "DRI",
-      "number": "93"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DRI-93.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/093/high.webp",
-    "bytes": 96386
-  },
-  "JTG:80": {
-    "id": {
-      "setCode": "JTG",
-      "number": "80"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/JTG-80.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv09/080/high.webp",
-    "bytes": 105204
-  },
-  "MEE:10": {
-    "id": {
-      "setCode": "MEE",
-      "number": "10"
-    },
-    "language": "pt",
-    "metadataError": "HTTP Error 404: Not Found",
-    "asset": "card-images/pt/MEE-10.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_010_R_PT_SM.png",
-    "bytes": 41533
-  },
-  "MEE:2": {
-    "id": {
-      "setCode": "MEE",
-      "number": "2"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEE-2.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_002_R_PT_SM.png",
-    "bytes": 43425
-  },
-  "MEE:3": {
-    "id": {
-      "setCode": "MEE",
-      "number": "3"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEE-3.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_003_R_PT_SM.png",
-    "bytes": 46728
-  },
-  "MEE:4": {
-    "id": {
-      "setCode": "MEE",
-      "number": "4"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEE-4.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_004_R_PT_SM.png",
-    "bytes": 43646
-  },
-  "MEE:6": {
-    "id": {
-      "setCode": "MEE",
-      "number": "6"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEE-6.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_006_R_PT_SM.png",
-    "bytes": 41040
-  },
-  "MEE:9": {
-    "id": {
-      "setCode": "MEE",
-      "number": "9"
-    },
-    "language": "pt",
-    "metadataError": "HTTP Error 404: Not Found",
-    "asset": "card-images/pt/MEE-9.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_009_R_PT_SM.png",
-    "bytes": 39820
-  },
-  "MEG:101": {
-    "id": {
-      "setCode": "MEG",
-      "number": "101"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-101.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/101/high.webp",
-    "bytes": 106972
-  },
-  "MEG:115": {
-    "id": {
-      "setCode": "MEG",
-      "number": "115"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-115.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/115/high.webp",
-    "bytes": 46798
-  },
-  "MEG:127": {
-    "id": {
-      "setCode": "MEG",
-      "number": "127"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-127.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/127/high.webp",
-    "bytes": 63056
-  },
-  "MEG:81": {
-    "id": {
-      "setCode": "MEG",
-      "number": "81"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-81.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/081/high.webp",
-    "bytes": 102842
-  },
-  "PBL:42": {
-    "id": {
-      "setCode": "PBL",
-      "number": "42"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-42.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/042/high.webp",
-    "bytes": 64772
-  },
-  "PBL:43": {
-    "id": {
-      "setCode": "PBL",
-      "number": "43"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-43.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/043/high.webp",
-    "bytes": 79748
-  },
-  "PBL:44": {
-    "id": {
-      "setCode": "PBL",
-      "number": "44"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-44.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/044/high.webp",
-    "bytes": 85618
-  },
-  "PBL:46": {
-    "id": {
-      "setCode": "PBL",
-      "number": "46"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-46.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/046/high.webp",
-    "bytes": 84920
-  },
-  "PBL:47": {
-    "id": {
-      "setCode": "PBL",
-      "number": "47"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-47.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/047/high.webp",
-    "bytes": 91078
-  },
-  "PBL:73": {
-    "id": {
-      "setCode": "PBL",
-      "number": "73"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-73.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/073/high.webp",
-    "bytes": 95176
-  },
-  "POR:71": {
-    "id": {
-      "setCode": "POR",
-      "number": "71"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-71.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/071/high.webp",
-    "bytes": 62136
-  },
-  "POR:73": {
-    "id": {
-      "setCode": "POR",
-      "number": "73"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-73.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/073/high.webp",
-    "bytes": 51674
-  },
-  "POR:77": {
-    "id": {
-      "setCode": "POR",
-      "number": "77"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-77.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/077/high.webp",
-    "bytes": 85408
-  },
-  "POR:79": {
-    "id": {
-      "setCode": "POR",
-      "number": "79"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-79.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/079/high.webp",
-    "bytes": 67366
-  },
-  "POR:84": {
-    "id": {
-      "setCode": "POR",
-      "number": "84"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-84.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/084/high.webp",
-    "bytes": 70348
-  },
-  "POR:85": {
-    "id": {
-      "setCode": "POR",
-      "number": "85"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/POR-85.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me03/085/high.webp",
-    "bytes": 59688
-  },
-  "PRE:111": {
-    "id": {
-      "setCode": "PRE",
-      "number": "111"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PRE-111.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/111/high.webp",
-    "bytes": 57484
-  },
-  "PRE:47": {
-    "id": {
-      "setCode": "PRE",
-      "number": "47"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PRE-47.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/047/high.webp",
-    "bytes": 87044
-  },
-  "PRE:48": {
-    "id": {
-      "setCode": "PRE",
-      "number": "48"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PRE-48.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/048/high.webp",
-    "bytes": 89272
-  },
-  "PRE:55": {
-    "id": {
-      "setCode": "PRE",
-      "number": "55"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PRE-55.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/055/high.webp",
-    "bytes": 120670
-  },
-  "SCR:133": {
-    "id": {
-      "setCode": "SCR",
-      "number": "133"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SCR-133.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv07/133/high.webp",
-    "bytes": 57650
-  },
-  "SCR:139": {
-    "id": {
-      "setCode": "SCR",
-      "number": "139"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SCR-139.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv07/139/high.webp",
-    "bytes": 58860
-  },
-  "SVE:14": {
-    "id": {
-      "setCode": "SVE",
-      "number": "14"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SVE-14.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/SVE/SVE_014_R_PT_SM.png",
-    "bytes": 42495
-  },
-  "SVI:198": {
-    "id": {
-      "setCode": "SVI",
-      "number": "198"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SVI-198.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv01/198/high.webp",
-    "bytes": 54496
-  },
-  "TEF:128": {
-    "id": {
-      "setCode": "TEF",
-      "number": "128"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-128.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/128/high.webp",
-    "bytes": 70862
-  },
-  "TEF:154": {
-    "id": {
-      "setCode": "TEF",
-      "number": "154"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-154.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/154/high.webp",
-    "bytes": 65272
-  },
-  "TEF:160": {
-    "id": {
-      "setCode": "TEF",
-      "number": "160"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-160.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/160/high.webp",
-    "bytes": 61548
-  },
-  "TWM:143": {
+  "TWM:165": {
     "id": {
       "setCode": "TWM",
-      "number": "143"
+      "number": "165"
     },
     "language": "pt",
-    "asset": "card-images/pt/TWM-143.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06/143/high.webp",
-    "bytes": 61964
-  },
-  "ASC:121": {
-    "id": {
-      "setCode": "ASC",
-      "number": "121"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/ASC-121.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02.5/121/high.webp",
-    "bytes": 132076
-  },
-  "DLR:84": {
-    "id": {
-      "setCode": "DLR",
-      "number": "84"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DLR-84.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me06/084/high.webp",
-    "bytes": 107850
-  },
-  "DLR:88": {
-    "id": {
-      "setCode": "DLR",
-      "number": "88"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DLR-88.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me06/088/high.webp",
-    "bytes": 90524
-  },
-  "DLR:90": {
-    "id": {
-      "setCode": "DLR",
-      "number": "90"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DLR-90.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me06/090/high.webp",
-    "bytes": 55046
-  },
-  "DLR:94": {
-    "id": {
-      "setCode": "DLR",
-      "number": "94"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DLR-94.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me06/094/high.webp",
-    "bytes": 136870
-  },
-  "DLR:95": {
-    "id": {
-      "setCode": "DLR",
-      "number": "95"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DLR-95.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me06/095/high.webp",
-    "bytes": 124986
-  },
-  "DRI:39": {
-    "id": {
-      "setCode": "DRI",
-      "number": "39"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DRI-39.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/039/high.webp",
-    "bytes": 95888
-  },
-  "MEE:11": {
-    "id": {
-      "setCode": "MEE",
-      "number": "11"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEE-11.webp",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_011_R_PT_SM.png",
-    "bytes": 34845
-  },
-  "MEG:104": {
-    "id": {
-      "setCode": "MEG",
-      "number": "104"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/MEG-104.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/104/high.webp",
-    "bytes": 99274
-  },
-  "PFL:14": {
-    "id": {
-      "setCode": "PFL",
-      "number": "14"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PFL-14.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me02/014/high.webp",
-    "bytes": 104946
-  },
-  "SCR:131": {
-    "id": {
-      "setCode": "SCR",
-      "number": "131"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SCR-131.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv07/131/high.webp",
-    "bytes": 71482
-  },
-  "SSP:56": {
-    "id": {
-      "setCode": "SSP",
-      "number": "56"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SSP-56.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08/056/high.webp",
-    "bytes": 81170
-  },
-  "SSP:76": {
-    "id": {
-      "setCode": "SSP",
-      "number": "76"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SSP-76.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08/076/high.webp",
-    "bytes": 66446
-  },
-  "SVI:176": {
-    "id": {
-      "setCode": "SVI",
-      "number": "176"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SVI-176.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv01/176/high.webp",
-    "bytes": 51538
-  },
-  "TEF:145": {
-    "id": {
-      "setCode": "TEF",
-      "number": "145"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-145.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/145/high.webp",
-    "bytes": 74468
-  },
-  "TEF:152": {
-    "id": {
-      "setCode": "TEF",
-      "number": "152"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-152.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/152/high.webp",
-    "bytes": 53038
-  },
-  "TEF:25": {
-    "id": {
-      "setCode": "TEF",
-      "number": "25"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-25.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/025/high.webp",
-    "bytes": 104686
-  },
-  "TWM:25": {
-    "id": {
-      "setCode": "TWM",
-      "number": "25"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TWM-25.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06/025/high.webp",
-    "bytes": 115048
-  },
-  "TWM:64": {
-    "id": {
-      "setCode": "TWM",
-      "number": "64"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TWM-64.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06/064/high.webp",
-    "bytes": 124128
-  },
-  "30C:66": {
-    "id": {
-      "setCode": "30C",
-      "number": "66"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/30C-66.webp",
-    "url": "https://assets.tcgdex.net/pt/me/30th/066/high.webp",
-    "bytes": 74664
-  },
-  "CRI:61": {
-    "id": {
-      "setCode": "CRI",
-      "number": "61"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/CRI-61.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me04/061/high.webp",
-    "bytes": 90348
-  },
-  "DRI:78": {
-    "id": {
-      "setCode": "DRI",
-      "number": "78"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/DRI-78.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv10/078/high.webp",
-    "bytes": 82804
-  },
-  "PBL:33": {
-    "id": {
-      "setCode": "PBL",
-      "number": "33"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-33.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/033/high.webp",
-    "bytes": 83230
-  },
-  "PBL:34": {
-    "id": {
-      "setCode": "PBL",
-      "number": "34"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-34.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/034/high.webp",
-    "bytes": 97598
-  },
-  "PBL:39": {
-    "id": {
-      "setCode": "PBL",
-      "number": "39"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-39.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/039/high.webp",
-    "bytes": 81076
-  },
-  "PBL:5": {
-    "id": {
-      "setCode": "PBL",
-      "number": "5"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-5.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/005/high.webp",
-    "bytes": 87118
-  },
-  "PBL:6": {
-    "id": {
-      "setCode": "PBL",
-      "number": "6"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/PBL-6.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me05/006/high.webp",
-    "bytes": 104640
-  },
-  "SCR:57": {
-    "id": {
-      "setCode": "SCR",
-      "number": "57"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SCR-57.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv07/057/high.webp",
-    "bytes": 59084
-  },
-  "SCR:58": {
-    "id": {
-      "setCode": "SCR",
-      "number": "58"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SCR-58.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv07/058/high.webp",
-    "bytes": 81758
-  },
-  "SFA:47": {
-    "id": {
-      "setCode": "SFA",
-      "number": "47"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SFA-47.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/047/high.webp",
-    "bytes": 80416
-  },
-  "SFA:54": {
-    "id": {
-      "setCode": "SFA",
-      "number": "54"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/SFA-54.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv06.5/054/high.webp",
-    "bytes": 61038
-  },
-  "TEF:147": {
-    "id": {
-      "setCode": "TEF",
-      "number": "147"
-    },
-    "language": "pt",
-    "asset": "card-images/pt/TEF-147.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv05/147/high.webp",
-    "bytes": 71552
+    "asset": "card-images/pt/TWM-165.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/165/high.webp",
+    "bytes": 72132
   },
   "TWM:166": {
     "id": {
@@ -2264,44 +2464,74 @@
     "url": "https://assets.tcgdex.net/pt/sv/sv06/167/high.webp",
     "bytes": 79250
   },
-  "PRE:102": {
+  "TWM:18": {
     "id": {
-      "setCode": "PRE",
-      "number": "102"
+      "setCode": "TWM",
+      "number": "18"
     },
     "language": "pt",
-    "asset": "card-images/pt/PRE-102.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/102/high.webp",
-    "bytes": 69790
+    "asset": "card-images/pt/TWM-18.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/018/high.webp",
+    "bytes": 88152
   },
-  "MEG:173": {
+  "TWM:25": {
     "id": {
-      "setCode": "MEG",
-      "number": "173"
+      "setCode": "TWM",
+      "number": "25"
     },
     "language": "pt",
-    "asset": "card-images/pt/MEG-173.webp",
-    "url": "https://assets.tcgdex.net/pt/me/me01/173/high.webp",
-    "bytes": 50102
+    "asset": "card-images/pt/TWM-25.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/025/high.webp",
+    "bytes": 115048
   },
-  "PRE:117": {
+  "TWM:64": {
     "id": {
-      "setCode": "PRE",
-      "number": "117"
+      "setCode": "TWM",
+      "number": "64"
     },
     "language": "pt",
-    "asset": "card-images/pt/PRE-117.webp",
-    "url": "https://assets.tcgdex.net/pt/sv/sv08.5/117/high.webp",
-    "bytes": 71664
+    "asset": "card-images/pt/TWM-64.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/064/high.webp",
+    "bytes": 124128
   },
-  "MEE:1": {
+  "TWM:95": {
     "id": {
-      "setCode": "MEE",
-      "number": "1"
+      "setCode": "TWM",
+      "number": "95"
     },
     "language": "pt",
-    "asset": "card-images/pt/MEE-1.png",
-    "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/MEE/MEE_001_R_PT_LG.png",
-    "bytes": 96920
+    "asset": "card-images/pt/TWM-95.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv06/095/high.webp",
+    "bytes": 76842
+  },
+  "WHT:69": {
+    "id": {
+      "setCode": "WHT",
+      "number": "69"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/WHT-69.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10.5w/069/high.webp",
+    "bytes": 85720
+  },
+  "WHT:84": {
+    "id": {
+      "setCode": "WHT",
+      "number": "84"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/WHT-84.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10.5w/084/high.webp",
+    "bytes": 57742
+  },
+  "WHT:86": {
+    "id": {
+      "setCode": "WHT",
+      "number": "86"
+    },
+    "language": "pt",
+    "asset": "card-images/pt/WHT-86.webp",
+    "url": "https://assets.tcgdex.net/pt/sv/sv10.5w/086/high.webp",
+    "bytes": 77010
   }
 }

@@ -3,7 +3,7 @@ package br.com.solotrainer.ui
 import br.com.solotrainer.presentation.BotTurnNarrative
 
 import android.content.Context
-import android.media.AudioAttributes
+import android.media.AudioManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.compose.foundation.layout.Arrangement
@@ -36,8 +36,7 @@ internal fun speechChunks(text: String, limit: Int = 2000): List<String> {
 
 /** Preserve a Portuguese voice already selected by the device; never choose a vendor voice. */
 internal fun prepareSystemSpeech(engine: TextToSpeech): Boolean {
-    engine.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+    engine.setAudioAttributes(systemSpeechAudioAttributes())
     return engine.voice?.locale?.language == "pt" ||
         engine.setLanguage(Locale("pt", "BR")) >= TextToSpeech.LANG_AVAILABLE
 }
@@ -46,6 +45,7 @@ internal fun prepareSystemSpeech(engine: TextToSpeech): Boolean {
 @Composable
 internal fun BotTurnNarrator(message: String, voice: Boolean, setVoice: (Boolean) -> Unit, compact: Boolean = false) {
     val context = LocalContext.current
+    val focus=remember(context.applicationContext){BotSpeechAudioFocus(context.applicationContext.getSystemService(AudioManager::class.java))}
     val localize = LocalCardText.current
     val spoken = remember(message, localize) { BotTurnNarrative.format(localize(message)) }
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
@@ -57,6 +57,7 @@ internal fun BotTurnNarrator(message: String, voice: Boolean, setVoice: (Boolean
     fun stop() {
         batch.set(null); lastId.set(null)
         speech?.stop()
+        focus.release()
         MusicDucking.voiceIsSpeaking = false
     }
     fun speak() {
@@ -68,11 +69,19 @@ internal fun BotTurnNarrator(message: String, voice: Boolean, setVoice: (Boolean
         }
         val chunks = speechChunks(spoken, minOf(2000, TextToSpeech.getMaxSpeechInputLength()))
         if (chunks.isEmpty()) return
+        if(!focus.acquire {
+                stop()
+                error="Leitura interrompida porque outro áudio pediu prioridade. Use Ouvir novamente."
+            }) {
+            error="Não foi possível obter prioridade de áudio. Tente Ouvir novamente com o aplicativo aberto."
+            return
+        }
         val prefix = "bot-turn-${System.nanoTime()}-"
         batch.set(prefix); lastId.set(prefix + chunks.lastIndex)
         MusicDucking.voiceIsSpeaking = true
         error = null
         for ((index, chunk) in chunks.withIndex()) {
+            if(batch.get()!=prefix)break
             if (engine.speak(chunk, if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD,
                     null, prefix + index) == TextToSpeech.ERROR) {
                 stop()
@@ -95,18 +104,22 @@ internal fun BotTurnNarrator(message: String, voice: Boolean, setVoice: (Boolean
                 if (current(utteranceId)) MusicDucking.voiceIsSpeaking = true
             }
             override fun onDone(utteranceId: String?) {
-                if (utteranceId == lastId.get()) MusicDucking.voiceIsSpeaking = false
+                if (current(utteranceId) && utteranceId == lastId.get()) {
+                    batch.set(null);lastId.set(null)
+                    focus.release()
+                    MusicDucking.voiceIsSpeaking = false
+                }
             }
             @Deprecated("Android old TTS callback")
             override fun onError(utteranceId: String?) {
                 if (current(utteranceId)) {
-                    MusicDucking.voiceIsSpeaking = false
+                    stop()
                     error = "A voz padrão do aparelho falhou. O resumo escrito continua disponível."
                 }
             }
             override fun onError(utteranceId: String?, errorCode: Int) { onError(utteranceId) }
             override fun onStop(utteranceId: String?, interrupted: Boolean) {
-                if (current(utteranceId)) MusicDucking.voiceIsSpeaking = false
+                if (current(utteranceId)) stop()
             }
         })
         speech = engine
@@ -114,6 +127,7 @@ internal fun BotTurnNarrator(message: String, voice: Boolean, setVoice: (Boolean
             alive = false
             batch.set(null); lastId.set(null)
             engine.stop(); engine.shutdown()
+            focus.release()
             MusicDucking.voiceIsSpeaking = false
             speech = null; ready = false
         }

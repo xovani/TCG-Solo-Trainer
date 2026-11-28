@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -22,7 +23,8 @@ internal fun CompactBattleTable(state: GameState, onHumanPokemon: (PokemonInPlay
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val config = LocalConfiguration.current
-            val profile = MatchDisplayProfile.forWindow(config.smallestScreenWidthDp, config.screenWidthDp, config.screenHeightDp)
+            val viewport=LocalMatchViewport.current
+            val profile = MatchDisplayProfile.forWindow(minOf(config.smallestScreenWidthDp,maxWidth.value.toInt()),maxWidth.value.toInt(),viewport.height.takeIf{it>0}?.toInt() ?: config.screenHeightDp)
             val humanTap = if (state.actingPlayer == PlayerId.HUMAN && state.result == null) onHumanPokemon else null
             if (profile.phone) {
                 Column(Modifier.fillMaxWidth().testTag("phone-battle-table"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -69,6 +71,11 @@ private fun CompactBoard(
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
         containerColor = if (bot) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerHigh
     )) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val viewport=LocalMatchViewport.current
+        val configuration=LocalConfiguration.current
+        val extra=RulesSupport.inPlay(board).maxOfOrNull{p->pokemonPublicStatuses(state,p).map{it.label}.distinct().size+(if(p.tool!=null)2 else 0)} ?: 0
+        val sizes=boardCardMetrics(maxWidth.value,viewport.height.takeIf{it>0} ?: (configuration.screenHeightDp-120).toFloat(),2,RulesSupport.benchLimit(state,player),LocalDensity.current.fontScale,extra)
         Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(if (bot) "🤖 BOT" else "🃏 MINHA MESA", style = MaterialTheme.typography.titleSmall,
@@ -78,15 +85,15 @@ private fun CompactBoard(
                     style = MaterialTheme.typography.labelSmall)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
-                Column(Modifier.width(108.dp)) {
+                Column(Modifier.width(sizes.activeWidth.dp)) {
                     Text("Ativo", style = MaterialTheme.typography.labelSmall)
-                    CompactPokemon(board.active, state, name, tap, 106.dp, 120.dp)
+                    CompactPokemon(board.active, state, name, tap, sizes.activeWidth.dp, sizes.activeHeight.dp)
                 }
                 Column(Modifier.weight(1f)) {
                     Text("Banco ${board.bench.size}/${RulesSupport.benchLimit(state,player)}", style = MaterialTheme.typography.labelSmall)
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         repeat(RulesSupport.benchLimit(state,player)) { index ->
-                            CompactPokemon(board.bench.getOrNull(index), state, name, tap, 76.dp, 84.dp, (index+1).toString())
+                            CompactPokemon(board.bench.getOrNull(index), state, name, tap, sizes.benchWidth.dp, sizes.benchHeight.dp, (index+1).toString())
                         }
                     }
                 }
@@ -95,6 +102,7 @@ private fun CompactBoard(
                 Text("Descarte ${board.discard.size} · Zona Perdida ${board.lostZone.size}", style = MaterialTheme.typography.labelSmall)
                 if (bot) Text("Mão oculta", style = MaterialTheme.typography.labelSmall)
             }
+        }
         }
     }
 }
@@ -117,10 +125,11 @@ private fun CompactPokemon(
         Text(name(pokemon.cardId), style = MaterialTheme.typography.labelSmall,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         // Artwork is still independently zoomable, as in previous releases.
-        CardArtwork(pokemon.cardId, false, artHeight)
+        CardArtwork(pokemon.cardId, false, artHeight, pokemon=pokemon, state=state)
         val hp = RulesSupport.definition(state, pokemon.cardId)?.hp
         Text("${pokemon.damage}/${hp ?: "?"} dano/HP", style = MaterialTheme.typography.labelSmall)
         EnergyTypeBadges(state, pokemon)
+            PokemonTableStatus(state,pokemon)
         if (tap != null) TextButton(onClick = { tap(pokemon) }, contentPadding = PaddingValues(0.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 32.dp)) { Text("Ações", style = MaterialTheme.typography.labelSmall) }
     }

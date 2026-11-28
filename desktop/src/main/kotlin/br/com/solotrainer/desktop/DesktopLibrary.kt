@@ -17,7 +17,7 @@ import br.com.solotrainer.domain.*
 /** Preserve library ordering and the user's saved identity/name for an identical preset. */
 internal fun availableDecks(native:List<Deck>,custom:List<Deck>):List<Deck> =
     (native.map{preset->custom.firstOrNull{DeckLibrary.fingerprint(it)==DeckLibrary.fingerprint(preset)} ?: preset}+custom)
-        .distinctBy(DeckLibrary::fingerprint)
+        .filterNot(DeckLibrary::isRetired).distinctBy(DeckLibrary::fingerprint)
 
 @Composable internal fun DesktopLibrary(m:DesktopMatch,custom:List<Deck>,enabled:Boolean,onCard:(CardId)->Unit,onKnowledge:()->Unit,onImport:()->Unit) {
     val decks=availableDecks(m.library.decks,custom)

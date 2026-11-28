@@ -29,6 +29,7 @@ data class SetupForm(
     val virtualOpening: VirtualSessionSetup.Opening? = null,
     val humanMulligans: Int = 0,
     val humanDeckId: String? = null, val botDeckId: String? = null,
+    val preparedBotDeckId:String?=null,
     val humanActive: CardId? = null,
     val first: PlayerId = PlayerId.HUMAN,
     val checked: Set<Int> = emptySet(),
@@ -66,7 +67,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     val catalogMessage = catalogMessageState.asStateFlow()
     private val activeKnowledge = knowledge?.active ?: flowOf(emptyList())
     val decks = combine(local.decks, identities, activeKnowledge) { list, refs, revisions ->
-        list.map { KnowledgeCardResolver.resolve(it, refs, revisions) }
+        list.filterNot(DeckLibrary::isRetired).map { KnowledgeCardResolver.resolve(it, refs, revisions) }
     }.flowOn(Dispatchers.Default).catch { report(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val sessions = local.sessions.catch { report(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     private val input = MutableStateFlow("")
@@ -279,10 +280,15 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
     fun selectTrainingMode(mode: TrainingMode) {
         if (!busy.value && setup.value.trainingMode != mode) setupState.value = SetupForm(trainingMode = mode)
     }
-    fun prepareVirtualBot() = work {
-        val form = setup.value
+    fun prepareVirtualBot() = work {prepareVirtualOpening(setup.value)}
+    fun selectRandomBot() = work {
+        val form=setup.value.copy(trainingMode=TrainingMode.VIRTUAL,botDeckId=RandomOpponent.OPTION_ID,preparedBotDeckId=null,virtualOpening=null,checked=emptySet(),humanExtraDraws=0)
+        setupState.value=form
+        prepareVirtualOpening(form)
+    }
+    private suspend fun prepareVirtualOpening(form:SetupForm) {
         require(form.trainingMode != TrainingMode.SOLO_GUIDED)
-        val bot = decks.value.firstOrNull { it.id == form.botDeckId } ?: error("Selecione o deck do BOT.")
+        val bot = if(form.botDeckId==RandomOpponent.OPTION_ID)RandomOpponent.choose(decks.value,java.security.SecureRandom().nextLong()) else decks.value.firstOrNull { it.id == form.botDeckId } ?: error("Selecione o deck do BOT.")
         require(form.virtualOpening == null) { "A preparação já foi sorteada." }
         val revisions = knowledge?.current().orEmpty()
         val selected = listOfNotNull(decks.value.firstOrNull { it.id == form.humanDeckId }, bot)
@@ -291,13 +297,13 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
             val snapshot = SessionEffectKnowledge.capture(selected, identities.value)
             VirtualSessionSetup.opening(selected.last(), java.security.SecureRandom().nextLong(), snapshot)
         }
-        setupState.value = form.copy(virtualOpening = opening)
+        setupState.value = form.copy(virtualOpening = opening,preparedBotDeckId=bot.id)
     }
     fun startGame() = work {
         require(preferences.value.mode == BotMode.OFFLINE) { "BOT com IA indisponível: nenhum backend configurado." }
         val form = setup.value
         val selectedHuman = decks.value.firstOrNull { it.id == form.humanDeckId } ?: error("Selecione o deck do jogador.")
-        val selectedBot = decks.value.firstOrNull { it.id == form.botDeckId } ?: error("Selecione o deck do BOT.")
+        val selectedBot = decks.value.firstOrNull { it.id == (if(form.botDeckId==RandomOpponent.OPTION_ID)form.preparedBotDeckId else form.botDeckId) } ?: error("Selecione o deck do BOT.")
         val revisions = if (form.trainingMode != TrainingMode.SOLO_GUIDED) knowledge?.current().orEmpty() else emptyList()
         val human = KnowledgeCardResolver.resolve(selectedHuman, identities.value, revisions)
         val bot = KnowledgeCardResolver.resolve(selectedBot, identities.value, revisions)
@@ -320,7 +326,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
             form.humanActive ?: error("Informe o Ativo do jogador."), form.humanBench,
             form.virtualOpening ?: error("Prepare o baralho virtual do BOT."), form.checked, now, form.humanMulligans, form.humanExtraDraws,
             SessionEffectKnowledge.capture(listOf(human, bot), identities.value, form.virtualOpening?.knowledge)) }
-        val configured = session.copy(botStrategy = BotStrategyConfig.forDeck(session.botDeck), botAutopilot = form.botAutopilot || form.trainingMode == TrainingMode.VIRTUAL, botVirtual = form.trainingMode == TrainingMode.VIRTUAL)
+        val configured = session.copy(botDeckHidden=form.botDeckId==RandomOpponent.OPTION_ID,botStrategy = BotStrategyConfig.forDeck(session.botDeck), botAutopilot = form.botAutopilot || form.trainingMode == TrainingMode.VIRTUAL, botVirtual = form.trainingMode == TrainingMode.VIRTUAL)
         val ready = configured.copy(state = withContext(Dispatchers.Default) { SelectedRulesEngine(System::currentTimeMillis, ::id).advanceVirtual(configured.state) })
         VirtualBot.validate(ready.state)
         local.save(ready); activeState.value = ready; decisionState.value = null

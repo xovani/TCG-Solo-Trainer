@@ -1,0 +1,28 @@
+Pokémon: 20
+4 Ogerpon Máscara Turquesa ex TWM 25
+2 Chikorita ASC 8
+2 Bayleef MEG 9
+2 Meganium MEG 10
+2 Applin SCR 12
+2 Dipplin TWM 18
+2 Hydrapple ex SCR 14
+2 Meowth ex POR 62
+1 Fezandipiti ex ASC 142
+1 Celebi MEG 12
+
+Treinador: 26
+4 Determinação da Lílian MEG 119
+3 Ordem da Chefia MEG 114
+2 Dawn PFL 87
+1 Juiz POR 76
+1 Ajuda da Vitória TWM 155
+4 Kit Caça-inseto TWM 143
+3 Ultra Bola MEG 131
+2 Poké Tablet POR 81
+1 Maca Noturna ASC 196
+1 Recolhida Ciclone TWM 162
+4 Floresta da Vitalidade MEG 117
+
+Energia: 14
+14 Energia Planta MEE 9
+Total Cards: 60

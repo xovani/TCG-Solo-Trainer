@@ -41,7 +41,6 @@ internal fun EnergyTypeBadges(state: GameState, pokemon: PokemonInPlay) {
                     fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 2.dp))
             }
         }
-        if (pokemon.tool != null) Text("🧰", style = MaterialTheme.typography.labelSmall)
     }
 }
 

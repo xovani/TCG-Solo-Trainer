@@ -32,11 +32,11 @@ class DesktopMatch(private val store:DesktopStore,
     fun ready(deck:Deck)=runCatching {val d=resolve(deck);SessionEffectKnowledge.capture(listOf(d),identities).lookup.supports(d)}.getOrDefault(false)
     fun opening(bot:Deck,seed:Long):VirtualSessionSetup.Opening {val d=resolve(bot);return VirtualSessionSetup.opening(d,seed,SessionEffectKnowledge.capture(listOf(d),identities))}
     fun create(human:Deck,bot:Deck,difficulty:Difficulty,first:PlayerId,active:CardId,bench:List<CardId>,
-        opening:VirtualSessionSetup.Opening,mode:TrainingMode,checked:Set<Int>,humanMulligans:Int=0,humanExtra:Int=0):TrainingSession {
+        opening:VirtualSessionSetup.Opening,mode:TrainingMode,checked:Set<Int>,humanMulligans:Int=0,humanExtra:Int=0,hidden:Boolean=false):TrainingSession {
         require(mode!=TrainingMode.SOLO_GUIDED)
         val knowledge=SessionEffectKnowledge.capture(listOf(resolve(human),resolve(bot)),identities,opening.knowledge)
         val s=VirtualSessionSetup.create(UUID.randomUUID().toString(),resolve(human),resolve(bot),difficulty,first,active,bench,opening,checked,clock(),humanMulligans,humanExtra,knowledge)
-            .copy(botVirtual=mode==TrainingMode.VIRTUAL,botAutopilot=true,botStrategy=BotStrategyConfig.forDeck(bot))
+            .copy(botDeckHidden=hidden,botVirtual=mode==TrainingMode.VIRTUAL,botAutopilot=true,botStrategy=BotStrategyConfig.forDeck(bot))
         return persist(s.copy(state=engine.advanceVirtual(s.state)))
     }
     fun createGuided(human:Deck,bot:Deck,difficulty:Difficulty,first:PlayerId,humanActive:CardId,botActive:CardId,
