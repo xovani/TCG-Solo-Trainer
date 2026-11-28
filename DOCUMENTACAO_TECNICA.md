@@ -12,14 +12,15 @@ Esta página reúne as instruções para trabalhar com o código-fonte, a organi
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Arquitetura multiplataforma](docs/ARQUITETURA_MULTIPLATAFORMA.md)
 - [Compatibilidade entre plataformas](docs/MATRIZ_COMPATIBILIDADE.md)
+- [Formatos MD1/MD3, placar e prorrogação](docs/MD1_MD3_02038.md)
 - [Mesa, cronômetro e transferências](docs/MESA_CRONOMETRO_02035.md)
 - [Histórico técnico de desenvolvimento](#histórico-técnico-de-desenvolvimento)
 
 ## Versões e integridade dos pacotes
 
-Android **0.20.37 / código 68** e Windows **0.2.22**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
+Android **0.20.38 / código 69** e Windows **0.2.23**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
 
-Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.37 + Windows 0.2.22](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.37-windows-0.2.22). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.37-windows-0.2.22/SHA256SUMS.txt).
+Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.38 + Windows 0.2.23](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.38-windows-0.2.23). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.38-windows-0.2.23/SHA256SUMS.txt).
 
 O motor cobre as cartas e os efeitos implementados; não representa todas as cartas e interações de Pokémon TCG. BOT Autônomo e Solo Guiado são modalidades distintas. No Solo Guiado, a resolução das jogadas físicas cabe ao jogador.
 
@@ -50,6 +51,15 @@ O banco Android e o banco Windows são separados. Transferências usam os format
 Projeto independente, sem afiliação à Pokémon. Cartas, imagens e marcas pertencem aos respectivos titulares. As dependências de terceiros mantêm suas próprias licenças; veja também a documentação do Piper.
 
 ---
+
+## Android0.20.38/69 e Windows0.2.23 — MD1/MD3 (28/11/2026)
+
+**Entregue.** Escolha do formato na preparação nas duas plataformas. MD1: 30 minutos, encerramento imediato por Prêmios conquistados e empate se iguais, sem prorrogação. MD3: 50 minutos compartilhados entre até três jogos, encerrando antes com duas vitórias; placar JOGADOR X BOT junto do relógio. Somente MD3 recebe turno atual0 mais três turnos extras, limitados a dez minutos ativos adicionais. No corte, compara os Prêmios conquistados no jogo atual. Cada jogo tem histórico próprio e continuação transacional com mesmos decks/dificuldade. Partidas antigas mantêm o comportamento anterior.
+
+**Validação:** três casos selecionados aprovados, zero falhas/erros/ignorados (12.432s); compilação final 10m 32s. APK0.20.38/69 instalado no Tab S7 FE. Seleção MD1/MD3 conferida na preparação, sem iniciar jogos ou executar ações. Todas as tabelas e preferências idênticas antes/depois da instalação e navegação. Room3/SQLiteDesktop2, efeitos de cartas, estratégia, corpus19decks/253referências/imagens, áudio e organização da mesa preservados. Não houve suíte completa, partida física de prorrogação ou teste de GUI/instalação Windows.
+
+APK: artifacts/releases/solo-trainer-0.20.38.apk. Windows0.2.23: instalador eZIP completo com Piper/Faber em artifacts/releases/desktop-0.2.23. Backup verificado948arquivos e releases anteriores preservados. Relatório docs/MD1_MD3_02038.md; manifesto, hashes e evidências em artifacts/validation/match-series. Blocos abaixo são históricos.
+
 
 ## Histórico técnico de desenvolvimento
 
