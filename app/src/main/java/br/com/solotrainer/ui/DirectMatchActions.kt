@@ -28,7 +28,7 @@ internal fun DirectMatchActions(
     val layout=LocalAndroidBenchLayout.current
     val candidates = choices.distinctBy { it.id }.filter { choice ->
         if (choice.action is GameAction.EndTurn) return@filter false
-        targetPokemonId == null || when (val action = choice.action) {
+        targetPokemonId == null || showResolutionTools || when (val action = choice.action) {
             is GameAction.Evolve -> action.pokemonId == targetPokemonId
             is GameAction.ReportAttachEnergy -> action.pokemonId == targetPokemonId
             is GameAction.ReportEnergy -> action.pokemonId == targetPokemonId
@@ -40,8 +40,8 @@ internal fun DirectMatchActions(
             else -> false
         }
     }
-    var group by remember(state.id, targetPokemonId) { mutableStateOf("Todas") }
-    var trainerGroup by remember(state.id,targetPokemonId){mutableStateOf("Todas")}
+    var group by remember(state.id, targetPokemonId, showResolutionTools, state.effects.firstOrNull()?.kind) { mutableStateOf("Todas") }
+    var trainerGroup by remember(state.id,targetPokemonId,showResolutionTools){mutableStateOf("Todas")}
     var details by remember(state, targetPokemonId) { mutableStateOf<String?>(null) }
     val groups = (candidates.map { directCategory(it.action, state) } +
         if (showResolutionTools) listOf("Resolver") else emptyList()).distinct()

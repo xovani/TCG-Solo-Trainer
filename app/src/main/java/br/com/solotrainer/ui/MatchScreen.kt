@@ -202,6 +202,7 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
             val modernActions = workspace.panel == MatchPanel.ACTIONS &&
                 state.result == null && session.botAcknowledgement == null
             val needsResolution = state.effects.isNotEmpty() || state.pendingManualEffect != null ||
+                state.board(state.actingPlayer).active == null ||
                 state.prizesDue > 0 || state.turn.drawPending ||
                 state.pendingEffectDraws > 0 || state.betweenTurns && state.checkupPending ||
                 state.realRules && !state.humanHandCountKnown ||
@@ -213,10 +214,10 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
                     Text("Minha jogada", style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary)
                     Box(Modifier.weight(1f)) {
-                        DirectMatchActions(state, if(vacantBenchOnly) directHumanChoices.filter{it.action is GameAction.ReportPlayBasic} else directHumanChoices, busy, selectedPokemonId,
+                        DirectMatchActions(state, if(vacantBenchOnly && !needsResolution) directHumanChoices.filter{it.action is GameAction.ReportPlayBasic} else directHumanChoices, busy, selectedPokemonId.takeUnless { needsResolution },
                             { selectedPokemonId = null; selectedBenchSlot=null;vacantBenchOnly=false },
-                            emptyBenchSlot=selectedBenchSlot,
-                            placementOnly=vacantBenchOnly,
+                            emptyBenchSlot=selectedBenchSlot.takeUnless { needsResolution },
+                            placementOnly=vacantBenchOnly && !needsResolution,
                             selectBenchSlot={selectedBenchSlot=it;selectedPokemonId=null},
                             showResolutionTools = needsResolution,
                             resolutionContent = { matchControls() }

@@ -69,6 +69,19 @@ internal fun actionChoices(state:GameState,actions:List<LegalAction>):List<Legal
     if(play?.cardId?.let{state.cardLookup.find(it)?.trainerKind}=="Tool")"tool:${play.cardId}:${play.handIndex}" else candidate.id
 }
 
+/** Presentation filters must never hide the next mandatory resolution. */
+internal fun desktopResolutionPending(state:GameState):Boolean =
+    state.effects.isNotEmpty() || state.pendingManualEffect!=null || state.prizesDue>0 ||
+    state.turn.drawPending || state.pendingEffectDraws>0 || !state.humanHandCountKnown ||
+    state.board(state.actingPlayer).active==null || state.betweenTurns && state.checkupPending
+
+internal fun desktopVisibleActions(state:GameState,actions:List<LegalAction>,group:String,query:String,
+    title:(LegalAction)->String):List<LegalAction> {
+    val resolving=desktopResolutionPending(state)
+    return actionChoices(state,actions).filter{resolving ||
+        (group=="Todas" || actionGroup(it.action)==group) && title(it).contains(query,true)}
+}
+
 @Composable internal fun DesktopActions(m:DesktopMatch,s:TrainingSession,enabled:Boolean,human:(String)->Unit,propose:()->Unit,confirm:()->Unit,ack:()->Unit,checkup:()->Unit,
     onCard:(CardId)->Unit,onSpeak:(String)->Unit,
     change:(suspend (DesktopMatch,TrainingSession)->TrainingSession)->Unit,narrationStatus:@Composable ()->Unit={}) {
@@ -118,16 +131,19 @@ internal fun actionChoices(state:GameState,actions:List<LegalAction>):List<Legal
         }
         var group by remember(s.state.id){mutableStateOf("Todas")};var query by remember{mutableStateOf("")}
         var selection by remember(s.state){mutableStateOf<LegalAction?>(null)}
+        val resolving=desktopResolutionPending(s.state)
+        val visibleActions=desktopVisibleActions(s.state,actions,group,query){actionTitle(s.state,it,m)}
         val targets=selection?.let{toolTargets(s.state,it,actions)}.orEmpty()
         var targetMenu by remember(s.state){mutableStateOf(false)}
         Text("MINHA JOGADA",style=MaterialTheme.typography.titleMedium)
-        OutlinedTextField(query,{query=it},label={Text("Buscar ação ou carta")},singleLine=true,modifier=Modifier.fillMaxWidth())
+        OutlinedTextField(if(resolving)"" else query,{query=it},enabled=enabled && !resolving,label={Text("Buscar ação ou carta")},singleLine=true,modifier=Modifier.fillMaxWidth())
+        if(resolving)Text("Resolução pendente: todas as opções disponíveis estão visíveis. Os filtros voltam ao concluir.",style=MaterialTheme.typography.bodySmall)
         val categories=listOf("Todas","Pokémon","Energias","Treinadores","Habilidades","Ataques","Resolver","Outras")
         val available=actions.map{actionGroup(it.action)}.toSet()
         LaunchedEffect(available){if(group!="Todas" && group !in available)group="Todas"}
         Text("CATEGORIAS",color=tablePurple,style=MaterialTheme.typography.labelLarge)
         categories.chunked(2).forEach{row->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-            row.forEach{category->FilterChip(selected=group==category,onClick={group=category;selection=null},enabled=enabled && (category=="Todas" || category in available),label={Text(category)},modifier=Modifier.weight(1f))}
+            row.forEach{category->FilterChip(selected=(if(resolving)"Todas" else group)==category,onClick={group=category;selection=null},enabled=enabled && !resolving && (category=="Todas" || category in available),label={Text(category)},modifier=Modifier.weight(1f))}
         }}
         Text("AÇÕES DISPONÍVEIS",color=tablePurple,style=MaterialTheme.typography.labelLarge)
         selection?.let{chosen->
@@ -143,7 +159,7 @@ internal fun actionChoices(state:GameState,actions:List<LegalAction>):List<Legal
         }
         LazyColumn(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)) {
             if(selection==null) {
-                items(actionChoices(s.state,actions).filter{(group=="Todas" || actionGroup(it.action)==group) && actionTitle(s.state,it,m).contains(query,true)},key={it.id}){a->
+                items(visibleActions,key={it.id}){a->
                     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
                         OutlinedButton(enabled=enabled,onClick={
                             if(toolTargets(s.state,a,actions).isNotEmpty()){selection=a;targetMenu=true}
