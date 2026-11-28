@@ -12,15 +12,17 @@ Esta página reúne as instruções para trabalhar com o código-fonte, a organi
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Arquitetura multiplataforma](docs/ARQUITETURA_MULTIPLATAFORMA.md)
 - [Compatibilidade entre plataformas](docs/MATRIZ_COMPATIBILIDADE.md)
+- [Android: retomada de resoluções](docs/ANDROID_02039_RESOLUCOES.md)
+- [Windows: filtros de resoluções pendentes](docs/WINDOWS_0224_RESOLUCOES.md)
 - [Formatos MD1/MD3, placar e prorrogação](docs/MD1_MD3_02038.md)
 - [Mesa, cronômetro e transferências](docs/MESA_CRONOMETRO_02035.md)
 - [Histórico técnico de desenvolvimento](#histórico-técnico-de-desenvolvimento)
 
 ## Versões e integridade dos pacotes
 
-Android **0.20.38 / código 69** e Windows **0.2.23**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
+Android **0.20.39 / código 70** e Windows **0.2.24**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
 
-Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.38 + Windows 0.2.23](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.38-windows-0.2.23). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.38-windows-0.2.23/SHA256SUMS.txt).
+Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.39 + Windows 0.2.24](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.39-windows-0.2.24). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.39-windows-0.2.24/SHA256SUMS.txt).
 
 O motor cobre as cartas e os efeitos implementados; não representa todas as cartas e interações de Pokémon TCG. BOT Autônomo e Solo Guiado são modalidades distintas. No Solo Guiado, a resolução das jogadas físicas cabe ao jogador.
 
@@ -51,6 +53,23 @@ O banco Android e o banco Windows são separados. Transferências usam os format
 Projeto independente, sem afiliação à Pokémon. Cartas, imagens e marcas pertencem aos respectivos titulares. As dependências de terceiros mantêm suas próprias licenças; veja também a documentação do Piper.
 
 ---
+
+## Windows 0.2.24 — filtros em resoluções pendentes (28/11/2026)
+
+**Entregue.** Resoluções pendentes ignoram busca textual e categoria antigas. Durante a pendência, os filtros ficam suspensos e a lista apresenta todas as opções legais; ao concluir, a busca normal volta. Proteção inclui descarte/escolhas, compra, Prêmios, promoção e demais pendências reconhecidas. Nenhuma nova ação ou efeito é inventado. Android0.20.39/70, shared, executores, estratégia, bancoSQLite2, MD1/MD3, áudio e corpus preservados.
+
+Três casos selecionados aprovados (1.894s), zero falhas/erros/ignorados, compilação 6m 23s. Cenários isolados cobrem jogar Ordem da Chefia após pesquisa, resolver gust, fechar/reabrir banco e Desfazer com pendência, compra, promoção, busca normal e conservação60cartas. A lista Compose utiliza a mesma projeção exercitada pelos testes. Não houve teste manual da GUI, instalação Windows, suíte completa ou uso dos dados reais do usuário.
+
+Instalador eZIP portátil completos em artifacts/releases/desktop-0.2.24, com19decks/253referências/imagens, Piper/Faber e runtime. Backup verificado, versões anteriores e APK Android preservados. Relatório docs/WINDOWS_0224_RESOLUCOES.md; hashes/manifesto em artifacts/validation/windows-pending-actions/release.json. Blocos abaixo são históricos.
+
+## Android 0.20.39/70 — retomada das resoluções (28/11/2026)
+
+**Entregue.** A janela de ações mantém as opções legais ao fechar/reabrir com efeitos pendentes. Filtros de Pokémon, categoria e vaga do Banco não escondem resoluções nem promoção obrigatória. Corrigido apenas MatchScreen.kt/DirectMatchActions.kt; motor, estratégia, Windows0.2.23, MD1/MD3, áudio e banco preservados.
+
+Três casos selecionados aprovados (10.685s), sem falhas/erros/ignorados; compilação final 4m 46s. APK completo com19decks/253referências/imagens, mesma assinatura e282arquivos de cartas/áudio idênticos. Instalado no Tab S7 FE: a troca pendente da partida real voltou a exibir os alvos após fechar/reabrir. Nenhuma jogada confirmada. Cartas, efeito pendente, histórico, desfazer, posições, demais tabelas e preferências preservados; somente o cronômetro contabilizou a navegação. Partida deixada pausada no início. Sem suíte completa ou teste físico no S23.
+
+APK artifacts/releases/solo-trainer-0.20.39.apk. SHA-256 `f8cab8d1b453f8dd5bd673eb1e8303098a10c48b45ff57e47726e2289d68d61e`. Relatório docs/ANDROID_02039_RESOLUCOES.md e evidências artifacts/validation/reopen-actions. Backup verificado e releases anteriores preservados. Blocos abaixo são históricos.
+
 
 ## Android0.20.38/69 e Windows0.2.23 — MD1/MD3 (28/11/2026)
 
