@@ -6,6 +6,8 @@ Esta página reúne as instruções para trabalhar com o código-fonte, a organi
 
 ## Encontre o que precisa
 
+- [BOT Competitivo V2: planejamento, compatibilidade e limites](docs/BOT_COMPETITIVO_V2_02040.md)
+
 - [Como executar e compilar](#como-executar-e-compilar)
 - [Guia de compilação](docs/COMPILAR.md)
 - [Recursos externos para a voz Piper](docs/RECURSOS_PIPER.md)
@@ -20,9 +22,9 @@ Esta página reúne as instruções para trabalhar com o código-fonte, a organi
 
 ## Versões e integridade dos pacotes
 
-Android **0.20.39 / código 70** e Windows **0.2.24**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
+Android **0.20.40 / código 71** e Windows **0.2.25**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
 
-Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.39 + Windows 0.2.24](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.39-windows-0.2.24). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.39-windows-0.2.24/SHA256SUMS.txt).
+Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.40 + Windows 0.2.25](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.40-windows-0.2.25). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/SHA256SUMS.txt).
 
 O motor cobre as cartas e os efeitos implementados; não representa todas as cartas e interações de Pokémon TCG. BOT Autônomo e Solo Guiado são modalidades distintas. No Solo Guiado, a resolução das jogadas físicas cabe ao jogador.
 
@@ -69,6 +71,15 @@ Instalador eZIP portátil completos em artifacts/releases/desktop-0.2.24, com19d
 Três casos selecionados aprovados (10.685s), sem falhas/erros/ignorados; compilação final 4m 46s. APK completo com19decks/253referências/imagens, mesma assinatura e282arquivos de cartas/áudio idênticos. Instalado no Tab S7 FE: a troca pendente da partida real voltou a exibir os alvos após fechar/reabrir. Nenhuma jogada confirmada. Cartas, efeito pendente, histórico, desfazer, posições, demais tabelas e preferências preservados; somente o cronômetro contabilizou a navegação. Partida deixada pausada no início. Sem suíte completa ou teste físico no S23.
 
 APK artifacts/releases/solo-trainer-0.20.39.apk. SHA-256 `f8cab8d1b453f8dd5bd673eb1e8303098a10c48b45ff57e47726e2289d68d61e`. Relatório docs/ANDROID_02039_RESOLUCOES.md e evidências artifacts/validation/reopen-actions. Backup verificado e releases anteriores preservados. Blocos abaixo são históricos.
+
+
+## Android 0.20.40/71 e Windows 0.2.25 — BOT estratégico V2 (29/11/2026)
+
+**Entregue.** Nas novas partidas/séries, o Intermediário utiliza a avaliação do Competitivo anterior; o novo Competitivo compara sequências legais de até8ações no turno, fechamento por Prêmios, gastos, preparação e ameaças públicas já prontas. Perfis inferidos por mecânica complementam a avaliação genérica. PolíticaV1 preservada e conferida contra o backup; cada sessão guarda a versão, inclusive retomada, transferência, Desfazer e continuaçãoMD3. Partidas/séries antigas mantêm o comportamento anterior. Sem IA generativa, internet nas partidas ou acesso a informações ocultas.
+
+Três casos selecionados aprovados (2.923s), zero falhas/erros/ignorados. Fechamento com Energia+três Suplementos+ataque verificado com o orçamento padrão240nós/100ms/feixe4; demais cenários cobrem compatibilidade, metadados, privacidade, moeda e muitas ações. Nenhuma declaração de nível profissional ou taxa de vitória dos19decks. Sem suíte completa/GUI Windows/decisões em partida real. Confirmação incremental final 27s, após compilar APK e pacotes nativos.
+
+APK0.20.40/71 instalado no Tab S7 FE: todas as tabelas e preferências idênticas após atualizar; nenhuma partida aberta/jogada para testar o BOT. Efeitos de cartas, Room3/SQLite2, layout, áudio, MD1/MD3 e corpus19decks/253referências/artes preservados. APK em artifacts/releases/solo-trainer-0.20.40.apk; Windows0.2.25 instalador/ZIP completos com Piper/Faber em artifacts/releases/desktop-0.2.25. Backup verificado955arquivos; releases anteriores preservados. Relatório docs/BOT_COMPETITIVO_V2_02040.md e manifesto/hashes artifacts/validation/competitive-v2/release.json. Blocos abaixo são históricos.
 
 
 ## Android0.20.38/69 e Windows0.2.23 — MD1/MD3 (28/11/2026)
