@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import json,re,sys,shutil,time
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'scripts'))
@@ -16,7 +17,7 @@ for p in sorted(D.glob('*.json')):
  else:shutil.copyfile(src,dest)
  images[key]={'id':d['id'],'language':'pt','asset':dest.relative_to(A).as_posix(),'url':d['artwork']['url'],'bytes':dest.stat().st_size}
 m['decks']=[x for x in m['decks'] if x['id']!='preset-lucario-hariyama-v1']
-source=Path('C:/Users/xovani/Documents/xovani/Pokemon TCG/Decks')
+source=Path(os.environ.get('SOLO_TRAINER_DECK_SOURCE', str(Path.home()/'Pokemon TCG'/'Decks')))
 for slug,file,name in [('hydrapple','Deck - Hydrapple.txt','Hydrapple'),('zoroark-n-laic2026','Deck - Zoroark ex do N - LAIC2026.txt','Zoroark ex do N — LAIC2026'),('greninja-ex','Deck - Greninja ex.txt','Greninja ex')]:
  data=(source/file).read_text('utf-8-sig');assert sum(int(x[0]) for x in re.findall(r'^(\d+) (.+) ([A-Z0-9]+) (\d+)$',data,re.M))==60
  asset=f'presets/{slug}.txt';(A/asset).write_text(data+'\nTotal Cards: 60\n','utf-8')

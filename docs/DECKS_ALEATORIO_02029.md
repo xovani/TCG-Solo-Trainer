@@ -26,7 +26,7 @@ O deck sorteado é fixado na preparação e salvo na sessão; retomada não refa
 
 Motor único `:shared`, sem duplicação por plataforma. Campos públicos `attackReductions` e `repeatAttackPokemon` acompanham snapshots e projeção filtrada do BOT. A função estratégica e os pesos permanecem iguais; somente informações públicas dos novos efeitos são projetadas. Room3 e SQLite Desktop2 permanecem iguais, sem migração. Áudio Android do sistema, foco externo, Piper/Faber Windows, anexos/status/popup, posições fixas do Banco e controles de ação anteriores são preservados.
 
-Backup verificado: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer\artifacts\backups\before-new-decks-random-20261127-214440.zip`.
+Backup verificado: `<PASTA_DO_PROJETO>\artifacts\backups\before-new-decks-random-20261127-214440.zip`.
 SHA-256: `2c09d1a0f29862404bae413a6a7b318b39ea579111044101f1db93294fb83cfb`.
 Arquivo `artifacts/validation/new-decks-random/backup.json` registra os648 arquivos anteriores e hashes das versões estáveis. A versão de cobertura de snapshots foi mantida: ampliam-se apenas novos IDs/handlers, sem invalidar o conhecimento fixado por partidas anteriores. Não há Git nesta cópia; a referência recuperável é o ZIP verificado. Nenhum banco real foi usado para testes e nenhum dispositivo foi instalado nesta entrega.
 

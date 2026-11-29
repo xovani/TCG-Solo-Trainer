@@ -30,7 +30,7 @@ A cópia de diagnóstico está em `artifacts/validation/android-fixed-bench/devi
 
 ## Preservação e validação
 
-Backup verificado de 893 arquivos: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer\artifacts\backups\before-android-fixed-bench-20261128-014418.zip`.
+Backup verificado de 893 arquivos: `<PASTA_DO_PROJETO>\artifacts\backups\before-android-fixed-bench-20261128-014418.zip`.
 SHA-256: `ede43a3943a31641fc11dd5414787e3658ae90b47b392663706a807d1654e068`.
 
 Três casos selecionados em `AndroidFixedBenchTest`: (1) promoção/vaga/refil/reabertura/desfazer/JSON legado; (2) recuo/evolução/dois lados/correção/rollback/instruções e Suplemento; (3) mesa de celular/vaga/numeração e flag de tela ligada. Os testes usam bancos isolados. Não se utilizou a partida real como fixture de alteração.

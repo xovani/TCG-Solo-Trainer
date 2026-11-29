@@ -1,7 +1,8 @@
+import os
 from pathlib import Path
 import json,re,urllib.request,concurrent.futures
 R=Path(__file__).resolve().parents[1];A=R/'app/src/main/assets';D=R/'artifacts/references/new-decks-random';D.mkdir(parents=True,exist_ok=True)
-S=Path('C:/Users/xovani/Documents/xovani/Pokemon TCG/Decks')
+S=Path(os.environ.get('SOLO_TRAINER_DECK_SOURCE', str(Path.home()/'Pokemon TCG'/'Decks')))
 FILES=['Deck - Hydrapple.txt','Deck - Zoroark ex do N - LAIC2026.txt','Deck - Greninja ex.txt']
 SETS={'ASC':'me02.5','MEG':'me01','SCR':'sv07','TWM':'sv06','JTG':'sv09','CRI':'me04','PRE':'sv08.5','POR':'me03','SFA':'sv06.5','WHT':'sv10.5w'}
 refs=json.loads((A/'presets/deck-library-references.json').read_text('utf-8'));known={x['id']['setCode']+':'+x['id']['number'] for x in refs}

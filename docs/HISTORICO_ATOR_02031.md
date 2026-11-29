@@ -21,7 +21,7 @@ Nenhuma dessas jogadas exige alterar o motor de dano. As cópias de auditoria s�
 
 ## Preservação e validação
 
-Backup pré-histórico,898 arquivos: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer\artifacts\backups\before-history-actors-20261128-021857.zip`.
+Backup pré-histórico,898 arquivos: `<PASTA_DO_PROJETO>\artifacts\backups\before-history-actors-20261128-021857.zip`.
 SHA-256:`56f0ab2b689128e94d8a2095d309496d821d4d1424fcfafe2fb620741d0c26bd`.
 
 Três casos selecionados em AndroidFixedBenchTest, ampliados com autoria explícita/legada, cabeçalho, encerramento, Prêmio fora do turno e desfazer; mantêm Banco fixo, reabertura, rollback, tela ligada e Suplemento. Incluem Okidogi contra Latias com0/1/2/3 Prêmios no último turno e exclusão de Prêmios antigos, dos dois lados. Os testes executam o mesmo executor Kotlin distribuído no Windows. A suíte completa e a suíte específica Desktop não foram executadas nesta entrega.

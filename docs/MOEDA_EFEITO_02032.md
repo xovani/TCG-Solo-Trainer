@@ -21,7 +21,7 @@ Ação legal e fonte do sorteio são a autoridade. Não há geração de ação 
 
 ## Preservação e testes
 
-Backup903 arquivos: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer\artifacts\backups\before-effect-coin-20261128-023900.zip`.
+Backup903 arquivos: `<PASTA_DO_PROJETO>\artifacts\backups\before-effect-coin-20261128-023900.zip`.
 SHA-256:`fdcb37637c632f5042f78cec0606e27ec37e8b59ff3678ead420fb877ffa5c69`.
 
 Mesmos três casos agrupados de AndroidFixedBenchTest. O caso de integração agora cria uma partida sintética com moeda four:kang, banco Room isolado e TrainerViewModel real; executa o controle geral, verifica evento nativo/ausência de sorteio livre, conserva60 cartas, desfaz e executa o método de resolução dedicado. Não exige Cara nem Coroa predeterminadas: verifica que o sorteio legítimo ocorreu e foi persistido, inclusive quando ainda resta moeda. Mantém testes de posições, cabeçalhos/autores, persistência, rollback, tela ligada e os cálculos auditados de Suplemento/Okidogi.

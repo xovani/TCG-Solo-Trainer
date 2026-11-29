@@ -397,7 +397,7 @@ As seis listas solicitadas foram incorporadas com seus efeitos nativos. Legião 
 
 Ativo e Banco exibem **imagens em português**, com ampliação ao tocar. As 192 artes embarcadas funcionam offline. A consulta de cartas também prepara o cache de imagens PT para novos decks quando a fonte estiver disponível.
 
-Ambiente ajustado à pasta `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer`: scripts e tarefas do VS Code usam o caminho atual e um alias curto para a compilação Windows. [Configuração e comandos](docs/AMBIENTE_WINDOWS.md).
+Ambiente ajustado à pasta `<PASTA_DO_PROJETO>`: scripts e tarefas do VS Code usam o caminho atual e um alias curto para a compilação Windows. [Configuração e comandos](docs/AMBIENTE_WINDOWS.md).
 
 Versão **0.20.3/código 34/Room 3**. Suíte completa: **527 testes em 45 suítes, sem falhas**; lint sem erros. **35 testes no S23 aprovados**, atualização instalada e dados anteriores preservados. [APK completo 0.20.3](artifacts/releases/solo-trainer-0.20.3.apk), aproximadamente 25,5 MB. SHA-256 `608DB93184429DDB1459E1B943FE6F927DA4EE8304E1FDB4D75F4B21AB8094FB`. [Detalhes, preservação e limites](docs/ATUALIZACAO_0203.md). As seções abaixo documentam versões anteriores.
 

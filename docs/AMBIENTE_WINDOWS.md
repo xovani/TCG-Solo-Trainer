@@ -1,6 +1,6 @@
 # Ambiente Windows e mudança de pasta
 
-Pasta atual: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer`.
+Pasta atual: `<PASTA_DO_PROJETO>`.
 
 Os scripts descobrem o projeto pela própria localização. As tarefas do VS Code usam `${workspaceFolder}`, com diretório de trabalho explícito. Não utilizam a pasta antiga da Área de Trabalho. Abra esta pasta como workspace.
 
@@ -18,3 +18,7 @@ Caches, builds, Wrapper, dependências, APKs anteriores e chave `.android/debug.
 `scripts/november_refs.py` aceita `SOLO_TRAINER_DECK_SOURCE` para consultar listas originais em outra localização e possui fallback nas cópias de `docs/examples/novembro-2026`. As referências e imagens já embarcadas permitem compilar offline.
 
 Os registros e manifestos de entregas antigas mantêm seus caminhos históricos. Eles não configuram o ambiente atual e não foram reescritos como se tivessem sido produzidos nesta pasta.
+
+## Listas externas para ferramentas de desenvolvimento
+
+Para `scripts/fetch_new_decks_random.py`, `scripts/package_new_decks_random.py` e `scripts/november_refs.py`, configure `SOLO_TRAINER_DECK_SOURCE` com a pasta das listas. O valor padrão é a pasta `Pokemon TCG/Decks` dentro do diretório do usuário atual. Nenhum caminho pessoal do autor é necessário.

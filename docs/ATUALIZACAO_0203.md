@@ -42,7 +42,7 @@ O BOT recebe apenas os novos índices públicos necessários. Não recebe imagen
 
 ## Ambiente movido
 
-Pasta atual: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer`.
+Pasta atual: `<PASTA_DO_PROJETO>`.
 
 Scripts e tarefas do VS Code derivam caminhos da localização atual; SDK/JDK permanecem em `AndroidDev`. `project_paths.ps1` permite usar um alias curto, sem mover o projeto. Python do Windows selecionado, sem dependência do QGIS. [Procedimentos e recuperação não destrutiva de cache](AMBIENTE_WINDOWS.md).
 

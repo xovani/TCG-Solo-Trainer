@@ -22,7 +22,7 @@ Versão 0.20.4, código 35, Room 3. Mantém os 12 decks de 60 cartas, 192 refer�
 
 Backup anterior à alteração: `artifacts/backups/before-0204-table-cards-20261105-003846.zip`, 505 arquivos, CRC verificado, SHA-256 `BC2EB518839126E92DB3ED3D7134F9A12B43F3DAEFD4FDD68C6676CB55B65F7C`. APK 0.20.3 preservado. Git não disponível nesta máquina; preservação feita por backup verificado e APK anterior.
 
-Pasta de trabalho: `C:\Users\xovani\Documents\xovani\Projetos VScode\TCG Solo Trainer`. JDK/SDK e Wrapper existentes, compilação pelo alias curto configurado. Sem limpeza de caches, builds, artefatos ou assinaturas.
+Pasta de trabalho: `<PASTA_DO_PROJETO>`. JDK/SDK e Wrapper existentes, compilação pelo alias curto configurado. Sem limpeza de caches, builds, artefatos ou assinaturas.
 
 Tab S7 FE reconhecido como SM-T735, com 0.20.3/código 34. Backup consistente antes da atualização: `artifacts/backups/[identificador local omitido]-before-gameplay-20261105-004532.tar`. Há dez decks locais e uma partida; esses dados, incluindo exclusões anteriores, devem ser preservados. Testes de UI usam mesas sintéticas e bancos isolados.
 

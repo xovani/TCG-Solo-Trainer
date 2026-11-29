@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,re,urllib.request,concurrent.futures,shutil,os
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=Path(os.environ.get('SOLO_TRAINER_DECK_SOURCE',str(Path.home()/'Documents/xovani/Pokemon TCG/Decks')))
+SOURCE=Path(os.environ.get('SOLO_TRAINER_DECK_SOURCE',str(Path.home()/'Pokemon TCG'/'Decks')))
 FILES={
  'dragapult-dudunsparce':'Deck - Dragapult Dundunsparce.txt',
  'furia-terrestre':'Deck - F\u00faria Terrestre.txt',
