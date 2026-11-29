@@ -22,7 +22,7 @@ import kotlinx.serialization.Serializable
 /** Requested training format. Prize comparison is a local rule, not an official tournament claim. */
 object MatchSeriesRules {
     fun configure(session:TrainingSession,format:MatchFormat)=session.copy(
-        matchSeries=MatchSeries(session.state.id,format),matchClock=MatchClock.start(session.state).copy(limitMillis=format.minutes*60_000L))
+        botPolicyVersion=2,matchSeries=MatchSeries(session.state.id,format),matchClock=MatchClock.start(session.state).copy(limitMillis=format.minutes*60_000L))
     fun canContinue(s:TrainingSession)=s.state.result!=null && s.botAcknowledgement==null && s.matchSeries?.let{it.format==MatchFormat.MD3 && !it.complete && it.nextSessionId==null}==true && (s.matchClock?.remainingMillis ?: 0)>0
     fun next(source:TrainingSession,fresh:TrainingSession):TrainingSession {
         require(canContinue(source)){"Esta série não permite outra partida."}
@@ -32,7 +32,7 @@ object MatchSeriesRules {
         return fresh.copy(matchSeries=old.copy(gameNumber=old.gameNumber+1,nextSessionId=null),
             matchClock=MatchClock(fresh.state.turn.number,fresh.state.turn.actor,completedMillis=clock.elapsedMillis,
                 previousTurn=TurnDuration(clock.turnNumber,clock.turnPlayer,clock.turnMillis,clock.estimated),limitMillis=clock.limitMillis),
-            difficulty=source.difficulty,botVirtual=source.botVirtual,botAutopilot=source.botAutopilot,
+            botPolicyVersion=source.botPolicyVersion,difficulty=source.difficulty,botVirtual=source.botVirtual,botAutopilot=source.botAutopilot,
             botStrategy=source.botStrategy,botDeckHidden=source.botDeckHidden,botVoiceNarration=source.botVoiceNarration,botStepByStep=source.botStepByStep)
     }
     fun deadlineReached(session:TrainingSession,clock:MatchClock):Boolean {

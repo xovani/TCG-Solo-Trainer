@@ -32,12 +32,12 @@ compose.desktop {
         mainClass = "br.com.solotrainer.desktop.MainKt"
         nativeDistributions {
             // Keep previously opened app images intact; package each release separately.
-            outputBaseDir.set(project.layout.buildDirectory.dir("compose/releases/0.2.24"))
+            outputBaseDir.set(project.layout.buildDirectory.dir("compose/releases/0.2.25"))
             appResourcesRootDir.set(project.layout.projectDirectory.dir("piper-resources"))
             modules("java.sql", "java.desktop", "java.logging", "java.xml", "jdk.unsupported", "jdk.crypto.ec")
             targetFormats(TargetFormat.Exe)
             packageName = "PokemonTCGSoloTrainerDesktop"
-            packageVersion = "0.2.24"
+            packageVersion = "0.2.25"
             windows {
                 perUserInstall=true
                 menuGroup="Pokemon TCG Solo Trainer"

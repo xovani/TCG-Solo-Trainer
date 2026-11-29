@@ -154,7 +154,7 @@ class DesktopMatch(private val store:DesktopStore,
         require(s.botAcknowledgement==null && s.state.actingPlayer==PlayerId.BOT && s.state.physicalBot==null)
         val legal=actions(s)
         require(legal.isNotEmpty()) { "Conclua a compra, promoção, revelação ou Checape pendente." }
-        val result=provider.decide(BotDecisionRequest(BotViewProjector.project(s.state),legal,s.difficulty,s.state.botDecisionHistory.takeLast(32),s.botStrategy ?: BotStrategyConfig.forDeck(s.botDeck)))
+        val result=provider.decide(BotDecisionRequest(BotViewProjector.project(s.state),legal,s.difficulty,s.state.botDecisionHistory.takeLast(32),s.botStrategy ?: BotStrategyConfig.forDeck(s.botDeck),policyVersion=s.botPolicyVersion))
         val explanation=(result as? BotDecisionResult.Selected)?.explanation ?: error((result as BotDecisionResult.Unavailable).reason)
         require(legal.count { it.id==explanation.actionId }==1) { "BOT retornou identificador ilegal; nenhuma alteração aplicada." }
         return update(s,s.copy(pendingBotChoice=PendingBotChoice(explanation.actionId,explanation),updatedAt=clock()))

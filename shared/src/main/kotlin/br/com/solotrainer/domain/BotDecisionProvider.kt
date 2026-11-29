@@ -8,12 +8,13 @@ data class BotStrategyConfig(
     val primaryAttackerName: String? = null,
     val preserveResources: Boolean = true,
     val riskAversion: Int = 100,
+    val deckPlan: String? = null,
 ) {
     init { require(riskAversion in 0..200) }
     companion object {
         fun forDeck(deck: Deck): BotStrategyConfig = BotStrategyConfig(deck.entries.map { it.card }
             .filter { it.validated && it.category == CardCategory.POKEMON }
-            .maxByOrNull { it.attacks.maxOfOrNull { a -> a.damage } ?: 0 }?.identityName)
+            .maxByOrNull { it.attacks.maxOfOrNull { a -> a.damage } ?: 0 }?.identityName, deckPlan=StrategicDeckPlan.identify(deck.entries.map { it.card }))
     }
 }
 
@@ -48,6 +49,7 @@ data class BotDecisionRequest(
     val history: List<BotDecisionRecord> = emptyList(),
     val strategy: BotStrategyConfig = BotStrategyConfig(),
     val budget: BotSearchBudget = BotSearchBudget(),
+    val policyVersion: Int = 1,
 )
 
 sealed interface BotDecisionResult {

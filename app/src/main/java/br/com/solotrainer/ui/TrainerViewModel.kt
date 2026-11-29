@@ -501,7 +501,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
         val (actions, result) = withContext(Dispatchers.Default) {
             val actions = engine.legalActions(session.state, PlayerId.BOT)
             val request = BotDecisionRequest(BotViewProjector.project(session.state), actions, session.difficulty,
-                session.state.botDecisionHistory.takeLast(32), session.botStrategy ?: BotStrategyConfig.forDeck(session.botDeck))
+                session.state.botDecisionHistory.takeLast(32), session.botStrategy ?: BotStrategyConfig.forDeck(session.botDeck),policyVersion=session.botPolicyVersion)
             actions to decisionProvider.decide(request)
         }
         require(active.value?.state == session.state) { "A partida mudou durante a avaliação; solicite uma nova decisão." }
@@ -523,7 +523,7 @@ class TrainerViewModel(private val repository: PreferencesRepository, private va
                 val legal = engine.legalActions(predicted, PlayerId.BOT)
                 val selected = if (index == 0) first else {
                     val request = BotDecisionRequest(BotViewProjector.project(predicted), legal, session.difficulty,
-                        predicted.botDecisionHistory.takeLast(32), session.botStrategy ?: BotStrategyConfig.forDeck(session.botDeck))
+                        predicted.botDecisionHistory.takeLast(32), session.botStrategy ?: BotStrategyConfig.forDeck(session.botDeck),policyVersion=session.botPolicyVersion)
                     val result = decisionProvider.decide(request) as? BotDecisionResult.Selected ?: error("Não foi possível planejar a distribuição.")
                     legal.singleOrNull { it.id == result.explanation.actionId } ?: error("Identificador inválido na distribuição.")
                 }

@@ -28,6 +28,7 @@ object SessionTransfer {
     }
     fun validate(s:TrainingSession) {
         require(!s.isRetiredGenerative && s.state.id.isNotBlank() && s.state.id.length<=160)
+        require(s.botPolicyVersion in 1..2) { "Versão de estratégia incompatível." }
         MatchSeriesRules.validate(s)
         require(s.matchClock?.valid()!=false) { "Cronômetro de partida inválido." }
         require(s.undo.size<=30 && s.humanDeck.total==60 && s.botDeck.total==60)

@@ -29,6 +29,7 @@ data class TrainingSession(
     val botDeckHidden: Boolean = false,
     val matchClock: MatchClock? = null,
     val matchSeries: MatchSeries? = null,
+    val botPolicyVersion: Int = 1,
     // Preserve historical experimental payloads without loading a model or its classes.
     @SerialName("gemma") val retiredGenerativeState: JsonElement? = null,
     @SerialName("gemmaUndo") val retiredGenerativeUndo: JsonElement? = null,

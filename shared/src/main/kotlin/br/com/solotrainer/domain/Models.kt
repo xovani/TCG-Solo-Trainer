@@ -249,6 +249,9 @@ data class BotView(
     val prizeGains: Map<String, Int> = emptyMap(),
     val attackReductions: Map<String,Int> = emptyMap(),
     val repeatAttackPokemon: String? = null,
+    val tacticalEffects: List<EffectStep>? = null,
+    val pendingPrizeClaims: Map<PlayerId,Int> = emptyMap(),
+    val legacyPrizeUsed: Set<PlayerId> = emptySet(),
 )
 object BotViewProjector {
     fun project(state: GameState): BotView = BotView(
@@ -259,6 +262,7 @@ object BotViewProjector {
             state.botPrivateHand + listOfNotNull(state.stadium?.cardId, state.stadium?.otherHalf) +
             state.effects.firstOrNull()?.takeIf { it.kind in setOf("training-eri", "training-thieving", "nov-swatter", "nov-emma") }?.chosen.orEmpty()),
         state.itemLocks.toMap(), state.attackShields.toMap(), state.benchToActiveTurn.toMap(), state.prizeGains.toMap(), state.attackReductions.toMap(),state.repeatAttackPokemon,
+        TacticalBotProjection.effects(state),state.pendingPrizeClaims.toMap(),state.legacyPrizeUsed.toSet(),
     )
 }
 interface BotDecisionPolicy {

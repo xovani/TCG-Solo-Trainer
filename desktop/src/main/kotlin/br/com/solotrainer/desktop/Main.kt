@@ -150,7 +150,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
             }
             Spacer(Modifier.weight(1f))
             if(page=="mesa" && session!=null && model!=null)DesktopMatchClock(session!!,model){change{m,s->m.checkMatchTime(s)}}
-            Spacer(Modifier.weight(1f));Text("Windows 0.2.24",color=purple)
+            Spacer(Modifier.weight(1f));Text("Windows 0.2.25",color=purple)
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Text(it,color=MaterialTheme.colorScheme.error) }
