@@ -60,7 +60,7 @@ fun main(args:Array<String>) {
     val uiSmoke=if("--ui-smoke" in args)DesktopUiSmoke.prepare() else null
     val testPage=args.firstOrNull{it.startsWith("--ui-page=")}?.substringAfter('=')?.takeIf{it in setOf("mesa","biblioteca","historico","audio")} ?: "mesa"
     application {
-        Window(onCloseRequest=::exitApplication,title="Pokémon TCG Solo Trainer Desktop · 0.2.21",
+        Window(onCloseRequest=::exitApplication,title=DesktopBuild.windowTitle,
             state=rememberWindowState(width=1440.dp,height=940.dp)) {
             window.minimumSize=java.awt.Dimension(1050,700)
             MaterialTheme(colorScheme=darkColorScheme(primary=purple,background=black,surface=surface,onSurface=Color.White)) {
@@ -150,7 +150,7 @@ fun DesktopWorkspace(database:Path?=null,initialPage:String="biblioteca",initial
             }
             Spacer(Modifier.weight(1f))
             if(page=="mesa" && session!=null && model!=null)DesktopMatchClock(session!!,model){change{m,s->m.checkMatchTime(s)}}
-            Spacer(Modifier.weight(1f));Text("Windows 0.2.25",color=purple)
+            Spacer(Modifier.weight(1f));Text(DesktopBuild.label,color=purple)
         }
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Text(it,color=MaterialTheme.colorScheme.error) }

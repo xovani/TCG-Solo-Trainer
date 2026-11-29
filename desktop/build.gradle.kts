@@ -7,6 +7,24 @@ plugins {
     id("org.jetbrains.compose")
 }
 kotlin { jvmToolchain(17) }
+
+// One release version feeds the installer, window title and in-app label.
+val desktopReleaseVersion = "0.2.27"
+val generateDesktopVersion by tasks.registering {
+    val target = layout.buildDirectory.file("generated/desktop-version/desktop-version.properties")
+    inputs.property("desktopReleaseVersion", desktopReleaseVersion)
+    outputs.file(target)
+    doLast {
+        target.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText("version=$desktopReleaseVersion\n", Charsets.UTF_8)
+        }
+    }
+}
+tasks.named<ProcessResources>("processResources") {
+    dependsOn(generateDesktopVersion)
+    from(layout.buildDirectory.dir("generated/desktop-version"))
+}
 dependencies {
     implementation(project(":shared"))
     implementation(project(":game-data"))
@@ -32,12 +50,12 @@ compose.desktop {
         mainClass = "br.com.solotrainer.desktop.MainKt"
         nativeDistributions {
             // Keep previously opened app images intact; package each release separately.
-            outputBaseDir.set(project.layout.buildDirectory.dir("compose/releases/0.2.25"))
+            outputBaseDir.set(project.layout.buildDirectory.dir("compose/releases/$desktopReleaseVersion"))
             appResourcesRootDir.set(project.layout.projectDirectory.dir("piper-resources"))
             modules("java.sql", "java.desktop", "java.logging", "java.xml", "jdk.unsupported", "jdk.crypto.ec")
             targetFormats(TargetFormat.Exe)
             packageName = "PokemonTCGSoloTrainerDesktop"
-            packageVersion = "0.2.25"
+            packageVersion = desktopReleaseVersion
             windows {
                 perUserInstall=true
                 menuGroup="Pokemon TCG Solo Trainer"

@@ -1,6 +1,7 @@
 package br.com.solotrainer.desktop
 
 import br.com.solotrainer.presentation.BotTurnNarrative
+import br.com.solotrainer.presentation.PendingResolutionExplanation
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -100,6 +101,7 @@ internal fun desktopVisibleActions(state:GameState,actions:List<LegalAction>,gro
         }
         if(s.state.result!=null){Text("Partida encerrada. Consulte o histórico ou inicie outro treino.");return}
         if(s.state.physicalBot!=null){GuidedActions(m,s,enabled,change);return}
+        PendingResolutionExplanation.text(s,m::name)?.let{Text(it,color=tablePurple,style=MaterialTheme.typography.bodyMedium)}
         Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){Switch(checked=!s.botStepByStep,onCheckedChange={flow->change{model,current->model.setFlow(current,flow)}},enabled=enabled);Text("Turno fluido do BOT",modifier=Modifier.padding(start=8.dp))}
         if(s.botAutopilotPaused)Button(enabled=enabled,onClick={change{model,current->model.setFlow(current,true)}}){Text("Retomar condução do BOT")}
         if(m.checkup(s)){Text("Resolva o Checape Pokémon; moedas necessárias serão sorteadas pelo aplicativo.");Button(enabled=enabled,onClick=checkup){Text("Resolver Checape")};return}

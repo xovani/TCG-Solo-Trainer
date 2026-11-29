@@ -4,7 +4,7 @@ Data: 28/11/2026. Windows0.2.21, motor Kotlin compartilhado, estratégia, corpus
 
 ## Diagnóstico da partida real
 
-Cópia somente leitura do tablet SM-T735/[identificador local omitido] no turno26. Quatro Pokémon no Banco, posição física4 vazia após promoção de Mega Lucario ex; Solrock permanece na5. Treze cartas na mão, sem efeito, compra ou Prêmio pendente. Menu Minha jogada apresenta Básicos legais; não foi executada jogada na partida real. Células vazias de Phone/Compact/Physical eram visuais e não possuíam callback. Acesso ao menu existente foi verificado por navegação ADB, sem selecionar ações.
+Cópia somente leitura do tablet SM-T735/TABLET_SERIAL no turno26. Quatro Pokémon no Banco, posição física4 vazia após promoção de Mega Lucario ex; Solrock permanece na5. Treze cartas na mão, sem efeito, compra ou Prêmio pendente. Menu Minha jogada apresenta Básicos legais; não foi executada jogada na partida real. Células vazias de Phone/Compact/Physical eram visuais e não possuíam callback. Acesso ao menu existente foi verificado por navegação ADB, sem selecionar ações.
 
 ## Comportamento implementado
 

@@ -1,5 +1,7 @@
 package br.com.solotrainer.ui
 
+import br.com.solotrainer.presentation.PendingResolutionExplanation
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -66,6 +68,10 @@ internal fun MatchScreen(model: TrainerViewModel, session: TrainingSession, guid
     val focus = LocalMatchScroll.current
     val matchControls: @Composable () -> Unit = {
     AdaptiveMatchSections(primary = { if (workspace == null || workspace.panel == MatchPanel.ACTIONS) MatchActionArea {
+    PendingResolutionExplanation.text(session,cardName)?.let { message ->
+        Text(message,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary,
+            modifier=Modifier.testTag("pending-resolution-reason"))
+    }
     Text("Estádio: ${state.stadium?.let { "${cardName(it.cardId)} · ${it.owner.label}" } ?: "nenhum"}", style = MaterialTheme.typography.bodyMedium)
     if (state.virtualBot != null) BotConductionControls(model, session, pending, busy)
     state.ironDefense.forEach { (player, turns) ->
