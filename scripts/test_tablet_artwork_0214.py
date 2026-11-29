@@ -4,7 +4,7 @@ root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
 testapk=root/'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk'
 assert testapk.is_file()
-device=[adb,'-s','DEVICE_SERIAL']
+device=[adb,'-s','TABLET_SERIAL']
 x=subprocess.run(device+['install','-r',str(testapk)],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=120)
 print('TEST APK INSTALL',x.returncode,x.stdout[:400],x.stderr[:400],flush=True)
 assert x.returncode==0 and 'Success' in x.stdout

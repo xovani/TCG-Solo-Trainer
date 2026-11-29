@@ -4,7 +4,7 @@ import json,sys,tarfile,xml.etree.ElementTree as ET,struct
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  before,after=map(Path,sys.argv[1:3]);a=json.loads(before.read_text(encoding='utf-8'));b=json.loads(after.read_text(encoding='utf-8'))
- assert a['serial']==b['serial']=='DEVICE_SERIAL'
+ assert a['serial']==b['serial']=='TABLET_SERIAL'
  assert a['schema']==b['schema']==3 and a['roomIdentityHash']==b['roomIdentityHash']
  assert a['integrity']==b['integrity']=='ok' and a['verifiedTwoCopies'] and b['verifiedTwoCopies']
  for table,rows in a['allRows'].items():

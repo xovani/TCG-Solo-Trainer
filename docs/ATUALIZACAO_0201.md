@@ -26,7 +26,7 @@ Histórico físico pode carregar registros anteriores em lotes de 100; não fica
 
 ## Auditoria solicitada no S23
 
-Backup de duas leituras com integridade SQLite aprovada: `artifacts/backups/DEVICE_SERIAL-before-gameplay-20261018-115902.tar`, SHA-256 `F5A06EA46C44DAFF15CD16850C7CFC67FD00D09FB684E019FB779ECA881062A3`. Sete decks, uma partida e 161 registros de catálogo. Nenhuma edição da partida durante o diagnóstico. Relatório apenas com snapshots públicos: `artifacts/audits/0201-phantom-dive-public-audit.json`.
+Backup de duas leituras com integridade SQLite aprovada: `artifacts/backups/PHONE_SERIAL-before-gameplay-20261018-115902.tar`, SHA-256 `F5A06EA46C44DAFF15CD16850C7CFC67FD00D09FB684E019FB779ECA881062A3`. Sete decks, uma partida e 161 registros de catálogo. Nenhuma edição da partida durante o diagnóstico. Relatório apenas com snapshots públicos: `artifacts/audits/0201-phantom-dive-public-audit.json`.
 
 O snapshot anterior ao ataque tinha Articuno DRI 51 no Ativo e Mewtwo DRI 81 no Banco. O seguinte registrou **200 de dano no Articuno**, com seis marcadores ainda pendentes. Após concluir o efeito, Articuno foi descartado; Mewtwo foi promovido depois, sem herdar dano. Não foi encontrada omissão dos 200 de dano nesse ataque salvo.
 
@@ -44,7 +44,7 @@ O bloqueio SQLite persistia porque o daemon Gradle herdara o token restrito. Uma
 
 Instalação por `adb install -r`, sem desinstalação ou limpeza. Tela inicial real capturada com **Versão 0.20.1**; aplicativo deixado no início. Não foi jogada uma partida física completa nesta revisão nem executada nova rodada física no tablet. A mesa sintética da captura não foi salva na biblioteca ou nas partidas do usuário.
 
-Comparação de **todas as linhas das tabelas e do DataStore**, antes/depois, confirmou preservação integral: sete decks, uma partida, 161 registros de catálogo e duas solicitações históricas, além das tabelas de conhecimento. As mesas da partida preservada somam **60 cartas para cada jogador**. Nenhum dano, Prêmio ou ordem antiga foi corrigido artificialmente. Backup final: `artifacts/backups/DEVICE_SERIAL-final-gameplay-20261018-123312.tar`, SHA-256 `42B90C7B1C28D883B75E1E22BC93FCD9B609B238FDB607BA07395859A741B5A1`, duas leituras consistentes e integridade SQLite aprovada. Relatório: `artifacts/audits/0201-s23-preservation.json`.
+Comparação de **todas as linhas das tabelas e do DataStore**, antes/depois, confirmou preservação integral: sete decks, uma partida, 161 registros de catálogo e duas solicitações históricas, além das tabelas de conhecimento. As mesas da partida preservada somam **60 cartas para cada jogador**. Nenhum dano, Prêmio ou ordem antiga foi corrigido artificialmente. Backup final: `artifacts/backups/PHONE_SERIAL-final-gameplay-20261018-123312.tar`, SHA-256 `42B90C7B1C28D883B75E1E22BC93FCD9B609B238FDB607BA07395859A741B5A1`, duas leituras consistentes e integridade SQLite aprovada. Relatório: `artifacts/audits/0201-s23-preservation.json`.
 
 APK: **`artifacts/releases/solo-trainer-0.20.1.apk`**, SHA-256 **`2B248B587EFF9A3518C0E099AF66715D3DBD1C02F1C4532CB67FF019D78CD22F`**. Certificado compatível `832fb321dd60b24d3cef1af10f31f11605a1e254cc777fe1d357f03a76d6bbbc`; variante técnica mantida, sem debug no nome distribuído. Assets dos presets idênticos ao APK oficial anterior. Manifesto técnico e AndroidTest separados ao lado; testes/lint/relatórios públicos em `solo-trainer-0.20.1-test-reports.zip`. Script de verificação `scripts/archive_0201_release.py`.
 

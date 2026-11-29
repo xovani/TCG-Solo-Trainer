@@ -1,7 +1,7 @@
 import os,subprocess,time,xml.etree.ElementTree as ET
 from pathlib import Path
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 def run(*a):
  p=subprocess.run(pre+list(a),capture_output=True,encoding='utf-8',errors='replace',timeout=40)
  if p.returncode:raise Exception((a,p.stderr[:400]))

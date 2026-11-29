@@ -36,7 +36,7 @@ certificate = signature(apk)
 assert certificate == signature(old)
 adb = str(sdk / "platform-tools/adb.exe")
 def command(*args, binary=False):
-    value = subprocess.check_output([adb,"-s","DEVICE_SERIAL",*args],timeout=120)
+    value = subprocess.check_output([adb,"-s","PHONE_SERIAL",*args],timeout=120)
     return value if binary else value.decode("utf-8",errors="replace").strip()
 backup_bytes = command("exec-out","run-as","br.com.solotrainer","tar","-cf","-","databases","files","shared_prefs",binary=True)
 after_path = OUT / "device-after-validation.tar"

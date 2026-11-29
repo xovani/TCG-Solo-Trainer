@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,os,datetime,tarfile,hashlib
 root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-args=[adb,'-s','DEVICE_SERIAL']
+args=[adb,'-s','TABLET_SERIAL']
 stop=subprocess.run(args+['shell','am','force-stop','br.com.solotrainer'],capture_output=True,timeout=15)
 assert stop.returncode==0,stop.stderr
 backup=root/'artifacts/device-backups'/('tablet-before-0216-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'.tar')

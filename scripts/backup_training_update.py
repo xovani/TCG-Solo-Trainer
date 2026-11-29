@@ -32,7 +32,7 @@ def main():
     global SERIAL
     label, SERIAL = sys.argv[1:]
     assert label in ("before-gameplay", "after-gameplay", "final-gameplay")
-    assert SERIAL in ("DEVICE_SERIAL", "DEVICE_SERIAL"), "Unexpected device"
+    assert SERIAL in ("PHONE_SERIAL", "TABLET_SERIAL"), "Unexpected device"
     devices = subprocess.check_output([str(ADB), "devices"], text=True).strip().splitlines()[1:]
     assert len(devices) == 1 and devices[0].split() == [SERIAL, "device"], "Device selection changed"
     adb("shell", "am", "force-stop", PACKAGE)

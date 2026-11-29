@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,os,datetime,hashlib,tarfile
 root=Path(__file__).resolve().parents[1]
 adb=Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe'
-args=[str(adb),'-s','DEVICE_SERIAL']
+args=[str(adb),'-s','TABLET_SERIAL']
 subprocess.run(args+['shell','am','force-stop','br.com.solotrainer'],check=True,timeout=15)
 p=root/'artifacts/backups'/('tablet-SM-T735-v02013-before-update-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S')+'.tar')
 with p.open('xb') as f:

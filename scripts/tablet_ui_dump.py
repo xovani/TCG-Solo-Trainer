@@ -1,6 +1,6 @@
 import subprocess,xml.etree.ElementTree as ET,os
 adb=os.path.join(os.environ['USERPROFILE'],'AndroidDev','platform-tools','adb.exe')
-dev='DEVICE_SERIAL'
+dev='TABLET_SERIAL'
 def run(*args):
  x=subprocess.run([adb,'-s',dev,*args],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=30)
  if x.returncode: print('CMD FAILED',args,x.stderr[:300])

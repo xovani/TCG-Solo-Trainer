@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,os,datetime,tarfile,hashlib
 root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 def call(*args):
  x=subprocess.run(pre+list(args),capture_output=True,timeout=70)
  assert x.returncode==0,(args,x.stderr.decode('utf-8','replace')[:500])

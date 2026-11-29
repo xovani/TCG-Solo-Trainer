@@ -830,3 +830,7 @@ Referências das ferramentas: [AGP/Gradle/JDK](https://developer.android.com/bui
 2. Validar transferência por compartilhamento entre dois aparelhos físicos e navegação completa com TalkBack.
 3. Ampliar handlers Kotlin somente com referências verificadas e testes de regras, BOT, persistência e conservação; preservar partidas e conhecimento existentes.
 4. Repetir a inspeção física no S23 quando disponível. Gemma permanece encerrado; o motor Kotlin offline é a implementação vigente.
+
+## Identificação de aparelhos nos scripts históricos
+
+Os marcadores `TABLET_SERIAL` e `PHONE_SERIAL` substituem identificadores pessoais nos scripts de desenvolvimento e auditoria. Para usar esses scripts no seu ambiente, confira `adb devices` e configure explicitamente o identificador do seu aparelho no script. Esses scripts não são necessários para instalar os pacotes ou compilar o aplicativo.

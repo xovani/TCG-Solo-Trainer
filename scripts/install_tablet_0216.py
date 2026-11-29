@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,os,json
 root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 apk=root/'artifacts/releases/solo-trainer-0.20.16.apk'
 testapk=root/'artifacts/releases/solo-trainer-0.20.16-androidTest.apk'
 for kind,path in [('APP',apk),('TEST',testapk)]:

@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,xml.etree.ElementTree as ET,json,re,time
 r=Path(__file__).resolve().parents[1];v=r/'artifacts/validation/match-series';adb=Path.home()/'AndroidDev/platform-tools/adb.exe'
-def call(*args):return subprocess.check_output([str(adb),'-s','DEVICE_SERIAL',*args])
+def call(*args):return subprocess.check_output([str(adb),'-s','TABLET_SERIAL',*args])
 def screen(label):
  call('shell','uiautomator','dump','/sdcard/window.xml');raw=call('shell','cat','/sdcard/window.xml');(v/(label+'.xml')).write_bytes(raw);return ET.fromstring(raw)
 def nodes(x):return [n for n in x.iter('node') if n.get('text')]
@@ -34,5 +34,5 @@ if home:tap(x,home)
 else:call('shell','input','keyevent','4')
 x=screen('ui-home-final')
 assert 'Nova partida' in texts(x),texts(x)
-(v/'tablet-ui.json').write_text(json.dumps(dict(device='DEVICE_SERIAL',formatPreparationVerified=True,md1Selected=True,md3Selected=True,gameStarted=False,gameActionsExecuted=False,leftOnHome=True,physicalOvertimePlayed=False),ensure_ascii=False,indent=2),'utf-8')
+(v/'tablet-ui.json').write_text(json.dumps(dict(device='TABLET_SERIAL',formatPreparationVerified=True,md1Selected=True,md3Selected=True,gameStarted=False,gameActionsExecuted=False,leftOnHome=True,physicalOvertimePlayed=False),ensure_ascii=False,indent=2),'utf-8')
 print('MD1 e MD3 selecionáveis na preparação. Nenhuma partida iniciada ou jogada executada.')

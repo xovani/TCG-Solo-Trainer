@@ -1,7 +1,7 @@
 from pathlib import Path
 import os,subprocess,sys,time,xml.etree.ElementTree as ET,re
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-device=['-s','DEVICE_SERIAL']
+device=['-s','TABLET_SERIAL']
 def run(*args):return subprocess.run([adb,*device,*args],capture_output=True,encoding='utf-8',errors='replace',timeout=60)
 def dump():
  run('shell','uiautomator','dump','/sdcard/solo_tcg_ui.xml')

@@ -1,7 +1,7 @@
 import os,subprocess,time
 from pathlib import Path
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-device='DEVICE_SERIAL'
+device='TABLET_SERIAL'
 prefix=[adb,'-s',device]
 subprocess.run(prefix+['logcat','-c'],check=True,timeout=15)
 subprocess.run(prefix+['shell','input','tap','620','1240'],check=True,timeout=15)

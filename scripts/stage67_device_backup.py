@@ -6,7 +6,7 @@ import datetime, hashlib, io, json, sqlite3, subprocess, tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ADB = Path.home() / "AndroidDev/platform-tools/adb.exe"
-SERIAL = "DEVICE_SERIAL"
+SERIAL = "PHONE_SERIAL"
 PACKAGE = "br.com.solotrainer"
 
 def adb(*args, check=True):

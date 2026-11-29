@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,xml.etree.ElementTree as ET,re,json
 r=Path(__file__).resolve().parents[1];v=r/'artifacts/validation/reopen-actions';a=Path.home()/'AndroidDev/platform-tools/adb.exe'
-def adb(*args):return subprocess.check_output([str(a),'-s','DEVICE_SERIAL',*args])
+def adb(*args):return subprocess.check_output([str(a),'-s','TABLET_SERIAL',*args])
 def screen(label):
  adb('shell','uiautomator','dump','/sdcard/window.xml');raw=adb('shell','cat','/sdcard/window.xml');(v/(label+'.xml')).write_bytes(raw);return ET.fromstring(raw)
 def texts(x):return [n.get('text') for n in x.iter('node') if n.get('text')]
@@ -22,5 +22,5 @@ assert '0 ações' not in texts(x) and all(t in texts(x) for t in choices),texts
 (v/'reopened-actions.png').write_bytes(adb('exec-out','screencap','-p'))
 tap(x,'Voltar à mesa');x=screen('pending-table-final');tap(x,'Sair da mesa');x=screen('pending-home-final')
 assert 'Continuar partida' in texts(x),texts(x)
-(v/'tablet-ui.json').write_text(json.dumps(dict(device='DEVICE_SERIAL',pendingTargetsVisible=True,pokemonFocusReopenVerified=True,sameTargetsAfterReopen=True,targetCount=len(choices),gameActionsExecuted=False,leftOnHome=True),ensure_ascii=False,indent=2),'utf-8')
+(v/'tablet-ui.json').write_text(json.dumps(dict(device='TABLET_SERIAL',pendingTargetsVisible=True,pokemonFocusReopenVerified=True,sameTargetsAfterReopen=True,targetCount=len(choices),gameActionsExecuted=False,leftOnHome=True),ensure_ascii=False,indent=2),'utf-8')
 print('Alvos pendentes visíveis após reabrir. Nenhuma ação executada; partida pausada.')

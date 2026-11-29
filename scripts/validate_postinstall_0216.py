@@ -2,7 +2,7 @@ import subprocess,os,json
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 def run(*a):
  x=subprocess.run(pre+list(a),capture_output=True,encoding='utf-8',errors='replace',timeout=35)
  assert x.returncode==0,(a,x.stderr[:700])

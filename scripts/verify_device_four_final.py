@@ -2,7 +2,7 @@ from pathlib import Path
 import json,subprocess,os
 root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 res=subprocess.run(pre+['shell','am','start','-n','br.com.solotrainer/.MainActivity'],capture_output=True,encoding='utf-8',errors='replace',timeout=30)
 assert res.returncode==0,res.stderr
 ver=subprocess.run(pre+['shell','dumpsys','package','br.com.solotrainer'],capture_output=True,encoding='utf-8',errors='replace',timeout=30).stdout

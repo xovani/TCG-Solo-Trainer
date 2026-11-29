@@ -4,7 +4,7 @@ import os, subprocess, json, time, traceback
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/validation/s23-android-layout"
 ADB = str(Path(os.environ["USERPROFILE"]) / "AndroidDev/platform-tools/adb.exe")
-SERIAL = "DEVICE_SERIAL"
+SERIAL = "PHONE_SERIAL"
 REPORT = {"device": SERIAL, "testsUseSyntheticBoards": True, "roomOpenedByTests": False}
 def adb(*args, binary=False, timeout=180):
     value = subprocess.run([ADB, "-s", SERIAL, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)

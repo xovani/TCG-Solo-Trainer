@@ -1,7 +1,7 @@
 """Authorized in-place tablet update. Compare data; never execute a game move."""
 from pathlib import Path
 import subprocess,tarfile,io,sqlite3,json,hashlib,time,re
-r=Path(__file__).resolve().parents[1];v=r/'artifacts/validation/match-series';adb=Path.home()/'AndroidDev/platform-tools/adb.exe';serial='DEVICE_SERIAL'
+r=Path(__file__).resolve().parents[1];v=r/'artifacts/validation/match-series';adb=Path.home()/'AndroidDev/platform-tools/adb.exe';serial='TABLET_SERIAL'
 def call(*args):return subprocess.check_output([str(adb),'-s',serial,*args])
 def snapshot(label):
  raw=call('exec-out','run-as','br.com.solotrainer','tar','-cf','-','databases','files/datastore')

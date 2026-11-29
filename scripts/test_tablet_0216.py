@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,os
 root=Path(__file__).resolve().parents[1]
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 tests=[
 'br.com.solotrainer.FourDeckReadinessDeviceTest#allFourDecksAreNativePlayableWithBotActionsAndPortugueseReferences',
 'br.com.solotrainer.CardArtworkDeviceTest#everyBundledPrintingDecodesOfflineInNativeAndroid']

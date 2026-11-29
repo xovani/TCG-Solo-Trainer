@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,xml.etree.ElementTree as ET,re,json
 r=Path(__file__).resolve().parents[1];v=r/'artifacts/validation/bench-vacancy';adb=Path.home()/'AndroidDev/platform-tools/adb.exe'
-def call(*args):return subprocess.check_output([str(adb),'-s','DEVICE_SERIAL',*args])
+def call(*args):return subprocess.check_output([str(adb),'-s','TABLET_SERIAL',*args])
 def screen(label):
  call('shell','uiautomator','dump','/sdcard/window.xml')
  raw=call('shell','cat','/sdcard/window.xml');(v/(label+'.xml')).write_bytes(raw)

@@ -4,7 +4,7 @@ Data: **17/10/2026**, America/Sao_Paulo. Autorização específica do usuário: 
 
 ## Resultado
 
-Instalada como atualização a **0.20.0/código 30**, sobre **0.19.0/código 26**, no **Samsung S23 Ultra SM-S918B**, Android 16/API 36, serial `DEVICE_SERIAL`. Abertura normal, migração Room **2→3** concluída, integridade SQLite `ok` e assinatura compatível. Nenhuma desinstalação, `pm clear`, limpeza de dados, cache/build ou reinicialização do aparelho.
+Instalada como atualização a **0.20.0/código 30**, sobre **0.19.0/código 26**, no **Samsung S23 Ultra SM-S918B**, Android 16/API 36, serial `PHONE_SERIAL`. Abertura normal, migração Room **2→3** concluída, integridade SQLite `ok` e assinatura compatível. Nenhuma desinstalação, `pm clear`, limpeza de dados, cache/build ou reinicialização do aparelho.
 
 **14 testes instrumentados aprovados, zero falhas**, em **41,859 segundos** na rodada final. Mantidos os **434 testes unitários aprovados** da candidata. A recompilação final do APK permaneceu idêntica e a tarefa unitária ficou `UP-TO-DATE`, pois não houve alteração de código de produção nem dos testes unitários. Novo build da instrumentação e lint passaram; zero erros/17 avisos já documentados.
 
@@ -47,7 +47,7 @@ Os testes usam uma `ComponentActivity` de teste, Room em memória e, para reaber
 Comando seleciona **somente as duas classes isoladas**, sem executar a suíte instrumentada legada inteira, que possui testes que inserem fixtures no banco real:
 
 ```text
-adb -s DEVICE_SERIAL shell am instrument -w -r -e class br.com.solotrainer.ui.EffectCenterDeviceTest,br.com.solotrainer.Stage67MatchDeviceTest br.com.solotrainer.test/androidx.test.runner.AndroidJUnitRunner
+adb -s PHONE_SERIAL shell am instrument -w -r -e class br.com.solotrainer.ui.EffectCenterDeviceTest,br.com.solotrainer.Stage67MatchDeviceTest br.com.solotrainer.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 ### Central — oito aprovações

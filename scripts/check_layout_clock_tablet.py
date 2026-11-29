@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,xml.etree.ElementTree as ET,json,re,time,sqlite3
 r=Path(__file__).resolve().parents[1];v=r/'artifacts/validation/layout-clock';adb=Path.home()/'AndroidDev/platform-tools/adb.exe'
-def call(*args):return subprocess.check_output([str(adb),'-s','DEVICE_SERIAL',*args])
+def call(*args):return subprocess.check_output([str(adb),'-s','TABLET_SERIAL',*args])
 def screen(label):
  call('shell','uiautomator','dump','/sdcard/window.xml');raw=call('shell','cat','/sdcard/window.xml');(v/(label+'.xml')).write_bytes(raw);return ET.fromstring(raw)
 def nodes(x):return [n for n in x.iter('node') if n.get('text')]

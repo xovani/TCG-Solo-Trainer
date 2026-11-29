@@ -1,7 +1,7 @@
 import os,subprocess,time
 from pathlib import Path
 adb=str(Path(os.environ['USERPROFILE'])/'AndroidDev/platform-tools/adb.exe')
-pre=[adb,'-s','DEVICE_SERIAL']
+pre=[adb,'-s','TABLET_SERIAL']
 def exec(*a):
  p=subprocess.run(pre+list(a),capture_output=True,encoding='utf-8',errors='replace',timeout=35)
  print('CMD',a[:2],'CODE',p.returncode,'OUT',p.stdout[:350],flush=True)

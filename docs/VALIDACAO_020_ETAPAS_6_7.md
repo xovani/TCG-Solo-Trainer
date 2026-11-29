@@ -26,7 +26,7 @@ Entrada exclusiva em **Meus Decks → Central de Efeitos**, sem adicionar destin
 
 ## Diagnóstico somente de leitura do S23
 
-- Serial selecionado automaticamente porque havia exatamente um aparelho autorizado: `DEVICE_SERIAL`.
+- Serial selecionado automaticamente porque havia exatamente um aparelho autorizado: `PHONE_SERIAL`.
 - Fabricante Samsung; modelo **SM-S918B (S23 Ultra)**; **Android 16 / API 36**.
 - Instalado: **0.19.0 / código 26**, minSdk 26 / target 35, modo debug.
 - APK instalado copiado somente para inspeção em `artifacts/audits/s23-installed-019-stage67.apk`. SHA-256 `5C86E8E6D05B0FA25BC7B4EDF3C6774D1879C7554E380E72B5D806F3A09E5D93`: idêntico ao estável arquivado. Nenhuma instalação ou execução de teste no aparelho.
