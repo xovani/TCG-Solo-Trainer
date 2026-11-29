@@ -4,14 +4,26 @@
 
 **Pratique suas decisões, enfrente o BOT e conheça melhor seus decks — no Android e no Windows.** Escolha entre 19 baralhos prontos, experimente confrontos diferentes e acompanhe cada jogada em uma mesa visual com cartas em português.
 
-**[Baixar para Android](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/solo-trainer-0.20.40.apk) · [Baixar para Windows](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/solo-trainer-desktop-0.2.25-installer.exe) · [Windows portátil](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/solo-trainer-desktop-0.2.25-windows.zip)**
+**[Baixar para Android](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/solo-trainer-0.20.41.apk) · [Baixar para Windows](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/solo-trainer-desktop-0.2.27-installer.exe) · [Windows portátil](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/solo-trainer-desktop-0.2.27-windows.zip)**
 
 ![Mesa do Pokémon TCG Solo Trainer no Windows, com BOT Virtual, cartas e cronômetro](docs/images/windows-mesa-20261128.jpg)
 
 
+## Antes de jogar: use um deck compatível
+
+**Você não pode usar qualquer baralho no BOT Autônomo.** Tanto o seu deck quanto o do BOT precisam ter todas as cartas cadastradas/reconhecidas e os efeitos implementados no motor.
+
+Comece pelos **19 decks da biblioteca**, já preparados para o treino. Uma lista própria só pode jogar quando passa pela validação completa. **Importar um TXT ou baixar a imagem de uma carta não ensina o aplicativo a executar seus efeitos.** Se uma carta não tiver suporte, a lista fica pendente para o treino automático.
+
+Quer incluir outro baralho? [Veja o passo a passo para adicionar um deck ao motor](DOCUMENTACAO_TECNICA.md#como-adicionar-um-novo-deck-ao-motor). O Solo Guiado é uma modalidade separada, com cartas físicas e resolução humana.
+
+## Novidades da versão atual
+
+**Android 0.20.41 e Windows 0.2.27:** a mesa explica o motivo das ações pendentes, por exemplo: “Compre 4 cartas porque o BOT jogou Juiz.” A quantidade acompanha o que ainda falta resolver. No Windows, o título da janela também passa a mostrar a versão correta do aplicativo.
+
 ## Competitivo renovado: planeje seu próximo desafio
 
-**Android 0.20.40 e Windows 0.2.25 trazem o BOT estratégico V2.** Nas novas partidas, o modo **Competitivo** compara sequências de até oito ações no mesmo turno: preparar Energias, combinar bônus e escolher o ataque para buscar Prêmios ou um fechamento conhecido.
+**O BOT estratégico V2 está disponível nas novas partidas.** Nas novas partidas, o modo **Competitivo** compara sequências de até oito ações no mesmo turno: preparar Energias, combinar bônus e escolher o ataque para buscar Prêmios ou um fechamento conhecido.
 
 - **Mais atenção ao turno completo:** o BOT considera a preparação, o custo das jogadas e as ameaças públicas que já estão prontas na mesa.
 - **Planos ligados às mecânicas do deck:** dano distribuído, Equipe Rocket, Alakazam, Zoroark do N, Lucario e Planta complementam a avaliação geral.
@@ -20,7 +32,7 @@
 
 As decisões são calculadas localmente a partir das informações públicas da mesa. A busca tem limites de tempo e profundidade; não há promessa de nível profissional ou taxa de vitória medida para todos os decks.
 
-**Para experimentar:** crie uma nova partida, selecione BOT Autônomo e escolha a dificuldade **Competitivo**. [Baixe a versão com o novo BOT](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.40-windows-0.2.25).
+**Para experimentar:** crie uma nova partida, selecione BOT Autônomo e escolha a dificuldade **Competitivo**. [Baixe a versão com o novo BOT](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.41-windows-0.2.27).
 
 ## Mais treino, mais possibilidades
 
@@ -85,9 +97,9 @@ Treine onde for mais confortável. No Android, a mesa se adapta ao espaço da te
 
 | Plataforma | Download | Como começar |
 | --- | --- | --- |
-| Android 8 ou superior | [Android 0.20.40 — APK](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/solo-trainer-0.20.40.apk) | Abra o APK no aparelho e autorize a instalação quando solicitado. |
-| Windows | [Windows 0.2.25 — instalador](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/solo-trainer-desktop-0.2.25-installer.exe) | Execute o instalador e abra o aplicativo. |
-| Windows portátil | [Windows 0.2.25 — ZIP](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/solo-trainer-desktop-0.2.25-windows.zip) | Extraia a pasta inteira e abra `PokemonTCGSoloTrainerDesktop.exe`. |
+| Android 8 ou superior | [Android 0.20.41 — APK](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/solo-trainer-0.20.41.apk) | Abra o APK no aparelho e autorize a instalação quando solicitado. |
+| Windows | [Windows 0.2.27 — instalador](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/solo-trainer-desktop-0.2.27-installer.exe) | Execute o instalador e abra o aplicativo. |
+| Windows portátil | [Windows 0.2.27 — ZIP](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/solo-trainer-desktop-0.2.27-windows.zip) | Extraia a pasta inteira e abra `PokemonTCGSoloTrainerDesktop.exe`. |
 
 Os pacotes Windows já incluem o ambiente necessário para executar o aplicativo e a voz offline. **Você não precisa instalar Python nem configurar Firebase ou usar uma conta do autor.** Ao atualizar, preserve a instalação e seus dados.
 
@@ -96,7 +108,7 @@ Os pacotes Windows já incluem o ambiente necessário para executar o aplicativo
 3. Escolha MD1 ou MD3, a dificuldade, seu deck e o adversário; use **Aleatório** para um confronto surpresa no BOT Virtual.
 4. Complete a preparação indicada na tela e comece seu treino.
 
-O BOT utiliza o motor de regras e os efeitos implementados para as cartas suportadas. Consulte as [notas da versão](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.40-windows-0.2.25) para conhecer a cobertura e as limitações atuais.
+O BOT utiliza o motor de regras e os efeitos implementados para as cartas suportadas. Consulte as [notas da versão](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.41-windows-0.2.27) para conhecer a cobertura e as limitações atuais.
 
 ---
 

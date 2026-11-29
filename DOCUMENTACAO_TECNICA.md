@@ -6,6 +6,8 @@ Esta página reúne as instruções para trabalhar com o código-fonte, a organi
 
 ## Encontre o que precisa
 
+- [Como adicionar um novo deck ao motor](#como-adicionar-um-novo-deck-ao-motor)
+
 - [BOT Competitivo V2: planejamento, compatibilidade e limites](docs/BOT_COMPETITIVO_V2_02040.md)
 
 - [Como executar e compilar](#como-executar-e-compilar)
@@ -22,11 +24,183 @@ Esta página reúne as instruções para trabalhar com o código-fonte, a organi
 
 ## Versões e integridade dos pacotes
 
-Android **0.20.40 / código 71** e Windows **0.2.25**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
+Android **0.20.41 / código 72** e Windows **0.2.27**. Biblioteca embarcada com **19 decks e 253 referências/artes PT-BR indexadas**.
 
-Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.40 + Windows 0.2.25](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.40-windows-0.2.25). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.40-windows-0.2.25/SHA256SUMS.txt).
+Os downloads, as notas e as limitações desta entrega estão no [release Android 0.20.41 + Windows 0.2.27](https://github.com/xovani/TCG-Solo-Trainer/releases/tag/android-0.20.41-windows-0.2.27). Confira os arquivos com o [SHA256SUMS.txt do release](https://github.com/xovani/TCG-Solo-Trainer/releases/download/android-0.20.41-windows-0.2.27/SHA256SUMS.txt).
 
 O motor cobre as cartas e os efeitos implementados; não representa todas as cartas e interações de Pokémon TCG. BOT Autônomo e Solo Guiado são modalidades distintas. No Solo Guiado, a resolução das jogadas físicas cabe ao jogador.
+
+## Como adicionar um novo deck ao motor
+
+### Antes de começar: lista, cadastro e regras são coisas diferentes
+
+**No BOT Autônomo, você não pode jogar com qualquer baralho.** O motor precisa reconhecer a impressão de cada carta e saber executar seus ataques, habilidades, Treinadores, Energias especiais e exceções. Isso vale para o seu deck e para o deck do BOT.
+
+Importar um TXT apenas informa a lista. Baixar uma imagem ou uma descrição identifica a carta, mas não implementa seu efeito. Uma lista própria pode funcionar quando todas as suas cartas já têm suporte e ela passa pela validação; não é obrigatório que toda combinação possível seja um preset da biblioteca. Se houver uma carta ou interação ainda sem suporte, o treino automático permanece pendente.
+
+O **Solo Guiado** é outra modalidade: trabalha com dois decks físicos e conferência/resolução humana. Ele não transforma cartas desconhecidas em efeitos automáticos.
+
+Para incluir um deck novo na distribuição, faça o ciclo completo: **conferir a lista → identificar as cartas → verificar/implementar efeitos → empacotar referências e artes → testar → compilar e distribuir uma nova versão**. Editar o código não atualiza um APK já instalado.
+
+### 1. Ferramentas usadas neste projeto
+
+| Ferramenta | Para que usamos |
+| --- | --- |
+| **Visual Studio Code (VS Code)** | Abrir a pasta do projeto, editar Kotlin/JSON/TXT/Markdown e revisar as alterações. |
+| **Codex, da OpenAI** | Apoiar a leitura do projeto, implementação, revisão e execução de verificações. Neste desenvolvimento foi usado com uma assinatura paga do ChatGPT. |
+| **PowerShell** | Executar os scripts de desenvolvimento no Windows. |
+| **JDK 17 e Gradle Wrapper** | Compilar o código Kotlin e executar os testes. Use o Wrapper do repositório por meio de `scripts/gradle.ps1`. |
+| **Android SDK 35, Build Tools 35.0.0 e ADB** | Compilar Android e, quando necessário, instalar/verificar o APK em um aparelho de teste. Android Studio pode ser usado para instalar e gerenciar o SDK. |
+| **Python do Windows, comando `python`** | Preparar listas, referências, catálogos e imagens com os scripts de manutenção. |
+| **Git/GitHub** | Revisar diferenças, versionar o código e disponibilizar os releases. |
+
+O aplicativo é escrito em **Kotlin**, com interfaces **Compose** para Android e Windows. As regras comuns ficam em `shared`; as interfaces não têm motores separados. Room/SQLite armazenam dados locais. A voz Piper/Faber do Windows tem preparação própria, descrita em [Recursos externos Piper](docs/RECURSOS_PIPER.md).
+
+**Codex é uma ajuda opcional para desenvolver.** Você não precisa de uma assinatura do ChatGPT para jogar nem para compilar manualmente o projeto. A disponibilidade e os limites do Codex dependem do plano e das condições atuais da OpenAI; consulte [Codex com sua conta ChatGPT](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan). O uso de uma assinatura paga aqui não significa que todo acesso ao Codex exija pagamento.
+
+Para usar Codex no VS Code:
+
+1. Abra a pasta do projeto no VS Code.
+2. Abra **Extensões** (`Ctrl+Shift+X`), procure **Codex** e confira que a extensão é publicada pela **OpenAI**. Use a [documentação oficial da extensão](https://developers.openai.com/codex/ide) para localizar a instalação correta.
+3. Entre com sua própria conta ChatGPT, conforme as instruções da extensão. Não use credenciais do autor do projeto.
+4. Peça a análise das cartas e do código existente antes de solicitar alterações. Revise os arquivos modificados e os resultados dos testes.
+
+Antes de prosseguir, configure JDK/SDK e execute os comandos iniciais do [guia de compilação](docs/COMPILAR.md). Não é necessário instalar uma versão avulsa do Gradle.
+
+### 2. Prepare uma lista exata de 60 cartas
+
+Exporte a lista em formato de texto compatível com Pokémon TCG Live/Limitless. Cada linha de carta precisa de quantidade, nome, código da coleção e número. Por exemplo, este é **um trecho**, não um deck completo:
+
+```text
+3 Mega Lucario ex MEG 77
+4 Riolu MEG 76
+```
+
+Confira a soma de **60 cartas**, as impressões exatas, os nomes PT/EN, os limites de cópias e as exceções aplicáveis. Não troque uma carta por outra impressão apenas porque o Pokémon tem o mesmo nome: o texto e os efeitos podem ser diferentes.
+
+Salve a lista aprovada em `app/src/main/assets/presets/meu-deck.txt`. Preserve também uma cópia de referência para os testes. Se o objetivo for apenas usar uma lista composta integralmente por cartas já suportadas, primeiro tente importá-la e veja o resultado da validação; talvez não seja necessário escrever novas regras.
+
+### 3. Faça um inventário do que já é suportado
+
+Confira cada par **coleção + número**, incluindo Treinadores e Energias, em:
+
+- [CardCatalog.kt](shared/src/main/kotlin/br/com/solotrainer/domain/CardCatalog.kt): reúne os catálogos nativos, os nomes aceitos e a resolução das cartas.
+- [RulesCoverage.kt](shared/src/main/kotlin/br/com/solotrainer/domain/RulesCoverage.kt): confere as capacidades de execução implementadas.
+- [DeckImporter.kt](shared/src/main/kotlin/br/com/solotrainer/domain/DeckImporter.kt): contém `DeckValidator`, que verifica a lista e as pendências.
+- [AutomaticRules.kt](shared/src/main/kotlin/br/com/solotrainer/domain/AutomaticRules.kt): reconhecimento local do subconjunto de regras automáticas suportado.
+
+Separe as cartas em três grupos: **já suportadas**, **reconhecidas integralmente pelo mecanismo automático** e **com efeitos ainda não implementados**. Para uma mecânica nova, confira o texto oficial da carta e registre a referência usada. Imagens e descrições em um serviço de catálogo não são prova de que o motor executa o efeito.
+
+### 4. Implemente somente o suporte que estiver faltando
+
+Se todas as cartas já estiverem cobertas, reutilize suas definições. Para cartas novas, use os catálogos existentes como referência, por exemplo [LeagueDeckCatalog.kt](shared/src/main/kotlin/br/com/solotrainer/domain/LeagueDeckCatalog.kt) e [LeagueDeckEffects.kt](shared/src/main/kotlin/br/com/solotrainer/domain/LeagueDeckEffects.kt).
+
+O cadastro precisa representar os dados relevantes da impressão: categoria, estágio/evolução, PV, tipo, custos, ataques, habilidades, dano, Fraqueza/Resistência, recuo, limites de cópias e exceções. Os nomes PT/EN e aliases também precisam corresponder à impressão.
+
+Quando for necessário criar um catálogo Kotlin novo, conecte-o ao conjunto de cartas de `CardCatalog.realCards` e ao reconhecimento dos nomes/aliases. Quando o efeito exigir código novo, integre a geração de ações legais e a execução nos pontos correspondentes do motor, incluindo a cobertura declarada em `RulesCoverage`. Examine como uma mecânica equivalente já foi implementada; não basta adicionar o nome do handler a uma lista.
+
+**Não marque uma carta como `validated = true` para contornar uma pendência.** Primeiro implemente e teste o efeito completo: custos, escolhas, alvos, anexos, condições, moedas, limites por turno, nocaute, Prêmios e encerramento, conforme a carta exigir. Quando o reconhecedor automático não representar o texto integralmente, mantenha a pendência até existir suporte real.
+
+Todo código de regras vai em **`shared/src/main/kotlin/br/com/solotrainer/domain/`**, incluindo seus subpacotes de efeitos. Não crie cópias do motor em `app/` ou `desktop/`. O BOT deve escolher entre ações legais; a estratégia não pode liberar uma jogada que o executor não permita. Cadastre suporte de carta separadamente de eventuais melhorias de estratégia.
+
+### 5. Inclua o deck, as referências e as imagens no pacote
+
+Adicione uma entrada ao array `decks` de `app/src/main/assets/presets/deck-library.json`, preservando as entradas existentes. Exemplo de **uma entrada**:
+
+```json
+{
+  "id": "preset-meu-deck-v1",
+  "name": "Meu deck",
+  "asset": "presets/meu-deck.txt",
+  "marker": "preset:meu-deck-v1"
+}
+```
+
+Use `id` e `marker` únicos e estáveis; o nome e o caminho devem corresponder à lista real. O campo `version` do manifesto descreve o formato da biblioteca: não o incremente apenas por adicionar um deck. Não use `pendingEffects` para anunciar como jogável um deck ainda incompleto.
+
+Atualize, quando houver impressões novas:
+
+| Arquivo/pasta | O que precisa conter |
+| --- | --- |
+| `app/src/main/assets/presets/deck-library-references.json` | Referências estruturadas das impressões usadas nas listas, com identificação e textos PT/EN. Siga o formato das entradas existentes. |
+| `app/src/main/assets/card-images/pt/` | Artes em português das impressões incluídas. |
+| `app/src/main/assets/card-images/index.json` | Uma entrada por impressão, com ID, idioma, caminho do asset, origem e tamanho real em bytes. |
+
+`DeckLibrary.load` exige correspondência entre as impressões usadas nas listas e as referências distribuídas. `:game-data:verifySharedCardAssets` compara referências, índice e arquivos de imagem. Evite referências duplicadas ou sobras que não correspondam às listas atuais.
+
+**A origem única é `app/src/main/assets`.** O módulo `game-data` entrega essa mesma pasta ao Windows. Não copie o corpus para um segundo catálogo em `desktop/`. O pacote deve funcionar numa instalação nova, sem depender do banco, das traduções em cache ou das listas pessoais do computador do desenvolvedor.
+
+Os scripts `fetch_*`, `generate_*` e `package_*` são ferramentas de manutenção de entregas específicas. **Não existe um comando universal que implemente qualquer deck.** Alguns scripts históricos exigem snapshots locais, alteram vários catálogos ou substituem listas. Leia e adapte o script ao deck pretendido; não execute todos os geradores em sequência e não use um banco pessoal como dependência da distribuição. Os scripts de listas externas que aceitam `SOLO_TRAINER_DECK_SOURCE` usam essa variável para localizar os arquivos no seu ambiente.
+
+### 6. Teste as regras e a distribuição antes de publicar
+
+Crie testes que exercitem as mecânicas novas e suas interações. Verifique, conforme o caso: custo e alvo legal, resolução completa, efeitos contínuos, moedas, limites por turno, conservação das 60 cartas, dano/nocaute/Prêmios, Desfazer e salvamento/reabertura. O BOT não deve receber informação oculta nem escolher o resultado de uma moeda.
+
+Use uma instalação ou banco de teste isolado. Amplie também os testes da biblioteca e de integração para comprovar que **todos os decks anteriores** continuam disponíveis e que o novo deck funciona sem o cache do autor. Atualize com critério as expectativas de IDs, contagens e referências quando a biblioteca crescer.
+
+Há testes legados com expectativas de bibliotecas antigas. Registre o resultado da versão-base antes de uma integração nova e confira qual expectativa está desatualizada; não enfraqueça as validações para obter uma execução verde. Um teste selecionado aprovado não significa que toda a suíte passou.
+
+Para uma integração futura de cartas, a bateria ampla prevista nas instruções do projeto é:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/gradle.ps1 :shared:test :game-data:verifySharedCardAssets :desktop:test :desktop:verifyDesktopOffline :app:testDebugUnitTest :app:assembleDebug
+```
+
+Esse comando é uma orientação para o trabalho de inclusão de decks; não representa uma declaração de que a suíte completa foi executada nesta publicação de documentação. Se houver um limite de testes autorizado para uma entrega, registre os casos executados e as limitações reais.
+
+Para conferir a distribuição de dados separadamente:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/gradle.ps1 :game-data:verifySharedCardAssets :desktop:verifyDesktopOffline
+```
+
+### 7. Compile, instale com cuidado e distribua
+
+Depois de validar as alterações, compile Android e Windows conforme o [guia de compilação](docs/COMPILAR.md). O APK inclui a biblioteca atualizada; para gerar os pacotes Windows, siga também as dependências do empacotamento e da voz offline.
+
+Atualize as versões das plataformas modificadas. No Windows, a versão vem de **`desktopReleaseVersion` em `desktop/build.gradle.kts`**: título, rótulo e pacote derivam dela. No Android, confira `versionName` e `versionCode` em `app/build.gradle.kts`.
+
+Ao atualizar uma instalação sua, preserve a assinatura e faça backup dos dados. Não desinstale nem limpe o aplicativo para forçar a instalação de um APK com assinatura diferente. Verifique o deck em ambiente novo e em atualização, sem apagar decks ou partidas já salvos. Por fim, publique os pacotes, seus checksums e notas descrevendo as cartas implementadas e as limitações restantes.
+
+### Exemplo de pedido ao Codex
+
+Copie a lista completa e adapte os campos entre colchetes:
+
+```text
+Leia AGENTS.md e a documentação técnica deste repositório.
+Quero incluir o deck [nome] com a lista de 60 cartas abaixo: [lista].
+Primeiro confira coleção/número, nomes PT/EN, regras e o suporte atual de cada carta.
+Liste o que já está implementado e o que exige código ou testes novos.
+Implemente somente os efeitos confirmados no motor shared e conecte o catálogo.
+Inclua lista, referências e artes na origem única app/src/main/assets.
+Não marque efeitos desconhecidos como validados e não dependa do meu banco pessoal.
+Preserve decks anteriores, dados salvos, assinatura, áudio e políticas das sessões antigas.
+Proponha e execute verificações adequadas, respeitando os limites autorizados de testes.
+Ao terminar, mostre o que mudou, o que foi testado e o que ainda está pendente.
+```
+
+**O deck está pronto para o BOT Autônomo quando a lista é válida, todas as identidades e regras estão resolvidas, a distribuição contém os recursos necessários e os testes relevantes comprovam esse comportamento.**
+
+## Windows 0.2.27 — versão correta no título da janela (29/11/2026)
+
+**Entregue.** Corrigido o título da janela, que ainda mostrava 0.2.21. A versão Windows agora tem uma única origem: `desktopReleaseVersion` no Gradle. Ela gera o recurso empacotado usado tanto no título quanto no rodapé e também define a versão do instalador. Nesta entrega, todos usam **0.2.27**.
+
+Compilação aprovada em 8 min 15 s. Verificação em tempo de execução do JAR final confirmou “Pokémon TCG Solo Trainer Desktop · 0.2.27” e “Windows 0.2.27”, sem abrir interface ou banco. Os 19 decks/253 referências/artes foram validados. Sem suíte completa, instalação Windows ou teste de partidas reais nesta correção de metadados.
+
+Instalador e ZIP completos em `artifacts/releases/desktop-0.2.27`, com Piper/Faber e runtime preservados. O ZIP final tem 2.167 arquivos de distribuição, mais manifesto e auxiliares de instalação. Uma primeira cópia omitiu arquivos por caminhos longos; foi retida na validação, substituída antes da entrega por empacotamento pelo alias T: e conferida contra o pacote anterior e o manifesto Piper. Android 0.20.41/72 e seus APKs, motor, corpus, áudio, dados e releases anteriores intactos. Backup anterior à edição verificado. Relatório [docs/WINDOWS_0227_TITULO.md](docs/WINDOWS_0227_TITULO.md); evidências e hashes em `artifacts/validation/window-version/release.json`. Blocos abaixo são históricos.
+
+
+## Android 0.20.41/72 e Windows 0.2.26 — motivo das resoluções (29/11/2026)
+
+**Entregue.** Android e Windows mostram acima dos controles uma frase curta com a ação pendente e sua origem: “Compre 4 cartas porque o BOT jogou Juiz.” A quantidade acompanha o restante da resolução. Identifica cartas, habilidades e reações conhecidas por registros públicos tipados; sem evidência suficiente, usa explicação neutra. Não repete o texto completo da carta nem acrescenta confirmação. Funciona também em partidas existentes quando conservam a origem.
+
+Três casos selecionados aprovados (0,760 s), zero falhas/erros/ignorados. Cobrem Juiz no motor real, contagem restante, serialização e Desfazer, habilidade Drakloak, Capacete da Sorte, conservação de cartas, privacidade e ausência de mutações. Build completo em 6 min 15 s; confirmação final dos mesmos três testes em 29 s. Sem suíte completa nem validação manual da interface Windows/Android nesta entrega.
+
+APK 0.20.41/72 instalado sobre 0.20.40/71 no Tab S7 FE; versão conferida pelo gerenciador de pacotes. Todas as tabelas e preferências idênticas após a instalação (20 decks, 5 partidas, 276 referências no catálogo local). Nenhuma jogada executada. Interface do aparelho estava em outro aplicativo na conferência final; não foi interrompida para abrir uma partida. Windows 0.2.26 disponível em instalador e ZIP completo com Piper/Faber, sem instalação Windows.
+
+Motor, estratégia BOT V2, áudio, Room 3/SQLite 2 e formatos persistidos intactos. Os 19 decks, 253 referências/imagens e 282 arquivos de mídia foram conferidos. Backup verificado de 962 arquivos; releases anteriores preservados. Relatório [docs/MOTIVO_RESOLUCOES_02041.md](docs/MOTIVO_RESOLUCOES_02041.md); manifesto/hashes em artifacts/validation/resolution-explanation/release.json. APK em artifacts/releases/solo-trainer-0.20.41.apk e pacotes Windows em artifacts/releases/desktop-0.2.26. Blocos abaixo são históricos.
+
+
 
 ## Como executar e compilar
 
